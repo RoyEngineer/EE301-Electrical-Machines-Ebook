@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 294" width="780" height="294">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 294" width="830" height="294">
 
 <defs>
   <style>
@@ -46,7 +46,7 @@
   </marker>
 </defs>
 
-<rect x="0" y="0" width="780" height="294" fill="#ffffff" rx="10"/>
+<rect x="0" y="0" width="830" height="294" fill="#ffffff" rx="10"/>
 
     <text x="390" y="26" text-anchor="middle" class="title">Sơ đồ phối hợp bảo vệ &amp; Mạch khởi động Sao–Tam giác (Y–Δ)</text>
 
@@ -67,33 +67,33 @@
     <text x="139" y="263" text-anchor="middle" class="lbl-g">Động cơ 3 pha (M)</text>
 
     <!-- Right: Star-Delta sequence -->
-    <rect x="278" y="50" width="478" height="225" rx="10" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
-    <text x="517" y="74" text-anchor="middle" class="lbl-t">Nguyên lý mạch điều khiển Sao–Tam giác (3 Contactor + Timer)</text>
+    <rect x="278" y="50" width="532" height="225" rx="10" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="544" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Mạch điều khiển Sao–Tam giác (3 Contactor + Timer)</text>
 
     <!-- Step boxes -->
-    <rect x="302" y="96" width="130" height="72" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
-    <text x="367" y="118" text-anchor="middle" class="lbl-g">1. Nhấn START</text>
-    <text x="367" y="137" text-anchor="middle" class="lbl-sm">K chính + KY (Sao)</text>
-    <text x="367" y="154" text-anchor="middle" class="lbl-sm">+ Timer (ON-delay)</text>
+    <rect x="296" y="96" width="150" height="72" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+    <text x="371" y="118" text-anchor="middle" font-size="11.2" font-weight="700" fill="#15803d">1. Nhấn START</text>
+    <text x="371" y="137" text-anchor="middle" font-size="10.2" fill="#475569">K chính + KY (Sao)</text>
+    <text x="371" y="154" text-anchor="middle" font-size="10.2" fill="#475569">+ Timer (ON-delay)</text>
 
-    <line x1="432" y1="132" x2="462" y2="132" class="wire-teal" marker-end="url(#arr-t)"/>
+    <line x1="446" y1="132" x2="466" y2="132" class="wire-teal" marker-end="url(#arr-t)"/>
 
-    <rect x="466" y="96" width="118" height="72" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
-    <text x="525" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">2. Chuyển tiếp</text>
-    <text x="525" y="137" text-anchor="middle" class="lbl-sm">Sau t = 3–10 s</text>
-    <text x="525" y="154" text-anchor="middle" class="lbl-sm">Mở KY (cắt Sao)</text>
+    <rect x="470" y="96" width="150" height="72" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+    <text x="545" y="118" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b45309">2. Chuyển tiếp</text>
+    <text x="545" y="137" text-anchor="middle" font-size="10.2" fill="#475569">Sau t = 3–10 s</text>
+    <text x="545" y="154" text-anchor="middle" font-size="10.2" fill="#475569">Mở KY (cắt Sao)</text>
 
-    <line x1="584" y1="132" x2="612" y2="132" class="wire-teal" marker-end="url(#arr-t)"/>
+    <line x1="620" y1="132" x2="640" y2="132" class="wire-teal" marker-end="url(#arr-t)"/>
 
-    <rect x="616" y="96" width="120" height="72" rx="8" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.8"/>
-    <text x="676" y="118" text-anchor="middle" class="lbl-b">3. Chạy xác lập</text>
-    <text x="676" y="137" text-anchor="middle" class="lbl-sm">Đóng KΔ (Tam giác)</text>
-    <text x="676" y="154" text-anchor="middle" class="lbl-sm">Đủ áp Upha = Uđm</text>
+    <rect x="644" y="96" width="150" height="72" rx="8" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.8"/>
+    <text x="719" y="118" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f4c81">3. Chạy xác lập</text>
+    <text x="719" y="137" text-anchor="middle" font-size="10.2" fill="#475569">Đóng KΔ (Tam giác)</text>
+    <text x="719" y="154" text-anchor="middle" font-size="10.2" fill="#475569">Đủ áp Upha = Uđm</text>
 
     <!-- Interlock note -->
-    <rect x="302" y="188" width="434" height="68" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-    <text x="519" y="211" text-anchor="middle" class="lbl-r">⚠ BẮT BUỘC CÓ KHÓA CHÉO (INTERLOCK) GIỮA KY VÀ KΔ</text>
-    <text x="519" y="230" text-anchor="middle" class="lbl-sm">Dùng tiếp điểm thường đóng (NC) của KY nối tiếp cuộn KΔ và ngược lại.</text>
-    <text x="519" y="246" text-anchor="middle" class="lbl-sm">Nếu KY và KΔ cùng đóng → ngắn mạch 3 pha nguồn ngay lập tức!</text>
+    <rect x="296" y="188" width="498" height="68" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="545" y="211" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b91c1c">⚠ BẮT BUỘC CÓ KHÓA CHÉO (INTERLOCK) GIỮA KY VÀ KΔ</text>
+    <text x="545" y="230" text-anchor="middle" font-size="10.2" fill="#475569">Dùng tiếp điểm thường đóng (NC) của KY nối tiếp cuộn KΔ và ngược lại.</text>
+    <text x="545" y="246" text-anchor="middle" font-size="10.2" fill="#475569">Nếu KY và KΔ cùng đóng → ngắn mạch 3 pha nguồn ngay lập tức!</text>
     
 </svg>

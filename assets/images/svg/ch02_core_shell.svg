@@ -73,10 +73,10 @@
     <text x="555" y="56" text-anchor="middle" class="lbl-b">B) Kiểu Lõi bọc (Shell Form) — 3 trụ</text>
     <path d="M 425,78 H 685 V 224 H 425 Z M 462,112 V 190 H 520 V 112 Z M 590,112 V 190 H 648 V 112 Z" fill="#dbeafe" fill-rule="evenodd" stroke="#0f4c81" stroke-width="2"/>
     <!-- Concentric windings on center leg -->
-    <rect x="506" y="118" width="98" height="66" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
-    <rect x="520" y="128" width="70" height="46" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+    <rect x="502" y="118" width="106" height="66" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+    <rect x="512" y="128" width="86" height="46" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
     <text x="555" y="149" text-anchor="middle" class="lbl-t">N₁ + N₂</text>
-    <text x="555" y="164" text-anchor="middle" class="lbl-sm">(lồng nhau)</text>
+    <text x="555" y="164" text-anchor="middle" font-size="9.6" fill="#475569">(lồng nhau)</text>
     <!-- Split flux -->
     <path d="M 555,95 H 448" stroke="#0f4c81" stroke-width="1.8" marker-end="url(#arr-b)"/>
     <path d="M 555,95 H 662" stroke="#0f4c81" stroke-width="1.8" marker-end="url(#arr-b)"/>

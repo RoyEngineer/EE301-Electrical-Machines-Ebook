@@ -51,12 +51,12 @@
     <text x="340" y="28" text-anchor="middle" class="title">Máy biến áp Tự ngẫu (Autotransformer) — Phân bố dòng điện</text>
 
     <!-- Source -->
-    <circle cx="72" cy="145" r="22" fill="#fff" stroke="#0f4c81" stroke-width="2.2"/><path d="M 59.9,145 C 66.5,129.6 72,129.6 72,145 C 72,160.4 77.5,160.4 84.1,145" stroke="#0f4c81" stroke-width="2" fill="none"/>
-    <text x="36" y="149" text-anchor="end" class="lbl-b">E₁</text>
-    <text x="36" y="166" text-anchor="end" class="lbl-sm">300 V</text>
-    <line x1="72" y1="123" x2="72" y2="66" class="wire-blue"/>
-    <line x1="72" y1="167" x2="72" y2="232" class="wire-blue"/>
-    <line x1="72" y1="66" x2="290" y2="66" class="wire-blue" marker-mid="url(#arr-b)"/>
+    <circle cx="84" cy="145" r="22" fill="#fff" stroke="#0f4c81" stroke-width="2.2"/><path d="M 71.9,145 C 78.5,129.6 84,129.6 84,145 C 84,160.4 89.5,160.4 96.1,145" stroke="#0f4c81" stroke-width="2" fill="none"/>
+    <text x="52" y="149" text-anchor="end" class="lbl-b">E₁</text>
+    <text x="52" y="166" text-anchor="end" font-size="10.2" fill="#475569">300 V</text>
+    <line x1="84" y1="123" x2="84" y2="66" class="wire-blue"/>
+    <line x1="84" y1="167" x2="84" y2="232" class="wire-blue"/>
+    <line x1="84" y1="66" x2="290" y2="66" class="wire-blue" marker-mid="url(#arr-b)"/>
     <text x="175" y="56" text-anchor="middle" class="lbl-b">I₁ = 12 A →  (điểm B)</text>
 
     <!-- Single continuous winding -->
@@ -72,11 +72,12 @@
     <text x="440" y="110" text-anchor="middle" class="lbl-t">I₂ = 15 A →</text>
 
     <path d="M 290,122 A 12,9.0 0 0 0 290,140 A 12,9.0 0 0 0 290,158 A 12,9.0 0 0 0 290,176 A 12,9.0 0 0 0 290,194 A 12,9.0 0 0 0 290,212 A 12,9.0 0 0 0 290,230 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <text x="262" y="176" text-anchor="end" class="lbl-t">Cuộn chung CA</text>
-    <text x="262" y="192" text-anchor="end" class="lbl-sm">240 V · I_CA = I₂−I₁ = 3 A ↑</text>
+    <text x="266" y="168" text-anchor="end" class="lbl-t">Cuộn chung CA</text>
+    <text x="266" y="185" text-anchor="end" font-size="10.2" fill="#475569">240 V · I_CA = 3 A ↑</text>
+    <text x="266" y="200" text-anchor="end" font-size="9.6" fill="#475569">(I_CA = I₂ − I₁)</text>
 
     <!-- Bottom common line -->
-    <line x1="72" y1="232" x2="545" y2="232" class="wire"/>
+    <line x1="84" y1="232" x2="545" y2="232" class="wire"/>
     <text x="290" y="250" text-anchor="middle" class="lbl-sm">Điểm chung A</text>
 
     <!-- Load -->
@@ -88,7 +89,7 @@
     <text x="590" y="178" class="lbl-t">E₂ = 240 V</text>
 
     <!-- Bottom note -->
-    <rect x="44" y="262" width="592" height="32" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
-    <text x="340" y="282" text-anchor="middle" class="lbl-sm">Nhược điểm: KHÔNG có cách ly điện giữa sơ cấp và thứ cấp · Ưu điểm: tiết kiệm đồng, hiệu suất cao</text>
+    <rect x="18" y="262" width="644" height="32" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+    <text x="340" y="282" text-anchor="middle" font-size="10" fill="#475569">Nhược điểm: không cách ly điện sơ–thứ cấp · Ưu điểm: tiết kiệm đồng, hiệu suất cao</text>
     
 </svg>

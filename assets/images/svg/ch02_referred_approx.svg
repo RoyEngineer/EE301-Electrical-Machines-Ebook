@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 236" width="780" height="236">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 244" width="780" height="244">
 
 <defs>
   <style>
@@ -46,62 +46,62 @@
   </marker>
 </defs>
 
-<rect x="0" y="0" width="780" height="236" fill="#ffffff" rx="10"/>
+<rect x="0" y="0" width="780" height="244" fill="#ffffff" rx="10"/>
 
     <text x="390" y="26" text-anchor="middle" class="title">Mạch tương đương quy đổi về sơ cấp (gần đúng &amp; đơn giản)</text>
 
     <!-- Panel A: Approximate with shunt at input -->
-    <text x="200" y="52" text-anchor="middle" class="lbl-b">(a) Mạch gần đúng (dời nhánh kích từ ra đầu nguồn)</text>
-    <line x1="40" y1="78" x2="155" y2="78" class="wire"/>
-    <line x1="40" y1="184" x2="355" y2="184" class="wire"/>
-    <text x="26" y="135" text-anchor="end" class="math">V₁</text>
-    <circle cx="98" cy="78" r="3.5" fill="#0f172a"/> <circle cx="98" cy="184" r="3.5" fill="#0f172a"/>
-    <line x1="98" y1="78" x2="98" y2="98" class="wire"/>
-    <line x1="74" y1="98" x2="122" y2="98" class="wire"/>
-    <line x1="74" y1="98" x2="74" y2="110" class="wire"/>
-    <rect x="68.0" y="110" width="12" height="42" fill="#fff" stroke="#c2410c" stroke-width="2" rx="1"/>
-    <line x1="74" y1="152" x2="74" y2="164" class="wire"/>
-    <text x="58" y="135" text-anchor="end" class="lbl-sm">Rc</text>
-    <line x1="122" y1="98" x2="122" y2="110" class="wire"/>
-    <path d="M 122,110 A 9,5.25 0 0 1 122,120.5 A 9,5.25 0 0 1 122,131.0 A 9,5.25 0 0 1 122,141.5 A 9,5.25 0 0 1 122,152.0 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <line x1="122" y1="152" x2="122" y2="164" class="wire"/>
-    <text x="140" y="135" class="lbl-sm">jXm</text>
-    <line x1="74" y1="164" x2="122" y2="164" class="wire"/>
-    <line x1="98" y1="164" x2="98" y2="184" class="wire"/>
+    <text x="196" y="48" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f4c81">(a) Mạch gần đúng (có nhánh kích từ)</text>
+    <line x1="40" y1="88" x2="155" y2="88" class="wire"/>
+    <line x1="40" y1="192" x2="355" y2="192" class="wire"/>
+    <text x="26" y="143" text-anchor="end" class="math">V₁</text>
+    <circle cx="98" cy="88" r="3.5" fill="#0f172a"/> <circle cx="98" cy="192" r="3.5" fill="#0f172a"/>
+    <line x1="98" y1="88" x2="98" y2="108" class="wire"/>
+    <line x1="74" y1="108" x2="122" y2="108" class="wire"/>
+    <line x1="74" y1="108" x2="74" y2="120" class="wire"/>
+    <rect x="68.0" y="120" width="12" height="42" fill="#fff" stroke="#c2410c" stroke-width="2" rx="1"/>
+    <line x1="74" y1="162" x2="74" y2="174" class="wire"/>
+    <text x="58" y="143" text-anchor="end" class="lbl-sm">Rc</text>
+    <line x1="122" y1="108" x2="122" y2="120" class="wire"/>
+    <path d="M 122,120 A 9,5.25 0 0 1 122,130.5 A 9,5.25 0 0 1 122,141.0 A 9,5.25 0 0 1 122,151.5 A 9,5.25 0 0 1 122,162.0 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <line x1="122" y1="162" x2="122" y2="174" class="wire"/>
+    <text x="140" y="143" class="lbl-sm">jXm</text>
+    <line x1="74" y1="174" x2="122" y2="174" class="wire"/>
+    <line x1="98" y1="174" x2="98" y2="192" class="wire"/>
 
-    <rect x="155" y="71.0" width="56" height="14" fill="#fff" stroke="#0f4c81" stroke-width="2" rx="1"/>
-    <text x="183" y="65" text-anchor="middle" class="lbl-sm">Req1</text>
-    <line x1="211" y1="78" x2="236" y2="78" class="wire"/>
-    <path d="M 236,78 A 7.0,11 0 0 1 250,78 A 7.0,11 0 0 1 264,78 A 7.0,11 0 0 1 278,78 A 7.0,11 0 0 1 292,78 " stroke="#0f4c81" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <text x="264" y="65" text-anchor="middle" class="lbl-sm">jXeq1</text>
-    <line x1="292" y1="78" x2="355" y2="78" class="wire"/>
-    <line x1="355" y1="78" x2="355" y2="108" class="wire"/>
-    <rect x="335" y="108" width="40" height="48" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
-    <text x="355" y="137" text-anchor="middle" class="lbl-o">a²ZL</text>
-    <line x1="355" y1="156" x2="355" y2="184" class="wire"/>
-    <text x="323" y="137" text-anchor="end" class="math">aV₂</text>
-    <text x="200" y="218" text-anchor="middle" class="lbl-sm">Req1 = R₁ + a²R₂   |   Xeq1 = X₁ + a²X₂</text>
+    <rect x="155" y="81.0" width="56" height="14" fill="#fff" stroke="#0f4c81" stroke-width="2" rx="1"/>
+    <text x="183" y="74" text-anchor="middle" class="lbl-sm">Req1</text>
+    <line x1="211" y1="88" x2="236" y2="88" class="wire"/>
+    <path d="M 236,88 A 7.0,11 0 0 1 250,88 A 7.0,11 0 0 1 264,88 A 7.0,11 0 0 1 278,88 A 7.0,11 0 0 1 292,88 " stroke="#0f4c81" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <text x="264" y="74" text-anchor="middle" class="lbl-sm">jXeq1</text>
+    <line x1="292" y1="88" x2="355" y2="88" class="wire"/>
+    <line x1="355" y1="88" x2="355" y2="116" class="wire"/>
+    <rect x="335" y="116" width="40" height="48" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+    <text x="355" y="145" text-anchor="middle" class="lbl-o">a²ZL</text>
+    <line x1="355" y1="164" x2="355" y2="192" class="wire"/>
+    <text x="323" y="145" text-anchor="end" class="math">aV₂</text>
+    <text x="196" y="224" text-anchor="middle" class="lbl-sm">Req1 = R₁ + a²R₂   |   Xeq1 = X₁ + a²X₂</text>
 
     <!-- Divider -->
-    <line x1="400" y1="44" x2="400" y2="205" class="wire-dash"/>
+    <line x1="400" y1="42" x2="400" y2="216" class="wire-dash"/>
 
     <!-- Panel B: Simplified -->
-    <text x="590" y="52" text-anchor="middle" class="lbl-b">(b) Mạch đơn giản (bỏ qua I₀, tính sụt áp/VR%)</text>
-    <line x1="435" y1="78" x2="495" y2="78" class="wire" marker-end="url(#arr)"/>
-    <text x="466" y="69" text-anchor="middle" class="lbl-sm">I₂/a</text>
-    <line x1="435" y1="184" x2="735" y2="184" class="wire"/>
-    <text x="424" y="135" text-anchor="end" class="math">V₁</text>
-    <rect x="495" y="71.0" width="56" height="14" fill="#fff" stroke="#0f4c81" stroke-width="2" rx="1"/>
-    <text x="523" y="65" text-anchor="middle" class="lbl-sm">Req1</text>
-    <line x1="551" y1="78" x2="585" y2="78" class="wire"/>
-    <path d="M 585,78 A 7.0,11 0 0 1 599,78 A 7.0,11 0 0 1 613,78 A 7.0,11 0 0 1 627,78 A 7.0,11 0 0 1 641,78 " stroke="#0f4c81" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <text x="613" y="65" text-anchor="middle" class="lbl-sm">jXeq1</text>
-    <line x1="641" y1="78" x2="735" y2="78" class="wire"/>
-    <line x1="735" y1="78" x2="735" y2="108" class="wire"/>
-    <rect x="715" y="108" width="40" height="48" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
-    <text x="735" y="137" text-anchor="middle" class="lbl-o">a²ZL</text>
-    <line x1="735" y1="156" x2="735" y2="184" class="wire"/>
-    <text x="703" y="137" text-anchor="end" class="math">aV₂</text>
-    <text x="590" y="218" text-anchor="middle" class="math">V₁ = aV₂ + (I₂/a)·(Req1 + jXeq1)</text>
+    <text x="590" y="48" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f4c81">(b) Mạch đơn giản (bỏ I₀, tính VR%)</text>
+    <line x1="435" y1="88" x2="495" y2="88" class="wire" marker-end="url(#arr)"/>
+    <text x="466" y="78" text-anchor="middle" class="lbl-sm">I₂/a</text>
+    <line x1="435" y1="192" x2="735" y2="192" class="wire"/>
+    <text x="424" y="143" text-anchor="end" class="math">V₁</text>
+    <rect x="495" y="81.0" width="56" height="14" fill="#fff" stroke="#0f4c81" stroke-width="2" rx="1"/>
+    <text x="523" y="74" text-anchor="middle" class="lbl-sm">Req1</text>
+    <line x1="551" y1="88" x2="585" y2="88" class="wire"/>
+    <path d="M 585,88 A 7.0,11 0 0 1 599,88 A 7.0,11 0 0 1 613,88 A 7.0,11 0 0 1 627,88 A 7.0,11 0 0 1 641,88 " stroke="#0f4c81" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <text x="613" y="74" text-anchor="middle" class="lbl-sm">jXeq1</text>
+    <line x1="641" y1="88" x2="735" y2="88" class="wire"/>
+    <line x1="735" y1="88" x2="735" y2="116" class="wire"/>
+    <rect x="715" y="116" width="40" height="48" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
+    <text x="735" y="145" text-anchor="middle" class="lbl-o">a²ZL</text>
+    <line x1="735" y1="164" x2="735" y2="192" class="wire"/>
+    <text x="703" y="145" text-anchor="end" class="math">aV₂</text>
+    <text x="590" y="224" text-anchor="middle" class="math">V₁ = aV₂ + (I₂/a)·(Req1 + jXeq1)</text>
     
 </svg>

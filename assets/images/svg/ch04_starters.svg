@@ -53,32 +53,32 @@
     <rect x="20" y="50" width="175" height="170" rx="9" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
     <text x="107" y="74" text-anchor="middle" class="lbl-b">1. Trực tiếp (DOL)</text>
     <text x="107" y="98" text-anchor="middle" class="lbl-sm">Nguồn → K → Động cơ</text>
-    <rect x="52" y="114" width="110" height="32" rx="6" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.4"/>
-    <text x="107" y="135" text-anchor="middle" class="lbl-b">Ust = 100% Uđm</text>
+    <rect x="38" y="114" width="138" height="32" rx="6" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.4"/>
+    <text x="107" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c81">Ust = 100% Uđm</text>
     <text x="107" y="172" text-anchor="middle" class="math">I'st = Ist</text>
     <text x="107" y="194" text-anchor="middle" class="math">τ'st = τst</text>
 
     <rect x="208" y="50" width="175" height="170" rx="9" fill="#f8fafc" stroke="#0f766e" stroke-width="1.8"/>
     <text x="295" y="74" text-anchor="middle" class="lbl-t">2. Cuộn kháng</text>
     <text x="295" y="98" text-anchor="middle" class="lbl-sm">Mắc L nối tiếp stator</text>
-    <rect x="240" y="114" width="110" height="32" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>
-    <text x="295" y="135" text-anchor="middle" class="lbl-t">Ust = k·Uđm</text>
+    <rect x="226" y="114" width="138" height="32" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>
+    <text x="295" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Ust = k·Uđm</text>
     <text x="295" y="172" text-anchor="middle" class="math">I'st = k · Ist</text>
     <text x="295" y="194" text-anchor="middle" class="math">τ'st = k² · τst</text>
 
     <rect x="396" y="50" width="175" height="170" rx="9" fill="#f8fafc" stroke="#c2410c" stroke-width="1.8"/>
     <text x="483" y="74" text-anchor="middle" class="lbl-o">3. Tự ngẫu (Auto)</text>
     <text x="483" y="98" text-anchor="middle" class="lbl-sm">Biến áp tự ngẫu (k)</text>
-    <rect x="428" y="114" width="110" height="32" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.4"/>
-    <text x="483" y="135" text-anchor="middle" class="lbl-o">Ust = k·Uđm</text>
+    <rect x="414" y="114" width="138" height="32" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.4"/>
+    <text x="483" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">Ust = k·Uđm</text>
     <text x="483" y="172" text-anchor="middle" class="math">I'st = k² · Ist</text>
     <text x="483" y="194" text-anchor="middle" class="math">τ'st = k² · τst</text>
 
     <rect x="584" y="50" width="175" height="170" rx="9" fill="#f8fafc" stroke="#15803d" stroke-width="1.8"/>
     <text x="671" y="74" text-anchor="middle" class="lbl-g">4. Sao–Tam giác</text>
     <text x="671" y="98" text-anchor="middle" class="lbl-sm">Khởi động Y → chạy Δ</text>
-    <rect x="616" y="114" width="110" height="32" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
-    <text x="671" y="135" text-anchor="middle" class="lbl-g">Upha = Uđm/√3</text>
+    <rect x="602" y="114" width="138" height="32" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+    <text x="671" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Upha = Uđm/√3</text>
     <text x="671" y="172" text-anchor="middle" class="math">I'st = (1/3) · Ist</text>
     <text x="671" y="194" text-anchor="middle" class="math">τ'st = (1/3) · τst</text>
     

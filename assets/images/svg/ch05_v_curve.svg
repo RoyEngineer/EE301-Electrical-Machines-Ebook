@@ -74,8 +74,8 @@
     <text x="628" y="155" text-anchor="middle" class="lbl-sm">PF sớm (leading)</text>
     <text x="628" y="171" text-anchor="middle" class="lbl-sm">phát Q (bù cos φ!)</text>
 
-    <text x="380" y="114" class="lbl-sm">P cao</text>
-    <text x="380" y="162" class="lbl-sm">P trung bình</text>
-    <text x="380" y="192" class="lbl-sm">P thấp</text>
+    <text x="275" y="108" text-anchor="middle" font-size="10.2" font-weight="600" fill="#c2410c">P cao</text>
+    <text x="275" y="160" text-anchor="middle" font-size="10.2" font-weight="600" fill="#0f766e">P vừa</text>
+    <text x="380" y="216" font-size="10.2" font-weight="600" fill="#0f4c81">P thấp</text>
     
 </svg>

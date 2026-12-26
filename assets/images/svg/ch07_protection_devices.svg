@@ -62,12 +62,12 @@
 
     <rect x="212" y="48" width="182" height="175" rx="9" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
     <text x="303" y="72" text-anchor="middle" class="lbl-b">2. MCB / MCCB</text>
-    <rect x="250" y="92" width="106" height="46" rx="5" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.5"/>
-    <text x="303" y="112" text-anchor="middle" class="lbl-b">Lưỡng kim (Ir)</text>
-    <text x="303" y="129" text-anchor="middle" class="lbl-o">+ Cuộn từ (Im)</text>
+    <rect x="236" y="92" width="134" height="46" rx="5" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.5"/>
+    <text x="303" y="112" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f4c81">Lưỡng kim (Ir)</text>
+    <text x="303" y="129" text-anchor="middle" font-size="10.8" font-weight="700" fill="#c2410c">+ Cuộn từ (Im)</text>
     <text x="303" y="156" text-anchor="middle" class="lbl-sm">MCB ≤ 125 A (&lt; 10 kA)</text>
     <text x="303" y="176" text-anchor="middle" class="lbl-sm">MCCB ≤ 1600 A (10–85 kA)</text>
-    <text x="303" y="198" text-anchor="middle" class="lbl-b">Tự động đóng lại được</text>
+    <text x="303" y="198" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f4c81">Đóng cắt lặp lại được</text>
 
     <rect x="406" y="48" width="182" height="175" rx="9" fill="#f8fafc" stroke="#0f766e" stroke-width="1.8"/>
     <text x="497" y="72" text-anchor="middle" class="lbl-t">3. ELCB / RCCB</text>
