@@ -9,7 +9,7 @@
   const BOOKMARKS_KEY = "ee301_ebook_bookmarks";
   const HIGHLIGHTS_KEY = "ee301_ebook_highlights";
 
-  const UTIL_IDS = ["__home__", "search", "glossary", "roadmap", "quiz", "vlab"];
+  const UTIL_IDS = ["__home__", "theory_room", "lab_room", "search", "glossary", "roadmap", "quiz", "vlab"];
   const themes = ["light", "sepia", "dark"];
 
   // Vietnamese diacritic folding for accent-insensitive search
@@ -173,7 +173,7 @@
 
   function initDoneUnits() {
     const uid = document.body.dataset.unitId || "";
-    const homeCards = document.querySelectorAll(".unit-card[data-unit-id]");
+    const homeCards = document.querySelectorAll(".unit-card[data-unit-id], .lab-hub-card[data-unit-id]");
     const sidebarUnits = document.querySelectorAll(".toc-unit[data-unit-id]");
     const totalStudyable = homeCards.length || sidebarUnits.length || 23;
     const validIds = new Set(
@@ -207,7 +207,7 @@
         }
       });
 
-      document.querySelectorAll(".unit-card[data-unit-id]").forEach((card) => {
+      document.querySelectorAll(".unit-card[data-unit-id], .lab-hub-card[data-unit-id]").forEach((card) => {
         const id = card.dataset.unitId;
         const studied = doneSet.has(id);
         card.classList.toggle("studied", studied);

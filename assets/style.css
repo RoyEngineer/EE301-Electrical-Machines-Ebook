@@ -2077,3 +2077,187 @@ mark.user-hl-flash {
 @media (max-width: 900px) {
   .vlab-doc-grid { grid-template-columns: 1fr; }
 }
+
+/* ================= Separate Theory Room & Lab Room UI ================= */
+.topbar-room-pill {
+  font-weight: 700;
+}
+.topbar-room-pill.lab-pill.active {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+body.theme-dark .topbar-room-pill.lab-pill.active {
+  background: #2dd4bf;
+  border-color: #2dd4bf;
+  color: #0b1120;
+}
+
+.sidebar-room-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.room-sw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.room-sw-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+.room-sw-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.room-sw-btn.lab.active {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+body.theme-dark .room-sw-btn.active { color: #0b1120; }
+body.theme-dark .room-sw-btn.lab.active { background: #2dd4bf; border-color: #2dd4bf; color: #0b1120; }
+
+.sidebar-room-label {
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 10px 8px 4px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.sidebar-room-label.lab { color: #0f766e; }
+body.theme-dark .sidebar-room-label.lab { color: #2dd4bf; }
+
+.room-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 22px;
+}
+.room-portal-card {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 13px;
+  background: var(--surface);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.room-portal-card.lab {
+  border-top-color: #0f766e;
+}
+body.theme-dark .room-portal-card.lab { border-top-color: #2dd4bf; }
+.room-portal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.room-portal-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--accent);
+  border: none;
+  padding: 0;
+}
+.room-portal-card.lab .room-portal-head h2 { color: #0f766e; }
+body.theme-dark .room-portal-card.lab .room-portal-head h2 { color: #2dd4bf; }
+.room-portal-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.room-portal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.room-portal-links a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.room-portal-links a:hover { text-decoration: underline; }
+.room-portal-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-lab-primary {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+  font-weight: 700;
+}
+.btn-lab-primary:hover { background: #115e59; border-color: #115e59; color: #ffffff; }
+body.theme-dark .btn-lab-primary { background: #2dd4bf; border-color: #2dd4bf; color: #0b1120; }
+
+.hero.hero-lab {
+  background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+}
+.vlab-launcher-bar {
+  margin: 18px 0 20px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid #0f766e;
+  background: var(--surface-alt);
+}
+.vlab-launcher-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.lab-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+.lab-hub-card {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.lab-hub-card:hover { border-color: #0f766e; transform: translateY(-2px); }
+.lab-hub-card.studied { border-left: 4px solid #16a34a; }
+.lab-hub-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .room-portal-grid, .lab-hub-grid { grid-template-columns: 1fr; }
+}
