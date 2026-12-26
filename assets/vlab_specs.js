@@ -10,6 +10,7 @@
       reportFile: "1. TRANSFORMER.pdf",
       totalPoints: "50đ (1φ: 20đ · 3φ: 30đ)",
       devices: "SO3636-7A · SO5127-1Z · SO3212-5K · VOM · MBA 1311 / 2×682 vòng · Tải R–L–C",
+      rackCodes: ["SO3212-5U", "SO5127-1Z", "LN-TRAFO", "SO3212-5K"],
       nameplate: {
         title: "Thông số MBA 1 pha / 3 pha (Mục 1.1 & 1.5)",
         rows: [
@@ -26,9 +27,9 @@
         title: "Đấu dây đo MBA 1 pha qua đồng hồ đa năng SO5127-1Z",
         instruction: "Nối nguồn L–N qua ngõ Ampe (A+ → A−, nối tiếp) vào cuộn sơ cấp P1–P2, mắc Vôn kế (V+ / V−, song song) hai đầu sơ cấp và nối tải R vào thứ cấp S1–S2.",
         boxes: [
-          { x: 18, y: 34, w: 148, h: 242, title: "NGUỒN SO3212-5U", sub: "AC 1φ 0–230 V" },
-          { x: 214, y: 34, w: 182, h: 242, title: "ĐỒNG HỒ SO5127-1Z", sub: "A nối tiếp · V song song" },
-          { x: 448, y: 34, w: 214, h: 242, title: "MBA + TẢI R–L–C", sub: "N₁=1311 · N₂=2×682" },
+          { x: 18, y: 34, w: 148, h: 242, code: "SO3212-5U", title: "NGUỒN AC 1φ", sub: "0–230 V / 50 Hz" },
+          { x: 214, y: 34, w: 182, h: 242, code: "SO5127-1Z", title: "ĐỒNG HỒ ĐA NĂNG", sub: "A nối tiếp · V song song" },
+          { x: 448, y: 34, w: 214, h: 242, code: "LN-TRAFO", title: "MBA + TẢI R–L–C", sub: "N₁=1311 · N₂=2×682" },
         ],
         nodes: [
           { id: "src_L", label: "L (AC)", x: 132, y: 112, color: "#d97706" },
@@ -157,6 +158,7 @@
       reportFile: "2. DC MACHINES.pdf",
       totalPoints: "50đ (Động cơ: 30đ · Máy phát: 20đ)",
       devices: "SO3636-7A · SO5127-1Z · Nguồn DC 220V · Động cơ/Máy phát DC 0.3 kW · ActiveServo",
+      rackCodes: ["SO3212-5U", "SO5127-1Z", "SO3212-6M", "CO3212-6W", "SE2672-3D", "SO3636-6V"],
       nameplate: {
         title: "Bảng 2.1 Thông số định mức Động cơ DC kích từ song song",
         rows: [
@@ -173,9 +175,9 @@
         title: "Đấu dây Động cơ DC kích từ song song (Hình 2.1)",
         instruction: "Nối nguồn DC (+220 V / −) cấp song song cho mạch phần ứng (A1–A2 qua Ampe kế A+→A−) và mạch kích từ (E1–E2 qua biến trở kích từ Rkt). Chắc chắn E1–E2 có điện trước khi đóng nguồn!",
         boxes: [
-          { x: 18, y: 34, w: 148, h: 242, title: "NGUỒN DC 220 V", sub: "SO3212-5U (L+, L−)" },
-          { x: 214, y: 34, w: 182, h: 242, title: "SO5127-1Z & Rkt", sub: "Đo Ia · Chỉnh If" },
-          { x: 448, y: 34, w: 214, h: 242, title: "ĐỘNG CƠ DC 0.3 kW", sub: "A1–A2 · E1–E2" },
+          { x: 18, y: 34, w: 148, h: 242, code: "SO3212-5U", title: "NGUỒN DC 220 V", sub: "L+ / 0 V (−)" },
+          { x: 214, y: 34, w: 182, h: 242, code: "SO5127-1Z", title: "ĐỒNG HỒ & Rkt", sub: "Đo Ia · Chỉnh If" },
+          { x: 448, y: 34, w: 214, h: 242, code: "SE2672-3D", title: "ĐỘNG CƠ DC 0.3 kW", sub: "A1–A2 · E1–E2" },
         ],
         nodes: [
           { id: "dc_p",  label: "+220V", x: 132, y: 108, color: "#dc2626" },
@@ -261,6 +263,7 @@
       reportFile: "3. SIGLE PHASE AC MACHINES.pdf",
       totalPoints: "50đ (Vạn năng: 30đ · Tụ 1φ: 20đ)",
       devices: "SO3636-7A (Speed Control / PC Mode) · SO5127-1Z · Động cơ vạn năng · Động cơ 1φ tụ điện",
+      rackCodes: ["SO3212-5U", "SO5127-1Z", "LN-1PH", "SO3636-7A"],
       nameplate: {
         title: "Bảng 4.1 & 4.6 Thông số định mức (Vạn năng & Khởi động tụ)",
         rows: [
@@ -277,9 +280,9 @@
         title: "Đấu dây Động cơ 1 pha khởi động tụ (Hình 4.11 — Cầu nối F3–CA)",
         instruction: "Nối nguồn L–N qua Ampe kế A+→A− vào cuộn chính (U1–U2) và nối tiếp tụ khởi động qua cầu nối F3–CA vào cuộn phụ (Z1–Z2).",
         boxes: [
-          { x: 18, y: 34, w: 148, h: 242, title: "NGUỒN AC 1φ", sub: "220 V / 50 Hz" },
-          { x: 214, y: 34, w: 182, h: 242, title: "SO5127-1Z & TỤ C", sub: "A+→A− · F3–CA" },
-          { x: 448, y: 34, w: 214, h: 242, title: "ĐỘNG CƠ 1 PHA", sub: "Chính U1–U2 · Phụ Z1–Z2" },
+          { x: 18, y: 34, w: 148, h: 242, code: "SO3212-5U", title: "NGUỒN AC 1φ", sub: "220 V / 50 Hz" },
+          { x: 214, y: 34, w: 182, h: 242, code: "SO5127-1Z", title: "ĐỒNG HỒ & TỤ C", sub: "A+→A− · F3–CA" },
+          { x: 448, y: 34, w: 214, h: 242, code: "LN-1PH", title: "ĐỘNG CƠ 1 PHA", sub: "Chính U1–U2 · Phụ Z1–Z2" },
         ],
         nodes: [
           { id: "src_L", label: "L",     x: 132, y: 108, color: "#d97706" },
@@ -372,6 +375,7 @@
       reportFile: "4. THREE PHASE ASYNCHRONOUS MOTOR (PART 1).pdf",
       totalPoints: "50đ (Y–Δ: 10đ · Tải: 15đ · Tải động: 15đ · Bù Q: 10đ)",
       devices: "SO3636-7A · SO5127-1Z · Công tắc Y–Δ · Động cơ KĐB 3φ 0.3 kW · Tụ bù 1 μF / 2 μF",
+      rackCodes: ["SO3212-5U", "SO5127-1Z", "CO3212-1W", "SO3212-2D", "SE2672-3G", "SE2672-3W", "SO3636-6V"],
       nameplate: {
         title: "Bảng 3.1 Thông số định mức Động cơ KĐB 3 pha 0.3 kW",
         rows: [
@@ -388,8 +392,8 @@
         title: "Đấu Sao (Y) động cơ KĐB 3 pha (Hình 3.4a)",
         instruction: "Cấp 3 pha L1–L2–L3 vào U1–V1–W1 và nối chụm 3 đầu cuối U2–V2–W2 thành điểm trung tính Sao (Y).",
         boxes: [
-          { x: 18, y: 34, w: 162, h: 242, title: "NGUỒN 3 PHA", sub: "3×400 V / 50 Hz" },
-          { x: 240, y: 34, w: 422, h: 242, title: "BẢNG CỰC ĐỘNG CƠ KĐB 3 PHA (M)", sub: "U1–V1–W1 (đầu) · U2–V2–W2 (cuối)" },
+          { x: 18, y: 34, w: 162, h: 242, code: "SO3212-5U", title: "NGUỒN 3 PHA", sub: "3×400 V / 50 Hz" },
+          { x: 240, y: 34, w: 422, h: 242, code: "SE2672-3G", title: "BẢNG CỰC ĐCKĐB 3 PHA (M)", sub: "U1–V1–W1 (đầu) · U2–V2–W2 (cuối)" },
         ],
         nodes: [
           { id: "l1", label: "L1", x: 140, y: 86,  color: "#d97706" },
@@ -461,6 +465,7 @@
       reportFile: "5. THREE PHASE ASYNCHRONOUS MOTOR (PART 2).pdf",
       totalPoints: "50đ (Dahlander: 20đ · 2 cuộn: 20đ · Mô phỏng lỗi: 10đ)",
       devices: "SO3636-7A · SO5127-1Z · Động cơ Dahlander Δ–YY · Động cơ 2 cuộn dây · Rotor dây quấn · Hộp lỗi 11 công tắc",
+      rackCodes: ["SO3212-5U", "SO5127-1Z", "SE2672-3K", "SO3212-2H", "SE2672-3L", "SO3212-2K", "LN-FAULTBOX", "SO3636-6V"],
       nameplate: {
         title: "Bảng 3.3 & 3.5 Thông số Dahlander (Δ–YY) & 2 cuộn dây",
         rows: [
@@ -477,8 +482,8 @@
         title: "Đấu dây Dahlander tốc độ cao YY (2 cực — Hình 3.9)",
         instruction: "Chế độ YY: chụm 3 đầu thấp (1U–1V–1W) làm tâm Sao, rồi cấp nguồn 3 pha L1–L2–L3 vào 3 đầu giữa (2U–2V–2W).",
         boxes: [
-          { x: 18, y: 34, w: 162, h: 242, title: "NGUỒN 3 PHA", sub: "3×400 V / 50 Hz" },
-          { x: 240, y: 34, w: 422, h: 242, title: "ĐỘNG CƠ DAHLANDER (Δ–YY)", sub: "Chụm 1U–1V–1W · Cấp 2U–2V–2W" },
+          { x: 18, y: 34, w: 162, h: 242, code: "SO3212-5U", title: "NGUỒN 3 PHA", sub: "3×400 V / 50 Hz" },
+          { x: 240, y: 34, w: 422, h: 242, code: "SE2672-3K", title: "ĐỘNG CƠ DAHLANDER (Δ–YY)", sub: "Chụm 1U–1V–1W · Cấp 2U–2V–2W" },
         ],
         nodes: [
           { id: "l1", label: "L1", x: 140, y: 86,  color: "#d97706" },
@@ -565,6 +570,7 @@
       reportFile: "6. THREE PHASE SYNCHRONOUS MACHINES.pdf",
       totalPoints: "50đ (ĐCĐB: 20đ · MFĐB: 10đ · Đánh giá: 20đ)",
       devices: "SO3636-7A · SO5127-1Z · Máy đồng bộ 3φ 0.3 kW · Bộ hòa đồng bộ 3 đèn + Đồng bộ kế",
+      rackCodes: ["SO3212-5U", "SO5127-1Z", "SO3212-6M", "LN-SYNC", "LN-SYNCBOX", "SO3636-7A"],
       nameplate: {
         title: "Thông số Máy điện Đồng bộ 3 pha 0.3 kW",
         rows: [
@@ -581,9 +587,9 @@
         title: "Đấu dây Hòa đồng bộ kiểu Đèn Tối (Hình 6.14)",
         instruction: "Nối 3 pha lưới (L1–L2–L3) với 3 đầu trên bộ 3 đèn (H1a–H2a–H3a) và nối 3 pha máy phát (G1–G2–G3) vào 3 đầu dưới (H1b–H2b–H3b).",
         boxes: [
-          { x: 18, y: 34, w: 148, h: 242, title: "LƯỚI 3 PHA", sub: "400 V / 50 Hz" },
-          { x: 230, y: 34, w: 204, h: 242, title: "BỘ 3 ĐÈN HÒA ĐỒNG BỘ", sub: "H1 · H2 · H3 (Kiểu tối)" },
-          { x: 492, y: 34, w: 170, h: 242, title: "MÁY PHÁT ĐB", sub: "G1 · G2 · G3" },
+          { x: 18, y: 34, w: 148, h: 242, code: "SO3212-5U", title: "LƯỚI 3 PHA", sub: "400 V / 50 Hz" },
+          { x: 230, y: 34, w: 204, h: 242, code: "LN-SYNCBOX", title: "BỘ 3 ĐÈN HÒA ĐB", sub: "H1 · H2 · H3 (Kiểu tối)" },
+          { x: 492, y: 34, w: 170, h: 242, code: "LN-SYNC", title: "MÁY PHÁT ĐB", sub: "G1 · G2 · G3" },
         ],
         nodes: [
           { id: "l1",  label: "L1",  x: 132, y: 86,  color: "#d97706" },
@@ -672,6 +678,7 @@
       reportFile: "7. APPARATUS.pdf",
       totalPoints: "50đ (CB: 20đ · Relay nhiệt: 15đ · Thermistor PTC: 15đ)",
       devices: "SO3636-7A (Timing Diagram 100 s, RMS) · CO3213-7X (CB / Rơ-le nhiệt / Thermistor PTC) · Flywheel",
+      rackCodes: ["SO3212-5U", "CO3213-7X", "SE2672-3Y", "SO3636-6V"],
       nameplate: {
         title: "Cài đặt ActiveServo & Bo bảo vệ CO3213-7X",
         rows: [
@@ -688,9 +695,9 @@
         title: "Đấu mạch bảo vệ động cơ qua Contactor & Rơ-le nhiệt (95–96)",
         instruction: "Mạch động lực đi qua tiếp điểm CB → Contactor K1 → Rơ-le nhiệt OL vào động cơ M; mạch điều khiển đi qua tiếp điểm thường đóng 95–96 của OL để ngắt cuộn hút A1–A2 khi quá tải.",
         boxes: [
-          { x: 18, y: 34, w: 148, h: 242, title: "NGUỒN & CB", sub: "3×400 V + Điều khiển" },
-          { x: 214, y: 34, w: 196, h: 242, title: "CONTACTOR K1 & OL", sub: "K1 · OL · 95–96 · A1–A2" },
-          { x: 458, y: 34, w: 204, h: 242, title: "ĐỘNG CƠ + PTC", sub: "M 3φ · T1–T2" },
+          { x: 18, y: 34, w: 148, h: 242, code: "SO3212-5U", title: "NGUỒN & CB", sub: "3×400 V + Điều khiển" },
+          { x: 214, y: 34, w: 196, h: 242, code: "CO3213-7X", title: "CONTACTOR K1 & OL", sub: "K1 · OL · 95–96 · A1–A2" },
+          { x: 458, y: 34, w: 204, h: 242, code: "SE2672-3Y", title: "ĐỘNG CƠ + PTC", sub: "M 3φ · T1–T2" },
         ],
         nodes: [
           { id: "cb_o",  label: "CB-out", x: 132, y: 98,  color: "#d97706" },

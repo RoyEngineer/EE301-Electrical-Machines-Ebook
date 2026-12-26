@@ -46,32 +46,98 @@
     w.nodes.forEach((n) => { nodeById[n.id] = n; });
 
     function redraw() {
+      const defsSvg =
+        '<defs>' +
+          '<linearGradient id="lnRailGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#94a3b8"/>' +
+            '<stop offset="35%" stop-color="#e2e8f0"/>' +
+            '<stop offset="70%" stop-color="#94a3b8"/>' +
+            '<stop offset="100%" stop-color="#475569"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="lnHeaderGrad" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0%" stop-color="#0a3357"/>' +
+            '<stop offset="100%" stop-color="#0f4c81"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="lnJackRing" cx="35%" cy="35%" r="70%">' +
+            '<stop offset="0%" stop-color="#f8fafc"/>' +
+            '<stop offset="65%" stop-color="#94a3b8"/>' +
+            '<stop offset="100%" stop-color="#334155"/>' +
+          '</radialGradient>' +
+          '<filter id="lnCordShadow" x="-15%" y="-15%" width="130%" height="145%">' +
+            '<feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.34"/>' +
+          '</filter>' +
+        '</defs>';
+
+      const railsSvg =
+        '<g class="vlab-din-rails" aria-hidden="true">' +
+          '<rect x="6" y="42" width="668" height="10" rx="2" fill="url(#lnRailGrad)" opacity="0.85"/>' +
+          '<rect x="6" y="256" width="668" height="10" rx="2" fill="url(#lnRailGrad)" opacity="0.85"/>' +
+        '</g>';
+
       const cordsSvg = wires.map((wr, idx) => {
         const na = nodeById[wr[0]], nb = nodeById[wr[1]];
         if (!na || !nb) return "";
         const mx = (na.x + nb.x) / 2;
         const sag = 24 + Math.min(48, Math.abs(nb.x - na.x) * 0.14);
         const my = (na.y + nb.y) / 2 + (na.y === nb.y ? sag : 12);
+        const dPath = 'M ' + na.x + ' ' + na.y + ' Q ' + mx + ' ' + my + ' ' + nb.x + ' ' + nb.y;
+        const col = esc(wr[2] || "#0f4c81");
         return (
-          '<path class="vlab-cord" data-cord-idx="' + idx + '" d="M ' + na.x + ' ' + na.y + ' Q ' + mx + ' ' + my + ' ' + nb.x + ' ' + nb.y + '" ' +
-          'stroke="' + esc(wr[2] || "#0f4c81") + '" fill="none" stroke-width="4" stroke-linecap="round"><title>Bấm để gỡ dây ' + esc(na.label) + '–' + esc(nb.label) + '</title></path>'
+          '<g class="vlab-cord-grp" data-cord-idx="' + idx + '" style="cursor:pointer;">' +
+            '<path class="vlab-cord-shadow" d="' + dPath + '" stroke="rgba(15,23,42,0.28)" fill="none" stroke-width="6.5" stroke-linecap="round"/>' +
+            '<path class="vlab-cord" data-cord-idx="' + idx + '" d="' + dPath + '" stroke="' + col + '" fill="none" stroke-width="4.2" stroke-linecap="round" filter="url(#lnCordShadow)"><title>Bấm để gỡ dây ' + esc(na.label) + '–' + esc(nb.label) + '</title></path>' +
+            '<path d="' + dPath + '" stroke="rgba(255,255,255,0.32)" fill="none" stroke-width="1.2" stroke-linecap="round" pointer-events="none"/>' +
+            '<circle cx="' + na.x + '" cy="' + na.y + '" r="5" fill="' + col + '" stroke="#0f172a" stroke-width="1" pointer-events="none"/>' +
+            '<circle cx="' + nb.x + '" cy="' + nb.y + '" r="5" fill="' + col + '" stroke="#0f172a" stroke-width="1" pointer-events="none"/>' +
+          '</g>'
         );
       }).join("");
 
-      const boxesSvg = w.boxes.map((b) => (
-        '<g class="vlab-box">' +
-        '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="11" />' +
-        '<text x="' + (b.x + b.w / 2) + '" y="' + (b.y + 24) + '" text-anchor="middle" class="vlab-box-title">' + esc(b.title) + '</text>' +
-        '<text x="' + (b.x + b.w / 2) + '" y="' + (b.y + 40) + '" text-anchor="middle" class="vlab-box-sub">' + esc(b.sub) + '</text>' +
-        '</g>'
-      )).join("");
+      const pwrLedColor = benchState.powerOn ? (benchState.tripped ? "#ef4444" : "#22c55e") : "#64748b";
+      const boxesSvg = w.boxes.map((b) => {
+        const code = b.code || "";
+        const inspectAttr = code ? ' data-inspect="eq:' + esc(code) + '"' : "";
+        const codeW = Math.max(66, code.length * 6.5 + 14);
+        const screws = [
+          [b.x + 10, b.y + 10],
+          [b.x + b.w - 10, b.y + 10],
+          [b.x + 10, b.y + b.h - 10],
+          [b.x + b.w - 10, b.y + b.h - 10],
+        ].map(([sx, sy]) => (
+          '<g pointer-events="none">' +
+            '<circle cx="' + sx + '" cy="' + sy + '" r="3.4" fill="#cbd5e1" stroke="#475569" stroke-width="0.7"/>' +
+            '<line x1="' + (sx - 2) + '" y1="' + (sy - 1.2) + '" x2="' + (sx + 2) + '" y2="' + (sy + 1.2) + '" stroke="#475569" stroke-width="0.8"/>' +
+          '</g>'
+        )).join("");
+        return (
+          '<g class="vlab-box"' + inspectAttr + '>' +
+            '<rect class="vlab-box-body" x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="9" />' +
+            '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="48" rx="9" fill="url(#lnHeaderGrad)" />' +
+            '<rect x="' + b.x + '" y="' + (b.y + 30) + '" width="' + b.w + '" height="18" fill="url(#lnHeaderGrad)" />' +
+            '<line x1="' + (b.x + 1) + '" y1="' + (b.y + 48) + '" x2="' + (b.x + b.w - 1) + '" y2="' + (b.y + 48) + '" stroke="#0ea5e9" stroke-width="1.2" opacity="0.65"/>' +
+            screws +
+            '<circle cx="' + (b.x + b.w - 18) + '" cy="' + (b.y + 22) + '" r="3.6" fill="' + pwrLedColor + '" stroke="#0f172a" stroke-width="0.7" />' +
+            '<text x="' + (b.x + b.w / 2) + '" y="' + (b.y + 22) + '" text-anchor="middle" class="vlab-box-title">' + esc(b.title) + '</text>' +
+            '<text x="' + (b.x + b.w / 2) + '" y="' + (b.y + 37) + '" text-anchor="middle" class="vlab-box-sub">' + esc(b.sub) + '</text>' +
+            (code
+              ? '<rect x="' + (b.x + b.w / 2 - codeW / 2) + '" y="' + (b.y + b.h - 24) + '" width="' + codeW + '" height="17" rx="4" class="vlab-svg-code-bg"/>' +
+                '<text x="' + (b.x + b.w / 2) + '" y="' + (b.y + b.h - 12) + '" text-anchor="middle" class="vlab-svg-code-txt">' + esc(code) + '</text>'
+              : "") +
+          '</g>'
+        );
+      }).join("");
 
       const nodesSvg = w.nodes.map((n) => {
         const isSel = benchState.selNode === n.id;
+        const lblW = Math.max(28, n.label.length * 6.8 + 10);
         return (
-          '<g class="vlab-node' + (isSel ? " selected" : "") + '" data-node-id="' + esc(n.id) + '" style="cursor:pointer;">' +
-          '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (isSel ? 13 : 10) + '" fill="' + esc(n.color) + '" stroke="#ffffff" stroke-width="2.5" />' +
-          '<text x="' + n.x + '" y="' + (n.y - 16) + '" text-anchor="middle" class="vlab-node-lbl">' + esc(n.label) + '</text>' +
+          '<g class="vlab-node' + (isSel ? " selected" : "") + '" data-node-id="' + esc(n.id) + '" data-inspect="pin:' + esc(n.label) + '" style="cursor:pointer;">' +
+            '<circle class="vlab-hit" cx="' + n.x + '" cy="' + n.y + '" r="22" fill="transparent" />' +
+            '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (isSel ? 15 : 12.5) + '" fill="url(#lnJackRing)" stroke="' + (isSel ? "#fbbf24" : "#334155") + '" stroke-width="' + (isSel ? 2.6 : 1.1) + '" />' +
+            '<circle cx="' + n.x + '" cy="' + n.y + '" r="9" fill="' + esc(n.color) + '" stroke="#ffffff" stroke-width="1.6" />' +
+            '<circle cx="' + n.x + '" cy="' + n.y + '" r="3.8" fill="#0f172a" />' +
+            '<rect x="' + (n.x - lblW / 2) + '" y="' + (n.y - 31) + '" width="' + lblW + '" height="15" rx="4" class="vlab-node-lbl-bg" />' +
+            '<text x="' + n.x + '" y="' + (n.y - 20) + '" text-anchor="middle" class="vlab-node-lbl">' + esc(n.label) + '</text>' +
           '</g>'
         );
       }).join("");
@@ -98,10 +164,11 @@
               '<button type="button" class="btn" id="vwClear">🗑 Xóa hết</button>' +
             '</div>' +
           '</div>' +
-          '<div class="vlab-status ' + esc(msg.cls) + '" style="margin-bottom:10px;">' + esc(msg.text) + '</div>' +
+          '<div class="vlab-status ' + esc(msg.cls) + '" style="margin-bottom:8px;">' + esc(msg.text) + '</div>' +
+          '<div class="vlab-inspect-hint no-print">🖱 Chuột trái: nối/gỡ dây · Di chuột: xem mã SP · Chuột phải vào thiết bị/chốt: giải thích chi tiết (Mobile: nhấn giữ)</div>' +
           '<div class="vlab-wiring-wrap">' +
             '<svg class="vlab-wiring-svg" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">' +
-              boxesSvg + cordsSvg + nodesSvg +
+              defsSvg + railsSvg + boxesSvg + cordsSvg + nodesSvg +
             '</svg>' +
           '</div>' +
           '<ul class="vlab-wire-checklist">' + reqList + '</ul>' +

@@ -36,7 +36,7 @@ Mở trực tiếp **`index.html`** bằng trình duyệt bất kỳ — không 
 
 ## 5 công cụ tương tác & Tệp xuất bản
 - 🖍 **Highlight 4 màu & Ghi chú trực tiếp trên văn bản:** bôi đen đoạn chữ bất kỳ để tô màu (Vàng / Xanh lá / Xanh dương / Hồng), gắn ghi chú, xem & nhảy nhanh trong Drawer (`🖍`), xuất/nhập cùng file `.json`.
-- 🔬 **Phòng Lab ảo v2 — đủ 7 bài thí nghiệm (Lucas-Nülle 0.3 kW / ActiveServo, 100% offline):** `chapters/vlab.html` (4 bước: ① Đấu dây tương tác & Preset nhãn máy · ② Vận hành & đồ thị ActiveServo đa kênh + thử thách lỗi ẩn · ③ 38 câu hỏi đánh giá cuối bài · ④ Phiếu Báo Cáo EIU In / Lưu PDF & xuất CSV)
+- 🔬 **Phòng Lab ảo v3 — đủ 7 bài thí nghiệm (Lucas-Nülle 0.3 kW / ActiveServo, 100% offline):** `chapters/vlab.html` (mã sản phẩm thật `SO/SE/CO`, di chuột/chuột phải xem giải thích thiết bị & chốt cắm, hướng dẫn từng bước, tối ưu cảm ứng + 4 bước: ① Đấu dây tương tác & Preset nhãn máy · ② Vận hành & ActiveServo đa kênh · ③ 38 câu hỏi đánh giá · ④ Phiếu Báo Cáo EIU In / Lưu PDF & xuất CSV)
 - 🧭 **Lộ trình & 8 nhóm công thức KaTeX offline:** `chapters/roadmap.html`
 - 📝 **Trắc nghiệm 120 câu (8 chủ đề, 15 câu/chủ đề):** `chapters/quiz.html` (Thi thử 32 câu, ôn theo chủ đề, làm lại câu sai, xem toàn bộ đáp án)
 - 🔍 **Tìm kiếm toàn văn (có dấu / không dấu):** `chapters/search.html`

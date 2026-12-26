@@ -19,6 +19,8 @@
   const BENCH = {
     activeLab: "lab1",
     activeStage: "run", // wiring | run | quiz | report
+    guidedOn: false,
+    guidedStep: 0,
     powerOn: true,
     tripped: false,
     tripReason: "",
@@ -749,10 +751,94 @@
 
   // ==================== UI HELPERS ====================
   function sliderHtml(id, label, min, max, step, val, unit) {
-    return '<div class="vlab-control"><label for="' + id + '"><span>' + label + '</span><strong id="' + id + '_v">' + val + (unit ? " " + unit : "") + '</strong></label><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" /></div>';
+    return '<div class="vlab-control" data-inspect="ctrl:' + escHtml(id) + '"><label for="' + id + '"><span>' + label + '</span><strong id="' + id + '_v">' + val + (unit ? " " + unit : "") + '</strong></label><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" /></div>';
   }
   function metersHtml(items) {
-    return '<div class="vlab-meters">' + items.map((it) => '<div class="vlab-meter"><div class="vlab-meter-lbl">' + it[0] + '</div><div class="vlab-meter-val">' + it[1] + '</div></div>').join("") + '</div>';
+    return '<div class="vlab-meters">' + items.map((it) => '<div class="vlab-meter" data-inspect="meter:' + escHtml(it[0]) + '"><div class="vlab-meter-lbl">' + it[0] + '</div><div class="vlab-meter-val">' + it[1] + '</div></div>').join("") + '</div>';
+  }
+  function renderRackStripHtml(lab) {
+    const spec = (window.EE301_VLAB_SPECS || {})[lab];
+    const cat = window.EE301_VLAB_CATALOG;
+    const codes = (spec && spec.rackCodes) || [];
+    if (!codes.length || !cat) return "";
+    const ledCls = BENCH.powerOn ? (BENCH.tripped ? "trip" : "on") : "off";
+    const cards = codes.map((code) => {
+      const eq = cat.EQUIPMENT[code] || { code, name: code, category: "Module" };
+      return (
+        '<div class="vlab-rack-card" data-inspect="eq:' + escHtml(code) + '">' +
+          '<div class="vlab-rack-top">' +
+            '<span class="vlab-code-pill">' + escHtml(code) + '</span>' +
+            '<span class="vlab-rack-right">' +
+              '<span class="vlab-led ' + ledCls + '" title="' + (BENCH.powerOn ? "Đang có điện" : "Đang ngắt điện") + '"></span>' +
+              '<button type="button" class="vlab-info-btn" data-inspect-open="eq:' + escHtml(code) + '" title="Xem giải thích thiết bị ' + escHtml(code) + '" aria-label="Thông tin ' + escHtml(code) + '">ⓘ</button>' +
+            '</span>' +
+          '</div>' +
+          '<div class="vlab-rack-name">' + escHtml(eq.name) + '</div>' +
+        '</div>'
+      );
+    }).join("");
+    return (
+      '<div class="vlab-rack-wrap no-print">' +
+        '<div class="vlab-rack-head"><span>🧰 Cụm thiết bị thật Lucas-Nülle trên bàn Lab</span><span class="vlab-inspect-hint-inline">Di chuột / Chuột phải (Mobile: bấm ⓘ)</span></div>' +
+        '<div class="vlab-rack-strip">' + cards + '</div>' +
+      '</div>'
+    );
+  }
+  function renderGuidedBar() {
+    const bar = $("vlabGuidedBar");
+    const btn = $("vlabGuideToggle");
+    if (btn) btn.className = "btn " + (BENCH.guidedOn ? "btn-primary" : "");
+    document.querySelectorAll(".vlab-guide-pulse").forEach((el) => el.classList.remove("vlab-guide-pulse"));
+    if (!bar) return;
+    if (!BENCH.guidedOn) { bar.innerHTML = ""; return; }
+    const cat = window.EE301_VLAB_CATALOG;
+    const steps = (cat && cat.GUIDED_STEPS && cat.GUIDED_STEPS[BENCH.activeLab]) || [];
+    if (!steps.length) { bar.innerHTML = ""; return; }
+    const idx = clamp(BENCH.guidedStep, 0, steps.length - 1);
+    BENCH.guidedStep = idx;
+    const st = steps[idx];
+    const stageNames = { wiring: "Bước 1 · Đấu dây", run: "Bước 2 · Vận hành", quiz: "Bước 3 · Câu hỏi", report: "Bước 4 · Báo cáo" };
+    bar.innerHTML =
+      '<div class="vlab-guided-bar">' +
+        '<div class="vgb-main">' +
+          '<div class="vgb-meta"><span class="vlab-code-pill">Hướng dẫn ' + (idx + 1) + '/' + steps.length + '</span><span class="vgb-stage">' + escHtml(stageNames[st.stage] || st.stage) + '</span></div>' +
+          '<div class="vgb-title">' + escHtml(st.title) + '</div>' +
+          '<div class="vgb-text">' + escHtml(st.text) + '</div>' +
+        '</div>' +
+        '<div class="vgb-actions">' +
+          '<button type="button" class="btn" id="vgbPrev" ' + (idx === 0 ? "disabled" : "") + '>← Trước</button>' +
+          '<button type="button" class="btn btn-primary" id="vgbGo">🎯 Đi tới bước này</button>' +
+          '<button type="button" class="btn" id="vgbNext" ' + (idx === steps.length - 1 ? "disabled" : "") + '>Tiếp →</button>' +
+          '<button type="button" class="btn" id="vgbClose" title="Đóng hướng dẫn">✕ Tắt</button>' +
+        '</div>' +
+      '</div>';
+
+    const applyPulse = () => {
+      document.querySelectorAll(".vlab-guide-pulse").forEach((el) => el.classList.remove("vlab-guide-pulse"));
+      if (BENCH.activeStage !== st.stage || !st.selector) return;
+      const target = document.querySelector(st.selector);
+      if (target) {
+        target.classList.add("vlab-guide-pulse");
+      }
+    };
+    applyPulse();
+
+    const pBtn = $("vgbPrev"), nBtn = $("vgbNext"), gBtn = $("vgbGo"), cBtn = $("vgbClose");
+    if (pBtn) pBtn.onclick = () => { BENCH.guidedStep = Math.max(0, idx - 1); renderGuidedBar(); };
+    if (nBtn) nBtn.onclick = () => { BENCH.guidedStep = Math.min(steps.length - 1, idx + 1); renderGuidedBar(); };
+    if (gBtn) gBtn.onclick = () => {
+      if (BENCH.activeStage !== st.stage) {
+        BENCH.activeStage = st.stage;
+        renderActiveView();
+      } else {
+        applyPulse();
+      }
+      setTimeout(() => {
+        const tgt = st.selector ? document.querySelector(st.selector) : null;
+        if (tgt && tgt.scrollIntoView) tgt.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+    };
+    if (cBtn) cBtn.onclick = () => { BENCH.guidedOn = false; renderGuidedBar(); };
   }
 
   function renderFormulaExtras(lab, d) {
@@ -834,9 +920,17 @@
   }
 
   function syncPowerBarUI() {
-    const pBtn = $("vlabPowerBtn"), rBadge = $("vlabRubric");
+    const pBtn = $("vlabPowerBtn"), rBadge = $("vlabRubric"), pLed = $("vlabPowerLed");
     if (pBtn) { pBtn.textContent = BENCH.powerOn ? "⏻ Ngắt nguồn" : "⚡ Đóng nguồn"; pBtn.className = "btn " + (BENCH.powerOn ? "btn-done-active" : "btn-primary"); }
+    if (pLed) {
+      const stateCls = BENCH.tripped ? "trip" : (BENCH.powerOn ? "on" : "off");
+      pLed.className = "vlab-power-status " + stateCls;
+      pLed.innerHTML = '<span class="vlab-led ' + stateCls + '"></span><span>' + (BENCH.tripped ? "TRIP" : (BENCH.powerOn ? "POWER ON" : "OFF")) + '</span>';
+    }
     if (rBadge) { rBadge.textContent = "🛡 Rubric an toàn: " + BENCH.rubricSafety + "/10đ"; rBadge.className = "vlab-rubric " + (BENCH.rubricSafety >= 10 ? "ok" : BENCH.rubricSafety >= 6 ? "warn" : "danger"); }
+    document.querySelectorAll(".vlab-rack-card .vlab-led").forEach((el) => {
+      el.className = "vlab-led " + (BENCH.tripped ? "trip" : (BENCH.powerOn ? "on" : "off"));
+    });
   }
 
   function updateStageBadges() {
@@ -869,51 +963,51 @@
     const cBox = $("vlabControls"); if (!cBox) return;
     const s = STATE[lab]; let html = "";
     if (lab === "lab1") {
-      html += '<div class="vlab-control"><label><span>Mục thí nghiệm (1. TRANSFORMER.pdf)</span></label><select id="l1_mode"><option value="OC">1.1–1.2 Không tải (OC — Bảng 1.2)</option><option value="R">1.3 Tải bóng đèn (R)</option><option value="L">1.3 Tải cuộn dây (L)</option><option value="C">1.3 Tải tụ điện (C — VR âm)</option><option value="IRON">1.4 Tổn hao sắt từ (RFe, XH)</option><option value="SC">1.5 Ngắn mạch (Iđm=0.145 A)</option><option value="3P">2.1–2.3 MBA 3 pha (Yy0/YNy0/Yz11/Dy5)</option></select></div>';
+      html += '<div class="vlab-control" data-inspect="ctrl:l1_mode"><label><span>Mục thí nghiệm (1. TRANSFORMER.pdf)</span></label><select id="l1_mode"><option value="OC">1.1–1.2 Không tải (OC — Bảng 1.2)</option><option value="R">1.3 Tải bóng đèn (R)</option><option value="L">1.3 Tải cuộn dây (L)</option><option value="C">1.3 Tải tụ điện (C — VR âm)</option><option value="IRON">1.4 Tổn hao sắt từ (RFe, XH)</option><option value="SC">1.5 Ngắn mạch (Iđm=0.145 A)</option><option value="3P">2.1–2.3 MBA 3 pha (Yy0/YNy0/Yz11/Dy5)</option></select></div>';
       html += sliderHtml("l1_u1", "Điện áp sơ cấp U1", 0, s.mode === "SC" ? 40 : 230, 1, s.u1, "V");
       if (s.mode === "R" || s.mode === "L" || s.mode === "C" || s.mode === "3P") html += sliderHtml("l1_load", "Mức mang tải", 0, 120, 5, s.loadPct, "%");
       if (s.mode === "3P") {
-        html += '<div class="vlab-control"><label><span>Tổ đấu dây</span></label><select id="l1_vec"><option value="Yy0">Yy0</option><option value="YNy0">YNy0</option><option value="Yz11">Yz11</option><option value="Dy5">Dy5</option></select></div>';
-        html += '<div class="vlab-control"><label><span>Tình trạng tải</span></label><select id="l1_bal"><option value="sym">Đối xứng</option><option value="unb1">1 pha lệch</option><option value="unb2">2 pha lệch</option></select></div>';
+        html += '<div class="vlab-control" data-inspect="ctrl:l1_vec"><label><span>Tổ đấu dây</span></label><select id="l1_vec"><option value="Yy0">Yy0</option><option value="YNy0">YNy0</option><option value="Yz11">Yz11</option><option value="Dy5">Dy5</option></select></div>';
+        html += '<div class="vlab-control" data-inspect="ctrl:l1_bal"><label><span>Tình trạng tải</span></label><select id="l1_bal"><option value="sym">Đối xứng</option><option value="unb1">1 pha lệch</option><option value="unb2">2 pha lệch</option></select></div>';
       }
     } else if (lab === "lab2") {
-      html += '<div class="vlab-control"><label><span>Mục thí nghiệm</span></label><select id="l2_mode"><option value="motor">1.1 / 1.3 Động cơ DC (Bảng 2.2)</option><option value="speed">1.2 Điều khiển tốc độ (Bảng 2.3/2.4)</option><option value="gen">2.1–2.3 Máy phát DC (Bảng 2.5–2.7)</option></select></div>';
+      html += '<div class="vlab-control" data-inspect="ctrl:l2_mode"><label><span>Mục thí nghiệm</span></label><select id="l2_mode"><option value="motor">1.1 / 1.3 Động cơ DC (Bảng 2.2)</option><option value="speed">1.2 Điều khiển tốc độ (Bảng 2.3/2.4)</option><option value="gen">2.1–2.3 Máy phát DC (Bảng 2.5–2.7)</option></select></div>';
       html += sliderHtml("l2_if", "Dòng kích từ If", 0, 0.45, 0.01, s.ifA, "A");
-      if (s.mode === "gen") { html += sliderHtml("l2_n", "Tốc độ n", 1200, 2000, 100, s.nDrive, "rpm") + sliderHtml("l2_rl", "R tải", 100, 1000, 20, s.rLoad, "Ω") + '<div class="vlab-control"><label><span>Mức kích từ</span></label><select id="l2_pct"><option value="100">100% Ikt</option><option value="50">50% Ikt</option></select></div><div class="vlab-control vlab-checks"><label><input type="checkbox" id="l2_pol" ' + (s.polRev ? "checked" : "") + '/> Đảo cực kích từ (Hình 2.6)</label></div>'; }
+      if (s.mode === "gen") { html += sliderHtml("l2_n", "Tốc độ n", 1200, 2000, 100, s.nDrive, "rpm") + sliderHtml("l2_rl", "R tải", 100, 1000, 20, s.rLoad, "Ω") + '<div class="vlab-control" data-inspect="ctrl:l2_if"><label><span>Mức kích từ</span></label><select id="l2_pct"><option value="100">100% Ikt</option><option value="50">50% Ikt</option></select></div><div class="vlab-control vlab-checks" data-inspect="ctrl:l2_pol"><label><input type="checkbox" id="l2_pol" ' + (s.polRev ? "checked" : "") + '/> Đảo cực kích từ (Hình 2.6)</label></div>'; }
       else { html += sliderHtml("l2_ua", "Điện áp Ua", 0, 220, 10, s.ua, "V") + sliderHtml("l2_m", "Mô-men M", 0, 1.8, 0.1, s.mLoad, "N·m"); if (s.mode === "speed") html += sliderHtml("l2_radd", "R_phụ", 0, 40, 2, s.rAdd, "Ω"); }
     } else if (lab === "lab3") {
-      html += '<div class="vlab-control"><label><span>Mục thí nghiệm</span></label><select id="l3_mode"><option value="cap">2. Tụ khởi động/chạy (Bảng 4.7)</option><option value="split">Dây quấn phụ điện trở</option><option value="univ_dc">1.1.1 Vạn năng DC (Bảng 4.2)</option><option value="univ_ac">1.1.2 Vạn năng AC (Bảng 4.3)</option></select></div>';
+      html += '<div class="vlab-control" data-inspect="ctrl:l3_mode"><label><span>Mục thí nghiệm</span></label><select id="l3_mode"><option value="cap">2. Tụ khởi động/chạy (Bảng 4.7)</option><option value="split">Dây quấn phụ điện trở</option><option value="univ_dc">1.1.1 Vạn năng DC (Bảng 4.2)</option><option value="univ_ac">1.1.2 Vạn năng AC (Bảng 4.3)</option></select></div>';
       html += sliderHtml("l3_u", "Điện áp U", 120, 230, 5, s.u, "V");
       if (s.mode.startsWith("univ")) html += sliderHtml("l3_nset", "Speed Control n", 2000, 3500, 250, s.nSet, "rpm");
-      else if (s.mode === "cap") { html += sliderHtml("l3_nset", "Speed Control n", 2870, 2980, 10, clamp(s.nSet, 2870, 2980), "rpm") + sliderHtml("l3_cap", "Tụ C", 0, 25, 1, s.capUf, "μF") + '<div class="vlab-control"><label><span>Loại tải (Mục 2.3)</span></label><select id="l3_lp"><option value="pump">Pump / Fan</option><option value="hoist">Hoist Drive</option></select></div><div class="vlab-control vlab-checks"><label><input type="checkbox" id="l3_f3" ' + (s.f3CaOpen ? "checked" : "") + '/> Ngắt cầu nối F3–CA</label></div>'; }
+      else if (s.mode === "cap") { html += sliderHtml("l3_nset", "Speed Control n", 2870, 2980, 10, clamp(s.nSet, 2870, 2980), "rpm") + sliderHtml("l3_cap", "Tụ C", 0, 25, 1, s.capUf, "μF") + '<div class="vlab-control" data-inspect="ctrl:l3_lp"><label><span>Loại tải (Mục 2.3)</span></label><select id="l3_lp"><option value="pump">Pump / Fan</option><option value="hoist">Hoist Drive</option></select></div><div class="vlab-control vlab-checks" data-inspect="ctrl:l3_f3"><label><input type="checkbox" id="l3_f3" ' + (s.f3CaOpen ? "checked" : "") + '/> Ngắt cầu nối F3–CA</label></div>'; }
       else html += sliderHtml("l3_m", "Mô-men M", 0.1, 1.5, 0.05, s.mLoad, "N·m");
-      if (s.mode === "cap" || s.mode === "split") html += '<div class="vlab-control vlab-checks"><label><input type="checkbox" id="l3_rev" ' + (s.revAux ? "checked" : "") + '/> Đảo cực cuộn phụ (Hình 4.12)</label></div>';
+      if (s.mode === "cap" || s.mode === "split") html += '<div class="vlab-control vlab-checks" data-inspect="ctrl:l3_rev"><label><input type="checkbox" id="l3_rev" ' + (s.revAux ? "checked" : "") + '/> Đảo cực cuộn phụ (Hình 4.12)</label></div>';
     } else if (lab === "lab4") {
-      html += '<div class="vlab-control"><label><span>Kiểu đấu</span></label><select id="l4_conn"><option value="Y">Sao (Y — Bảng 5.2a)</option><option value="D">Tam giác (Δ — Bảng 5.2b)</option></select></div>';
-      html += '<div class="vlab-control"><label><span>Tải động ActiveServo (Mục 1.3)</span></label><select id="l4_load"><option value="torque">Torque Control</option><option value="fly500">Flywheel — 500 rpm</option><option value="fly1000">Flywheel — 1000 rpm</option><option value="fly1500">Flywheel — 1500 rpm</option><option value="cal4">Calender L1 = 4</option><option value="cal8">Calender L1 = 8</option></select></div>';
+      html += '<div class="vlab-control" data-inspect="ctrl:l4_conn"><label><span>Kiểu đấu</span></label><select id="l4_conn"><option value="Y">Sao (Y — Bảng 5.2a)</option><option value="D">Tam giác (Δ — Bảng 5.2b)</option></select></div>';
+      html += '<div class="vlab-control" data-inspect="ctrl:l4_load"><label><span>Tải động ActiveServo (Mục 1.3)</span></label><select id="l4_load"><option value="torque">Torque Control</option><option value="fly500">Flywheel — 500 rpm</option><option value="fly1000">Flywheel — 1000 rpm</option><option value="fly1500">Flywheel — 1500 rpm</option><option value="cal4">Calender L1 = 4</option><option value="cal8">Calender L1 = 8</option></select></div>';
       html += sliderHtml("l4_m", "Mô-men cản M", 0, 2.5, 0.1, s.mLoad, "N·m");
-      html += '<div class="vlab-control"><label><span>Tụ bù Q (Mục 1.4)</span></label><select id="l4_cap"><option value="0">0 μF/pha</option><option value="1">1 μF/pha</option><option value="2">2 μF/pha</option></select></div>';
-      html += '<div class="vlab-control vlab-checks"><label><input type="checkbox" id="l4_rev" ' + (s.phaseSeq < 0 ? "checked" : "") + '/> Đảo thứ tự 2 pha</label></div>';
+      html += '<div class="vlab-control" data-inspect="ctrl:l4_cap"><label><span>Tụ bù Q (Mục 1.4)</span></label><select id="l4_cap"><option value="0">0 μF/pha</option><option value="1">1 μF/pha</option><option value="2">2 μF/pha</option></select></div>';
+      html += '<div class="vlab-control vlab-checks" data-inspect="ctrl:l4_rev"><label><input type="checkbox" id="l4_rev" ' + (s.phaseSeq < 0 ? "checked" : "") + '/> Đảo thứ tự 2 pha</label></div>';
     } else if (lab === "lab5") {
-      html += '<div class="vlab-control"><label><span>Mục thí nghiệm</span></label><select id="l5_sub"><option value="dahlander">1. Dahlander Δ–YY (20đ)</option><option value="two_wind">2. Hai cuộn dây riêng (20đ)</option><option value="wound">Rotor dây quấn</option><option value="fault">3. Mô phỏng 8 lỗi (10đ)</option></select></div>';
-      if (s.subMode === "dahlander") html += '<div class="vlab-control"><label><span>Cấp tốc độ</span></label><select id="l5_dah"><option value="D">Δ — 4 cực</option><option value="YY">YY — 2 cực</option></select></div><div class="vlab-control"><label><span>Dạng tải</span></label><select id="l5_dload"><option value="pump">Pump/Fan (Bảng 3.4c)</option><option value="lift">Lifting Drive (Bảng 5.4d)</option></select></div>';
-      else if (s.subMode === "two_wind") html += '<div class="vlab-control"><label><span>Cuộn dây</span></label><select id="l5_tw"><option value="1">Cuộn 1 — 4 cực</option><option value="2">Cuộn 2 — 2 cực</option></select></div>' + sliderHtml("l5_m", "Mô-men M", 0.2, 1.8, 0.05, s.mLoad, "N·m");
+      html += '<div class="vlab-control" data-inspect="ctrl:l5_sub"><label><span>Mục thí nghiệm</span></label><select id="l5_sub"><option value="dahlander">1. Dahlander Δ–YY (20đ)</option><option value="two_wind">2. Hai cuộn dây riêng (20đ)</option><option value="wound">Rotor dây quấn</option><option value="fault">3. Mô phỏng 8 lỗi (10đ)</option></select></div>';
+      if (s.subMode === "dahlander") html += '<div class="vlab-control" data-inspect="ctrl:l5_dah"><label><span>Cấp tốc độ</span></label><select id="l5_dah"><option value="D">Δ — 4 cực</option><option value="YY">YY — 2 cực</option></select></div><div class="vlab-control" data-inspect="ctrl:l5_dload"><label><span>Dạng tải</span></label><select id="l5_dload"><option value="pump">Pump/Fan (Bảng 3.4c)</option><option value="lift">Lifting Drive (Bảng 5.4d)</option></select></div>';
+      else if (s.subMode === "two_wind") html += '<div class="vlab-control" data-inspect="ctrl:l5_tw"><label><span>Cuộn dây</span></label><select id="l5_tw"><option value="1">Cuộn 1 — 4 cực</option><option value="2">Cuộn 2 — 2 cực</option></select></div>' + sliderHtml("l5_m", "Mô-men M", 0.2, 1.8, 0.05, s.mLoad, "N·m");
       else if (s.subMode === "wound") html += sliderHtml("l5_rext", "Biến trở rotor R_phụ", 0, 12, 1, s.rExt, "Ω") + sliderHtml("l5_m", "Mô-men M", 0.2, 2.0, 0.05, s.mLoad, "N·m");
-      else html += '<div class="vlab-control"><label><span>8 công tắc lỗi (Bảng 5.10–5.12)</span></label><select id="l5_fault">' + Object.keys(FAULT_DB).map((k) => '<option value="' + k + '">' + escHtml(FAULT_DB[k].label) + '</option>').join("") + '</select></div>';
+      else html += '<div class="vlab-control" data-inspect="ctrl:l5_fault"><label><span>8 công tắc lỗi (Bảng 5.10–5.12)</span></label><select id="l5_fault">' + Object.keys(FAULT_DB).map((k) => '<option value="' + k + '">' + escHtml(FAULT_DB[k].label) + '</option>').join("") + '</select></div>';
     } else if (lab === "lab6") {
-      html += '<div class="vlab-control"><label><span>Mục thí nghiệm</span></label><select id="l6_sub"><option value="vcurve">1. ĐCĐB &amp; V-Curve (20đ)</option><option value="gen">2. Máy phát ĐB (10đ)</option><option value="sync">3. Hòa đồng bộ &amp; Cấp P/Q</option></select></div>';
-      if (s.subMode === "vcurve") html += sliderHtml("l6_ikt", "Dòng kích từ Ikt", 0.1, 0.95, 0.05, s.ikt, "A") + sliderHtml("l6_m", "Mô-men tải M", 0.1, 2.0, 0.1, s.mMotor, "N·m") + '<div class="vlab-control vlab-checks"><label><input type="checkbox" id="l6_rev" ' + (s.revSync ? "checked" : "") + '/> Đảo chiều quay ĐCĐB (Hình 6.11)</label></div>';
+      html += '<div class="vlab-control" data-inspect="ctrl:l6_sub"><label><span>Mục thí nghiệm</span></label><select id="l6_sub"><option value="vcurve">1. ĐCĐB &amp; V-Curve (20đ)</option><option value="gen">2. Máy phát ĐB (10đ)</option><option value="sync">3. Hòa đồng bộ &amp; Cấp P/Q</option></select></div>';
+      if (s.subMode === "vcurve") html += sliderHtml("l6_ikt", "Dòng kích từ Ikt", 0.1, 0.95, 0.05, s.ikt, "A") + sliderHtml("l6_m", "Mô-men tải M", 0.1, 2.0, 0.1, s.mMotor, "N·m") + '<div class="vlab-control vlab-checks" data-inspect="eq:LN-SYNC"><label><input type="checkbox" id="l6_rev" ' + (s.revSync ? "checked" : "") + '/> Đảo chiều quay ĐCĐB (Hình 6.11)</label></div>';
       else if (s.subMode === "gen") html += sliderHtml("l6_ikt", "Ikt (Bảng 6.4)", 0.2, 0.95, 0.05, s.ikt, "A") + sliderHtml("l6_ng", "Tốc độ n (Bảng 6.5)", 500, 1500, 250, s.nGen, "rpm") + sliderHtml("l6_rg", "Tải R (Bảng 6.6)", 1100, 2000, 100, s.rGen, "Ω");
-      else if (!s.synced) html += sliderHtml("l6_ug", "Ug", 350, 430, 1, s.ug, "V") + sliderHtml("l6_fg", "fg", 48, 52, 0.05, s.fg, "Hz") + '<div class="vlab-control"><label><span>Kiểu 3 đèn</span></label><select id="l6_lamp"><option value="dark">Đèn tối (Hình 6.14)</option><option value="bright">Đèn sáng</option><option value="darkbright">Sáng–Tối</option></select></div><div class="vlab-control vlab-checks"><label><input type="checkbox" id="l6_seq" ' + (s.phaseOk ? "checked" : "") + '/> Đúng thứ tự pha lưới</label></div><button class="btn btn-primary" id="l6_syncBtn" type="button" style="width:100%;justify-content:center;">⚡ ĐÓNG CẦU DAO HÒA LƯỚI</button>';
+      else if (!s.synced) html += sliderHtml("l6_ug", "Ug", 350, 430, 1, s.ug, "V") + sliderHtml("l6_fg", "fg", 48, 52, 0.05, s.fg, "Hz") + '<div class="vlab-control" data-inspect="ctrl:l6_lamp"><label><span>Kiểu 3 đèn</span></label><select id="l6_lamp"><option value="dark">Đèn tối (Hình 6.14)</option><option value="bright">Đèn sáng</option><option value="darkbright">Sáng–Tối</option></select></div><div class="vlab-control vlab-checks" data-inspect="ctrl:l6_seq"><label><input type="checkbox" id="l6_seq" ' + (s.phaseOk ? "checked" : "") + '/> Đúng thứ tự pha lưới</label></div><button class="btn btn-primary" id="l6_syncBtn" data-inspect="ctrl:l6_syncBtn" type="button" style="width:100%;justify-content:center;">⚡ ĐÓNG CẦU DAO HÒA LƯỚI</button>';
       else html += sliderHtml("l6_ikt", "Ikt (Bảng 6.7, M=−0.4)", 0.2, 0.95, 0.05, s.ikt, "A") + '<button class="btn" id="l6_unsyncBtn" type="button" style="width:100%;justify-content:center;">⏻ Cắt khỏi lưới</button>';
     } else {
-      html += '<div class="vlab-control"><label><span>Khí cụ bảo vệ (7. APPARATUS.pdf)</span></label><select id="l7_sub"><option value="cb">1. CB bảo vệ động cơ (20đ)</option><option value="ol">2. Rơ-le nhiệt (15đ)</option><option value="ptc">3. Thermistor PTC + Flywheel (15đ)</option></select></div>';
+      html += '<div class="vlab-control" data-inspect="ctrl:l7_sub"><label><span>Khí cụ bảo vệ (7. APPARATUS.pdf)</span></label><select id="l7_sub"><option value="cb">1. CB bảo vệ động cơ (20đ)</option><option value="ol">2. Rơ-le nhiệt (15đ)</option><option value="ptc">3. Thermistor PTC + Flywheel (15đ)</option></select></div>';
       html += sliderHtml("l7_ir", "Dòng chỉnh định Ir", 0.6, 1.6, 0.05, s.ir, "A");
       if (s.subMode === "cb") html += sliderHtml("l7_mult", "Bội số ngắn mạch/SC (I/Ir)", 1.0, 8.0, 0.1, s.multiple, "×Ir");
       if (s.subMode === "ptc") html += sliderHtml("l7_m", "Mô-men tải M", 0.6, 2.8, 0.1, s.mLoad, "N·m");
-      else html += '<div class="vlab-control"><label><span>Biên dạng M(t) 3 bậc (Hình 5.2/5.4)</span></label><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;"><input class="btn" type="number" id="l7_m1" step="0.1" value="' + s.mStep1 + '" title="0-30s" /><input class="btn" type="number" id="l7_m2" step="0.1" value="' + s.mStep2 + '" title="30-65s" /><input class="btn" type="number" id="l7_m3" step="0.1" value="' + s.mStep3 + '" title="65-100s" /></div></div>';
-      html += '<div class="vlab-control vlab-checks" style="display:flex;gap:10px;flex-wrap:wrap;"><label><input type="checkbox" id="l7_cT" ' + (s.chT ? "checked" : "") + '/> T</label><label><input type="checkbox" id="l7_cI" ' + (s.chI ? "checked" : "") + '/> I</label><label><input type="checkbox" id="l7_cM" ' + (s.chM ? "checked" : "") + '/> M</label><label><input type="checkbox" id="l7_cN" ' + (s.chN ? "checked" : "") + '/> n</label></div>';
-      html += '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-primary" id="l7_playBtn" type="button">' + (s.running ? "⏸ Tạm dừng" : "▶ Chạy 100 s") + '</button><button class="btn" id="l7_rstBtn" type="button">↺ t=0</button><select id="l7_spd" class="btn"><option value="1">1×</option><option value="5">5×</option><option value="10">10×</option></select></div>';
+      else html += '<div class="vlab-control" data-inspect="eq:CO3213-7X"><label><span>Biên dạng M(t) 3 bậc (Hình 5.2/5.4)</span></label><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;"><input class="btn" type="number" id="l7_m1" step="0.1" value="' + s.mStep1 + '" title="0-30s" /><input class="btn" type="number" id="l7_m2" step="0.1" value="' + s.mStep2 + '" title="30-65s" /><input class="btn" type="number" id="l7_m3" step="0.1" value="' + s.mStep3 + '" title="65-100s" /></div></div>';
+      html += '<div class="vlab-control vlab-checks" data-inspect="eq:SO3636-6V" style="display:flex;gap:10px;flex-wrap:wrap;"><label><input type="checkbox" id="l7_cT" ' + (s.chT ? "checked" : "") + '/> T</label><label><input type="checkbox" id="l7_cI" ' + (s.chI ? "checked" : "") + '/> I</label><label><input type="checkbox" id="l7_cM" ' + (s.chM ? "checked" : "") + '/> M</label><label><input type="checkbox" id="l7_cN" ' + (s.chN ? "checked" : "") + '/> n</label></div>';
+      html += '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-primary" id="l7_playBtn" data-inspect="ctrl:l7_playBtn" type="button">' + (s.running ? "⏸ Tạm dừng" : "▶ Chạy 100 s") + '</button><button class="btn" id="l7_rstBtn" type="button">↺ t=0</button><select id="l7_spd" class="btn"><option value="1">1×</option><option value="5">5×</option><option value="10">10×</option></select></div>';
     }
     cBox.innerHTML = html;
 
@@ -944,22 +1038,26 @@
     const info = getCurrentSpec(lab);
     const hintText = info && info.sub ? info.sub.analysisHint : "";
     body.innerHTML =
+      renderRackStripHtml(lab) +
       '<div class="vlab-status ok" id="vlabStatus">Sẵn sàng vận hành bàn thử nghiệm 0.3 kW.</div>' +
       '<div class="vlab-grid">' +
         '<div class="vlab-panel"><h3 class="vlab-panel-title">🎛 Bảng điều khiển thiết bị</h3><div id="vlabControls"></div></div>' +
-        '<div class="vlab-panel"><h3 class="vlab-panel-title">📟 Đồng hồ đa năng SO5127-1Z</h3><div id="vlabMeters"></div><div id="vlabExtras"></div></div>' +
+        '<div class="vlab-panel vlab-lcd-panel" data-inspect="eq:SO5127-1Z">' +
+          '<div class="vlab-lcd-head"><h3 class="vlab-panel-title" style="margin:0;">📟 Đồng hồ đa năng RMS</h3><span class="vlab-code-pill">SO5127-1Z</span></div>' +
+          '<div id="vlabMeters"></div><div id="vlabExtras"></div>' +
+        '</div>' +
       '</div>' +
       '<div id="vlabChartTabs"></div>' +
       '<div class="vlab-canvas-grid">' +
-        '<div class="vlab-canvas-card"><canvas id="vlabC1" height="295"></canvas></div>' +
-        '<div class="vlab-canvas-card"><canvas id="vlabC2" height="295"></canvas></div>' +
+        '<div class="vlab-canvas-card" data-inspect="eq:SO3636-7A"><div class="vlab-scope-head"><span>ActiveServo · PC Mode · Biểu đồ đặc tính</span><span class="vlab-code-pill">SO3636-7A</span></div><canvas id="vlabC1" height="295"></canvas></div>' +
+        '<div class="vlab-canvas-card" data-inspect="eq:SO3636-7A"><div class="vlab-scope-head"><span>ActiveServo · Mô phỏng trực quan / Dao động ký</span><span class="vlab-code-pill">PC Mode</span></div><canvas id="vlabC2" height="295"></canvas></div>' +
       '</div>' +
       '<div class="vlab-panel" style="margin-top:14px;">' +
         '<div class="vlab-log-head">' +
           '<h3 class="vlab-panel-title" style="margin:0;">📋 Bảng số liệu báo cáo Lab EIU (ActiveServo Logger)</h3>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-            '<button type="button" class="btn btn-primary" id="vlabSweepBtn">⚡ Đo theo bảng báo cáo EIU</button>' +
-            '<button type="button" class="btn" id="vlabLogBtn">📋 Ghi điểm đo</button>' +
+            '<button type="button" class="btn btn-primary" id="vlabSweepBtn" data-inspect="ctrl:vlabSweepBtn">⚡ Đo theo bảng báo cáo EIU</button>' +
+            '<button type="button" class="btn" id="vlabLogBtn" data-inspect="ctrl:vlabLogBtn">📋 Ghi điểm đo</button>' +
             '<button type="button" class="btn" id="vlabHintBtn">💡 Gợi ý nhận xét</button>' +
             '<button type="button" class="btn" id="vlabClearBtn">🗑 Xóa bảng</button>' +
             '<button type="button" class="btn" id="vlabCsvBtn">📥 Xuất CSV</button>' +
@@ -1004,6 +1102,7 @@
     } else {
       renderRunStage(body);
     }
+    renderGuidedBar();
   }
 
   function drawActiveLab() {
@@ -1021,6 +1120,8 @@
   function selectLab(id, updateHash) {
     if (!TABS.some((t) => t.id === id)) id = "lab1";
     BENCH.activeLab = id;
+    BENCH.guidedStep = 0;
+    if (window.EE301_VLAB_CATALOG && window.EE301_VLAB_CATALOG.hideInspector) window.EE301_VLAB_CATALOG.hideInspector();
     if (updateHash && window.history && window.history.replaceState) window.history.replaceState(null, "", "#" + id);
     renderActiveView();
   }
@@ -1049,9 +1150,11 @@
     app.innerHTML =
       '<div class="vlab-powerbar no-print">' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
-          '<button type="button" class="btn btn-done-active" id="vlabPowerBtn">⏻ Ngắt nguồn</button>' +
-          '<button type="button" class="btn vlab-estop" id="vlabEstopBtn">🛑 E-STOP</button>' +
-          '<button type="button" class="btn" id="vlabResetBtn">🔄 Reset</button>' +
+          '<span class="vlab-power-status on" id="vlabPowerLed"><span class="vlab-led on"></span><span>POWER ON</span></span>' +
+          '<button type="button" class="btn btn-done-active" id="vlabPowerBtn" data-inspect="ctrl:vlabPowerBtn">⏻ Ngắt nguồn</button>' +
+          '<button type="button" class="btn vlab-estop" id="vlabEstopBtn" data-inspect="ctrl:vlabEstopBtn">🛑 E-STOP</button>' +
+          '<button type="button" class="btn" id="vlabResetBtn" data-inspect="ctrl:vlabResetBtn">🔄 Reset</button>' +
+          '<button type="button" class="btn" id="vlabGuideToggle">🧭 Hướng dẫn từng bước</button>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
           '<span class="vlab-rubric ok" id="vlabRubric">🛡 Rubric an toàn: 10/10đ</span>' +
@@ -1065,10 +1168,13 @@
         '<button type="button" class="vlab-stage-tab" data-stage="quiz">✅ 3. Câu hỏi đánh giá <span class="vst-badge" id="vstQuizBadge"></span></button>' +
         '<button type="button" class="vlab-stage-tab" data-stage="report">📄 4. Phiếu Báo Cáo &amp; In PDF</button>' +
       '</div>' +
+      '<div id="vlabGuidedBar" class="no-print"></div>' +
       '<div id="vlabStageBody"></div>';
 
     app.querySelectorAll(".vlab-tab").forEach((b) => { b.onclick = () => selectLab(b.dataset.lab, true); });
-    app.querySelectorAll(".vlab-stage-tab").forEach((b) => { b.onclick = () => { BENCH.activeStage = b.dataset.stage; renderActiveView(); }; });
+    app.querySelectorAll(".vlab-stage-tab").forEach((b) => { b.onclick = () => { BENCH.activeStage = b.dataset.stage; if (window.EE301_VLAB_CATALOG && window.EE301_VLAB_CATALOG.hideInspector) window.EE301_VLAB_CATALOG.hideInspector(); renderActiveView(); }; });
+    $("vlabGuideToggle").onclick = () => { BENCH.guidedOn = !BENCH.guidedOn; renderGuidedBar(); };
+    if (window.EE301_VLAB_CATALOG && window.EE301_VLAB_CATALOG.initInspector) window.EE301_VLAB_CATALOG.initInspector(app);
     $("vlabPowerBtn").onclick = () => { if (BENCH.tripped) BENCH.tripped = false; BENCH.powerOn = !BENCH.powerOn; syncPowerBarUI(); if (BENCH.activeStage === "run") renderMetersAndStatus(); };
     $("vlabEstopBtn").onclick = () => { BENCH.powerOn = false; STATE.lab7.running = false; syncPowerBarUI(); renderActiveView(); };
     $("vlabResetBtn").onclick = resetBench;
