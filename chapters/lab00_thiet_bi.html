@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiết bị phòng Lab 0.3 kW &amp; ActiveServo — EE 301 Máy điện &amp; Khí cụ điện</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="lab00" data-unit-file="lab00_thiet_bi.html" data-unit-title="Thiết bị phòng Lab 0.3 kW &amp; ActiveServo">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">EE 301 · Máy điện &amp; Khí cụ điện</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/quiz.html" title="Luyện trắc nghiệm 120 câu">📝 Quiz</a>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar"><div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div><nav class="toc-scroll"><ul class="toc-list"><li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Lộ trình</span></a></li><li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Công thức</span></a></li><li class="toc-unit"><a href="../chapters/quiz.html"><span>📝 Trắc nghiệm 120 câu</span></a></li><li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li><li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển Anh–Việt</span></a></li></ul><details class="toc-group" open><summary class="toc-group-summary">🌱 Chặng 0 · Tổng quan môn học &amp; Thiết bị phòng Lab</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="mo_dau"><a href="../chapters/mo_dau.html"><span>Tổng quan môn học &amp; Rubric đánh giá</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit active" data-unit-id="lab00"><a href="../chapters/lab00_thiet_bi.html"><span>Thiết bị phòng Lab 0.3 kW &amp; ActiveServo</span><span class="toc-badge todo">○</span></a><ul class="toc-sub"><li class=""><a href="#cac-thiet-bi-chinh">1. Tổng quan 9 thiết bị thí nghiệm cơ bản</a></li><li class=""><a href="#nguyen-ly-dau-noi">2. Nguyên lý đo U, I, P bằng đồng hồ SO5127-1Z</a></li><li class=""><a href="#su-dung-activeservo">3. Quy trình sử dụng phần mềm ActiveServo</a></li><li class=""><a href="#che-do-dieu-khien">4. Bốn chế độ vận hành trong ActiveServo</a></li></ul></li></ul></details><details class="toc-group"><summary class="toc-group-summary">⚡ Chặng 1 · Nền tảng Điện từ &amp; Máy biến áp</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c01"><a href="../chapters/c01.html"><span>Chương 1. Nhập môn Máy điện &amp; Khí cụ điện</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c02a"><a href="../chapters/c02a.html"><span>Chương 2 (Phần 1). Máy biến áp 1 pha &amp; Mạch tương đương</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c02b"><a href="../chapters/c02b.html"><span>Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu &amp; MBA 3 pha</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">⚙️ Chặng 2 · Máy điện Một chiều &amp; Không đồng bộ Ba pha</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c03a"><a href="../chapters/c03a.html"><span>Chương 3 (Phần 1). Cấu tạo &amp; Động cơ Một chiều (DC)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c03b"><a href="../chapters/c03b.html"><span>Chương 3 (Phần 2). Máy phát DC, Tổn hao &amp; Hiệu suất</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c04a"><a href="../chapters/c04a.html"><span>Chương 4 (Phần 1). Nhập môn AC &amp; Nguyên lý KĐB 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c04b"><a href="../chapters/c04b.html"><span>Chương 4 (Phần 2). Mô-men, Khởi động &amp; Điều chỉnh tốc độ KĐB</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">🔄 Chặng 3 · Máy điện Đồng bộ, Động cơ 1 pha &amp; Khí cụ điện</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c05"><a href="../chapters/c05.html"><span>Chương 5. Máy điện Đồng bộ (Synchronous Machines)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c06"><a href="../chapters/c06.html"><span>Chương 6. Động cơ Cảm ứng 1 pha &amp; Động cơ Vạn năng</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c07"><a href="../chapters/c07.html"><span>Chương 7. Khí cụ điện Đóng cắt, Bảo vệ &amp; Mạch khởi động</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">🔬 Chặng 4 · Cẩm nang 7 Bài Thí nghiệm Thực hành</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="lab01"><a href="../chapters/lab01_mba.html"><span>Bài TN 1. Máy biến áp 1 pha &amp; 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab02"><a href="../chapters/lab02_dc.html"><span>Bài TN 2. Máy điện Một chiều (DC)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab03"><a href="../chapters/lab03_1pha.html"><span>Bài TN 3. Động cơ Xoay chiều 1 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab04"><a href="../chapters/lab04_kdb.html"><span>Bài TN 4 &amp; 5. Động cơ KĐB 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab05"><a href="../chapters/lab05_db.html"><span>Bài TN 6. Máy điện Đồng bộ 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab06"><a href="../chapters/lab06_khicu.html"><span>Bài TN 7. Khí cụ điện Bảo vệ Động cơ</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">📚 Chặng 5 · Kho tra cứu nhanh, Bài tập Ôn thi &amp; Phụ lục</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="plA"><a href="../chapters/plA_congthuc.html"><span>Phụ lục A. Hệ thống Công thức EE 301</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plB"><a href="../chapters/plB_baitap.html"><span>Phụ lục B. Tuyển tập Bài tập &amp; Đề ôn thi có Lời giải</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plC"><a href="../chapters/plC_sosanh.html"><span>Phụ lục C. Bảng So sánh Nhanh &amp; Chẩn đoán lỗi Lab</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plD"><a href="../chapters/plD_thuatngu.html"><span>Phụ lục D. Thuật ngữ Anh–Việt Chuyên ngành</span><span class="toc-badge todo">○</span></a></li></ul></details></nav></aside>
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu & ôn thi</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/quiz.html">📝 Trắc nghiệm 120 câu</a>
+          <a class="btn" href="../chapters/plB_baitap.html">✏️ Bài tập ôn thi (ẩn/hiện ĐA)</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển Anh–Việt</a>
+          <a class="btn" href="../EE301_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+          <a class="btn" href="../EE301_May_Dien_va_Khi_Cu_Dien.epub" download>📱 Tải EPUB 3 (.epub)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <main class="layout-main">
+    <article class="reader-card">
+      <div class="chapter-header">
+        <div class="chapter-header-top">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="chapter-kicker">Chặng 0 · Hướng dẫn Lab 0</span>
+            <span class="lvl-pill lvl-basic">🟢 Cơ bản</span>
+            <span class="read-time">⏱ ~5 phút đọc · 2 hình</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            
+            <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>
+          </div>
+        </div>
+        <h1>Thiết bị phòng Lab 0.3 kW &amp; ActiveServo</h1>
+        <p class="chapter-subtitle">9 module thiết bị cơ bản, cách đấu nối đồng hồ SO5127-1Z &amp; quy trình phần mềm</p>
+      </div>
+      <details class="chapter-mini-toc" open><summary>📋 Nội dung chính trong bài (4 mục)</summary><ol><li><a href="#cac-thiet-bi-chinh">1. Tổng quan 9 thiết bị thí nghiệm cơ bản</a></li><li><a href="#nguyen-ly-dau-noi">2. Nguyên lý đo U, I, P bằng đồng hồ SO5127-1Z</a></li><li><a href="#su-dung-activeservo">3. Quy trình sử dụng phần mềm ActiveServo</a></li><li><a href="#che-do-dieu-khien">4. Bốn chế độ vận hành trong ActiveServo</a></li></ol></details>
+      <div class="reader-content">
+<div class="callout-box callout-muctieu">
+  <div class="callout-title">🎯 SAU BÀI NÀY BẠN LÀM ĐƯỢC</div>
+  <div class="callout-body">
+    <ul>
+      <li>Nhận diện chức năng, thông số kỹ thuật và cách đấu nối an toàn của <strong>9 thiết bị cốt lõi</strong> trong phòng thí nghiệm Máy điện 0.3 kW (Lucas-Nülle / ActiveServo).</li>
+      <li>Thực hiện thành thạo quy trình cài đặt <strong>Preset</strong>, đổi trục tọa độ, chế độ <strong>Speed Control</strong>, <strong>Torque Control</strong> và mô phỏng tải động (<strong>Load Simulation</strong>) trên phần mềm <strong>ActiveServo</strong>.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="cac-thiet-bi-chinh">1. Tổng quan 9 thiết bị thí nghiệm cơ bản</h2>
+<p>Tài liệu <code>0. ELECTRICAL MACHINE INTRODUCTION.pdf</code> giới thiệu hệ thống thiết bị tiêu chuẩn dùng xuyên suốt cả 7 bài thí nghiệm:</p>
+
+<figure class="ebook-figure">
+  <figcaption>Bảng L0.1. Tóm tắt 9 module thiết bị trong phòng Lab EE 301</figcaption>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>STT</th><th>Thiết bị &amp; Mã tiêu biểu</th><th>Chức năng chính</th><th>Thông số quan trọng / Lưu ý</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Bộ nguồn đa năng</strong> (<code>SO3212-5U</code>)</td><td>Cấp nguồn DC và AC (1 pha, 3 pha) cho mạch động lực &amp; kích từ</td><td>Nguồn lưới 3×230/400 V, 50 Hz; luôn vặn biến áp về 0 trước khi bật/tắt</td></tr>
+        <tr><td>2</td><td><strong>Đồng hồ đa năng</strong> (<code>SO5127-1Z</code>)</td><td>Đo \(U\), \(I\) (AC/DC), \(P\), \(Q\), \(S\), \(\cos\varphi\) (Analog/Digital)</td><td>Hiển thị đồng thời dạng kim &amp; số; chọn đúng cực đấu U/I và thang đo</td></tr>
+        <tr><td>3</td><td><strong>Bàn thử nghiệm Servo 0.3 kW</strong> (<code>SO3636-7A</code>)</td><td>Động cơ/hãm Servo giả lập hầu hết tải thực tế</td><td>Điều khiển bằng tay (Manual) hoặc PC Mode qua phần mềm ActiveServo</td></tr>
+        <tr><td>4</td><td><strong>Bộ tải vạn năng 300 W</strong> (<code>CO3212-6W</code>)</td><td>Biến trở tải &amp; kích từ cho máy điện 300 W</td><td>Biến trở công suất \(0\text{--}1\text{ k}\Omega / 500\text{ W}\) và \(0\text{--}2.2\text{ k}\Omega / 20\text{ W}\)</td></tr>
+        <tr><td>5</td><td><strong>Biến áp cách ly điều chỉnh kích từ</strong></td><td>Điều chỉnh nguồn kích từ liên tục</td><td>Ngõ ra \(0\text{--}230\text{ V}\) cách ly an toàn</td></tr>
+        <tr><td>6</td><td><strong>Bo mạch bảo vệ động cơ 300 W</strong> (<code>CO3213-7X</code>)</td><td>Thí nghiệm CB, rơ-le nhiệt, contactor, thermistor</td><td>Phục vụ bài Lab 7 về khí cụ bảo vệ động cơ</td></tr>
+        <tr><td>7</td><td><strong>Bộ hòa đồng bộ</strong> (Synchronizer)</td><td>Chỉ thị điện áp, tần số &amp; góc lệch pha khi hòa lưới</td><td>3 đèn đồng bộ \(400\text{ V}\); đồng hồ kép \(0\text{--}500\text{ V}\) &amp; \(47\text{--}53\text{ Hz}\)</td></tr>
+        <tr><td>8</td><td><strong>Máy biến áp thí nghiệm</strong></td><td>Lắp thành MBA 1 pha hoặc 3 pha</td><td>Cuộn dây đa đầu ra (sơ cấp 1311 vòng; thứ cấp 2×682 vòng trong Lab 1)</td></tr>
+        <tr><td>9</td><td><strong>Tải R–L–C</strong></td><td>Tạo tải thuần trở, cảm kháng, dung kháng cho MBA</td><td>Thử nghiệm ảnh hưởng tính chất tải lên sụt áp &amp; \(\cos\varphi\)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<figure class="ebook-figure"><img src="../assets/images/svg/lab00_bench_arch.svg" loading="lazy" alt="Hình L0.1. Kiến trúc tổng thể bàn thử nghiệm Máy điện 0.3 kW (Lucas-Nülle / ActiveServo)" /><figcaption>Hình L0.1. Kiến trúc tổng thể bàn thử nghiệm Máy điện 0.3 kW (Lucas-Nülle / ActiveServo)</figcaption></figure>
+
+<h2 id="nguyen-ly-dau-noi">2. Nguyên lý đo U, I, P bằng đồng hồ SO5127-1Z</h2>
+<p>Đồng hồ <code>SO5127-1Z</code> tích hợp mạch đo điện áp và dòng điện bên trong để tự động tính công suất tác dụng \(P\), phản kháng \(Q\), biểu kiến \(S\) và hệ số công suất \(\cos\varphi\). Khi đấu dây:</p>
+<ul>
+  <li><strong>Ngõ đo dòng (A):</strong> mắc <em>nối tiếp</em> với nhánh tải (từ nguồn vào chốt dòng vào, từ chốt dòng ra đi đến máy điện/tải).</li>
+  <li><strong>Ngõ đo áp (V):</strong> mắc <em>song song</em> hai đầu nguồn hoặc hai đầu tải cần đo.</li>
+  <li><strong>Kiểm tra chiều quay / dấu công suất:</strong> nếu công suất \(P\) hiển thị âm khi cấp nguồn cho động cơ, kiểm tra lại chiều dòng qua cực A hoặc cực tính ngõ V.</li>
+</ul>
+
+<figure class="ebook-figure"><img src="../assets/images/svg/lab00_so5127_wiring.svg" loading="lazy" alt="Hình L0.2. Sơ đồ nguyên lý đấu nối an toàn đồng hồ đa năng SO5127-1Z (Ampe nối tiếp, Vôn song song)" /><figcaption>Hình L0.2. Sơ đồ nguyên lý đấu nối an toàn đồng hồ đa năng SO5127-1Z (Ampe nối tiếp, Vôn song song)</figcaption></figure>
+
+<h2 id="su-dung-activeservo">3. Quy trình sử dụng phần mềm ActiveServo</h2>
+<p>ActiveServo điều khiển bộ hãm Servo 0.3 kW qua chế độ <strong>PC Mode</strong>, cho phép tự động quét đặc tính cơ \(M(n)\), đo điểm làm việc và mô phỏng các loại tải thực tế (quạt/bơm, băng tải, bánh đà quán tính...).</p>
+
+<div class="callout-box callout-lab">
+  <div class="callout-title">🔬 QUY TRÌNH CÀI ĐẶT THÔNG SỐ BAN ĐẦU (PRESET)</div>
+  <div class="callout-body">
+    <ol>
+      <li>Khởi động phần mềm <strong>ActiveServo</strong> từ màn hình Windows.</li>
+      <li>Vào menu <code>Settings → Preset</code> để mở hộp thoại <em>Properties</em>.</li>
+      <li>Tại tab <strong>Machine:</strong> nhập chính xác các giá trị định mức ghi trên <strong>nhãn máy điện</strong> (nameplate) đang dùng (công suất, điện áp, dòng điện, tốc độ, tần số, \(\cos\varphi\)).</li>
+      <li>Tại tab <strong>Ranges:</strong> <em>không thay đổi</em> bất kỳ thông số mặc định nào.</li>
+      <li>Tại tab <strong>Slope:</strong> đổi giá trị <code>Step</code> mặc định từ <code>20</code> xuống <code>10</code> để đồ thị mịn hơn.</li>
+      <li>Tại tab <strong>Options:</strong> cấu hình tùy chọn ghi dữ liệu theo yêu cầu từng bài Lab rồi nhấn <strong>OK</strong>.</li>
+    </ol>
+  </div>
+</div>
+
+
+
+
+<h2 id="che-do-dieu-khien">4. Bốn chế độ vận hành trong ActiveServo</h2>
+<ul>
+  <li><strong>Speed Control (điều khiển tốc độ):</strong> giữ tốc độ không đổi theo mức đặt (dùng khi thử nghiệm máy phát hoặc khảo sát từng điểm làm việc cố định).</li>
+  <li><strong>Torque Control (điều khiển mô-men hãm):</strong> tăng dần mô-men cản từ 0 đến định mức để vẽ đặc tính cơ \(M(n)\), đặc tính tải \(P_2(n), \eta(n), \cos\varphi(n)\).</li>
+  <li><strong>Load Simulation (mô phỏng tải):</strong> vào <code>Settings → Load</code>, chọn tải mặc định <em>Pump/Fan</em> (tải quạt/bơm), <em>Inertia Wheel/Flywheel</em> (bánh đà quán tính) hoặc <em>Calender/Lifting</em> rồi bật công tắc bộ điều khiển và bấm biểu tượng lưu điểm vận hành.</li>
+  <li><strong>Time-dependent Load (tải động theo thời gian):</strong> vào <code>Settings → Load / Time-dependent</code>, nhập biên dạng mô-men theo thời gian (dùng trong Lab 7 để thử nghiệm thời gian tác động của CB và rơ-le nhiệt), bật chế độ <code>Timing diagram</code> và kích hoạt thang đo <code>RMS</code>.</li>
+</ul>
+
+
+
+
+
+<div class="callout-box callout-ghinho">
+  <div class="callout-title">💡 GHI NHỚ</div>
+  <div class="callout-body">
+    <ul>
+      <li>Sau khi kết thúc mỗi bài đo, <strong>lưu file dữ liệu/ảnh đồ thị ngay</strong> (cùng bảng Excel số liệu) trước khi tắt ActiveServo.</li>
+      <li>Khi đổi từ động cơ này sang động cơ khác, bắt buộc cập nhật lại tab <strong>Machine</strong> theo nhãn máy mới.</li>
+    </ul>
+  </div>
+</div>
+
+      </div>
+      <div class="chapter-nav"><a class="btn" href="mo_dau.html">← Tổng quan môn học &amp; Rubric đánh giá</a><a class="btn" href="c01.html">Chương 1. Nhập môn Máy điện &amp; Khí cụ điện →</a></div>
+    </article>
+  </main>
+</body>
+</html>

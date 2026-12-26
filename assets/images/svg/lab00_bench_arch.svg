@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 285" width="760" height="285">
+
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f4c81; }
+    .sub { font-size: 12px; font-weight: 600; fill: #475569; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .lbl-b { font-size: 12.5px; font-weight: 700; fill: #0f4c81; }
+    .lbl-o { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .lbl-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .lbl-r { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .lbl-g { font-size: 12px; font-weight: 700; fill: #15803d; }
+    .math { font-family: 'Cambria Math', Georgia, serif; font-style: italic; font-size: 13.5px; fill: #0f172a; }
+    .wire { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue { stroke: #0f4c81; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-teal { stroke: #0f766e; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-orange { stroke: #c2410c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #b91c1c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #15803d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dash { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 5,4; }
+    .axis { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .core { fill: #dbeafe; stroke: #0f4c81; stroke-width: 2; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+  </marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="760" height="285" fill="#ffffff" rx="10"/>
+
+    <text x="410" y="30" text-anchor="middle" class="title">Kiến trúc bàn thử nghiệm Máy điện 0.3 kW (Lucas-Nülle / ActiveServo)</text>
+    <rect x="28" y="65" width="138" height="92" rx="10" fill="#e0f2fe" stroke="#0f4c81" stroke-width="2"/>
+    <text x="97" y="95" text-anchor="middle" class="lbl-b">Bộ nguồn đa năng</text>
+    <text x="97" y="114" text-anchor="middle" class="lbl-sm">SO3212-5U</text>
+    <text x="97" y="132" text-anchor="middle" class="lbl-sm">3×230/400 V · 50 Hz</text>
+    <text x="97" y="147" text-anchor="middle" class="lbl-sm">DC biến thiên</text>
+
+    <line x1="166" y1="111" x2="206" y2="111" class="wire-blue" marker-end="url(#arr-b)"/>
+    <text x="186" y="102" text-anchor="middle" class="lbl-sm">Cáp 4 mm</text>
+
+    <rect x="210" y="65" width="132" height="92" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="276" y="95" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Đồng hồ đa năng</text>
+    <text x="276" y="114" text-anchor="middle" class="lbl-sm">SO5127-1Z</text>
+    <text x="276" y="132" text-anchor="middle" class="lbl-sm">U, I (AC/DC)</text>
+    <text x="276" y="147" text-anchor="middle" class="lbl-sm">P, Q, S, cos φ</text>
+
+    <line x1="342" y1="111" x2="382" y2="111" class="wire-blue" marker-end="url(#arr-b)"/>
+
+    <rect x="386" y="65" width="142" height="92" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="457" y="95" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Máy điện thử nghiệm</text>
+    <text x="457" y="114" text-anchor="middle" class="lbl-sm">0.3 kW (DC / KĐB / ĐB)</text>
+    <text x="457" y="132" text-anchor="middle" class="lbl-sm">hoặc 1 pha / Vạn năng</text>
+    <text x="457" y="147" text-anchor="middle" class="lbl-sm">Tạo mô-men T, tốc độ n</text>
+
+    <line x1="528" y1="106" x2="578" y2="106" stroke="#c2410c" stroke-width="5"/>
+    <line x1="528" y1="116" x2="578" y2="116" stroke="#c2410c" stroke-width="2" stroke-dasharray="4,3"/>
+    <rect x="541" y="97" width="24" height="28" rx="4" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+    <text x="553" y="87" text-anchor="middle" class="lbl-o">Khớp nối</text>
+
+    <rect x="582" y="65" width="150" height="92" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+    <text x="657" y="95" text-anchor="middle" class="lbl-t">Bộ hãm Servo</text>
+    <text x="657" y="114" text-anchor="middle" class="lbl-sm">SO3636-7A (0.3 kW)</text>
+    <text x="657" y="132" text-anchor="middle" class="lbl-sm">Speed / Torque Control</text>
+    <text x="657" y="147" text-anchor="middle" class="lbl-sm">Giả lập tải động</text>
+
+    <line x1="657" y1="157" x2="657" y2="198" class="wire-teal" marker-end="url(#arr-t)" marker-start="url(#arr-t)"/>
+    <text x="708" y="182" text-anchor="middle" class="lbl-sm">USB / PC Mode</text>
+
+    <rect x="546" y="202" width="222" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="657" y="227" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">Máy tính · Phần mềm ActiveServo</text>
+    <text x="657" y="246" text-anchor="middle" class="lbl-sm">Preset → Machine → vẽ M(n), η(n), Timing diagram</text>
+
+    <rect x="28" y="202" width="485" height="60" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="44" y="225" class="lbl-b">Phụ trợ theo từng bài Lab:</text>
+    <text x="44" y="246" class="lbl-sm">• Lab 1: MBA + Tải RLC   • Lab 2: Tải vạn năng CO3212-6W   • Lab 6: Bộ hòa đồng bộ 3 đèn   • Lab 7: Bo bảo vệ CO3213-7X</text>
+
+    <line x1="97" y1="202" x2="97" y2="157" class="wire-dash"/>
+    <line x1="457" y1="202" x2="457" y2="157" class="wire-dash"/>
+    
+</svg>

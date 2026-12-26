@@ -1,0 +1,6 @@
+# Local build scripts, extracted text & Python cache
+_build/
+__pycache__/
+*.pyc
+~$*
+*.tmp

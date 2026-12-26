@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 282" width="720" height="282">
+
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f4c81; }
+    .sub { font-size: 12px; font-weight: 600; fill: #475569; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .lbl-b { font-size: 12.5px; font-weight: 700; fill: #0f4c81; }
+    .lbl-o { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .lbl-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .lbl-r { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .lbl-g { font-size: 12px; font-weight: 700; fill: #15803d; }
+    .math { font-family: 'Cambria Math', Georgia, serif; font-style: italic; font-size: 13.5px; fill: #0f172a; }
+    .wire { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue { stroke: #0f4c81; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-teal { stroke: #0f766e; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-orange { stroke: #c2410c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #b91c1c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #15803d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dash { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 5,4; }
+    .axis { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .core { fill: #dbeafe; stroke: #0f4c81; stroke-width: 2; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+  </marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="720" height="282" fill="#ffffff" rx="10"/>
+
+    <text x="360" y="28" text-anchor="middle" class="title">Máy biến áp lý tưởng &amp; Quy ước dấu chấm (Dot Convention)</text>
+
+    <!-- Primary side -->
+    <line x1="80" y1="80" x2="290" y2="80" class="wire-blue" marker-mid="url(#arr-b)"/>
+    <line x1="80" y1="184" x2="290" y2="184" class="wire-blue"/>
+    <line x1="290" y1="80" x2="290" y2="104" class="wire-blue"/>
+    <line x1="290" y1="160" x2="290" y2="184" class="wire-blue"/>
+    <path d="M 290,104 A 14,7.0 0 0 0 290,118 A 14,7.0 0 0 0 290,132 A 14,7.0 0 0 0 290,146 A 14,7.0 0 0 0 290,160 " stroke="#0f4c81" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="270" cy="96" r="5" fill="#b91c1c"/>
+    <text x="155" y="70" text-anchor="middle" class="lbl-b">I₁ → (vào chấm)</text>
+    <text x="108" y="138" text-anchor="middle" class="math">+  V₁  −</text>
+    <line x1="80" y1="88" x2="80" y2="112" class="wire-dash"/>
+    <line x1="80" y1="152" x2="80" y2="176" class="wire-dash"/>
+    <text x="250" y="136" text-anchor="middle" class="lbl-b">N₁</text>
+    <text x="260" y="100" text-anchor="end" class="lbl-r">+</text>
+
+    <!-- Core lines -->
+    <line x1="346" y1="74" x2="346" y2="190" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="358" y1="74" x2="358" y2="190" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="352" y="210" text-anchor="middle" class="lbl-sm">a = N₁/N₂</text>
+
+    <!-- Secondary side -->
+    <line x1="414" y1="80" x2="620" y2="80" class="wire-teal"/>
+    <line x1="414" y1="184" x2="620" y2="184" class="wire-teal"/>
+    <line x1="414" y1="80" x2="414" y2="104" class="wire-teal"/>
+    <line x1="414" y1="160" x2="414" y2="184" class="wire-teal"/>
+    <path d="M 414,104 A 14,7.0 0 0 1 414,118 A 14,7.0 0 0 1 414,132 A 14,7.0 0 0 1 414,146 A 14,7.0 0 0 1 414,160 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="434" cy="96" r="5" fill="#b91c1c"/>
+    <line x1="470" y1="80" x2="545" y2="80" class="wire-teal" marker-end="url(#arr-t)"/>
+    <text x="530" y="70" text-anchor="middle" class="lbl-t">I₂ → (ra chấm)</text>
+    <text x="454" y="136" text-anchor="middle" class="lbl-t">N₂</text>
+    <text x="446" y="100" class="lbl-r">+</text>
+    <rect x="598" y="108" width="44" height="48" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+    <text x="620" y="137" text-anchor="middle" class="lbl-o">Z_L</text>
+    <line x1="620" y1="80" x2="620" y2="108" class="wire-teal"/>
+    <line x1="620" y1="156" x2="620" y2="184" class="wire-teal"/>
+    <text x="565" y="138" text-anchor="middle" class="math">+ V₂ −</text>
+
+    <!-- Bottom summary bar -->
+    <rect x="56" y="226" width="608" height="42" rx="8" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.3"/>
+    <text x="360" y="252" text-anchor="middle" class="math">V₁/V₂ = N₁/N₂ = a    |    I₂/I₁ = a    |    Z'L = a²·ZL    |    Pin = Pout</text>
+    
+</svg>

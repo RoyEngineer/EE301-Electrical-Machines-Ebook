@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 270" width="740" height="270">
+
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f4c81; }
+    .sub { font-size: 12px; font-weight: 600; fill: #475569; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .lbl-b { font-size: 12.5px; font-weight: 700; fill: #0f4c81; }
+    .lbl-o { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .lbl-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .lbl-r { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .lbl-g { font-size: 12px; font-weight: 700; fill: #15803d; }
+    .math { font-family: 'Cambria Math', Georgia, serif; font-style: italic; font-size: 13.5px; fill: #0f172a; }
+    .wire { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue { stroke: #0f4c81; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-teal { stroke: #0f766e; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-orange { stroke: #c2410c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #b91c1c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #15803d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dash { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 5,4; }
+    .axis { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .core { fill: #dbeafe; stroke: #0f4c81; stroke-width: 2; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+  </marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="740" height="270" fill="#ffffff" rx="10"/>
+
+    <text x="370" y="28" text-anchor="middle" class="title">Cấu tạo mạch từ MBA: Lõi trụ (Core Form) vs Lõi bọc (Shell Form)</text>
+
+    <!-- Core form -->
+    <text x="185" y="56" text-anchor="middle" class="lbl-b">A) Kiểu Lõi trụ (Core Form) — 2 trụ</text>
+    <path d="M 85,78 H 285 V 224 H 85 Z M 130,115 V 187 H 240 V 115 Z" fill="#dbeafe" fill-rule="evenodd" stroke="#0f4c81" stroke-width="2"/>
+    <!-- Primary winding left -->
+    <rect x="68" y="122" width="76" height="58" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+    <text x="106" y="148" text-anchor="middle" class="lbl-o">Sơ cấp</text>
+    <text x="106" y="164" text-anchor="middle" class="lbl-sm">N₁</text>
+    <!-- Secondary winding right -->
+    <rect x="226" y="122" width="76" height="58" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+    <text x="264" y="148" text-anchor="middle" class="lbl-t">Thứ cấp</text>
+    <text x="264" y="164" text-anchor="middle" class="lbl-sm">N₂</text>
+    <!-- Flux path -->
+    <path d="M 110,96 H 255" stroke="#0f4c81" stroke-width="2" marker-end="url(#arr-b)"/>
+    <text x="185" y="92" text-anchor="middle" class="lbl-b">Φ</text>
+    <text x="185" y="250" text-anchor="middle" class="lbl-sm">Dây quấn đặt ở 2 trụ ngoài · MBA công suất lớn</text>
+
+    <!-- Divider -->
+    <line x1="370" y1="50" x2="370" y2="255" class="wire-dash"/>
+
+    <!-- Shell form -->
+    <text x="555" y="56" text-anchor="middle" class="lbl-b">B) Kiểu Lõi bọc (Shell Form) — 3 trụ</text>
+    <path d="M 425,78 H 685 V 224 H 425 Z M 462,112 V 190 H 520 V 112 Z M 590,112 V 190 H 648 V 112 Z" fill="#dbeafe" fill-rule="evenodd" stroke="#0f4c81" stroke-width="2"/>
+    <!-- Concentric windings on center leg -->
+    <rect x="506" y="118" width="98" height="66" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+    <rect x="520" y="128" width="70" height="46" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="555" y="149" text-anchor="middle" class="lbl-t">N₁ + N₂</text>
+    <text x="555" y="164" text-anchor="middle" class="lbl-sm">(lồng nhau)</text>
+    <!-- Split flux -->
+    <path d="M 555,95 H 448" stroke="#0f4c81" stroke-width="1.8" marker-end="url(#arr-b)"/>
+    <path d="M 555,95 H 662" stroke="#0f4c81" stroke-width="1.8" marker-end="url(#arr-b)"/>
+    <text x="495" y="91" text-anchor="middle" class="lbl-sm">Φ/2</text>
+    <text x="615" y="91" text-anchor="middle" class="lbl-sm">Φ/2</text>
+    <text x="555" y="250" text-anchor="middle" class="lbl-sm">Dây quấn ôm trụ giữa · từ thông chia 2 nhánh</text>
+    
+</svg>

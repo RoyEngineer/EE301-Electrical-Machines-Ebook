@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 306" width="680" height="306">
+
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f4c81; }
+    .sub { font-size: 12px; font-weight: 600; fill: #475569; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .lbl-b { font-size: 12.5px; font-weight: 700; fill: #0f4c81; }
+    .lbl-o { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .lbl-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .lbl-r { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .lbl-g { font-size: 12px; font-weight: 700; fill: #15803d; }
+    .math { font-family: 'Cambria Math', Georgia, serif; font-style: italic; font-size: 13.5px; fill: #0f172a; }
+    .wire { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue { stroke: #0f4c81; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-teal { stroke: #0f766e; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-orange { stroke: #c2410c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #b91c1c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #15803d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dash { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 5,4; }
+    .axis { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .core { fill: #dbeafe; stroke: #0f4c81; stroke-width: 2; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+  </marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="680" height="306" fill="#ffffff" rx="10"/>
+
+    <text x="340" y="28" text-anchor="middle" class="title">Máy biến áp Tự ngẫu (Autotransformer) — Phân bố dòng điện</text>
+
+    <!-- Source -->
+    <circle cx="72" cy="145" r="22" fill="#fff" stroke="#0f4c81" stroke-width="2.2"/><path d="M 59.9,145 C 66.5,129.6 72,129.6 72,145 C 72,160.4 77.5,160.4 84.1,145" stroke="#0f4c81" stroke-width="2" fill="none"/>
+    <text x="36" y="149" text-anchor="end" class="lbl-b">E₁</text>
+    <text x="36" y="166" text-anchor="end" class="lbl-sm">300 V</text>
+    <line x1="72" y1="123" x2="72" y2="66" class="wire-blue"/>
+    <line x1="72" y1="167" x2="72" y2="232" class="wire-blue"/>
+    <line x1="72" y1="66" x2="290" y2="66" class="wire-blue" marker-mid="url(#arr-b)"/>
+    <text x="175" y="56" text-anchor="middle" class="lbl-b">I₁ = 12 A →  (điểm B)</text>
+
+    <!-- Single continuous winding -->
+    <rect x="294" y="60" width="26" height="178" fill="#dbeafe" stroke="#0f4c81" stroke-width="1.8"/>
+    <path d="M 290,66 A 12,9.0 0 0 0 290,84 A 12,9.0 0 0 0 290,102 A 12,9.0 0 0 0 290,120 " stroke="#c2410c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <text x="262" y="96" text-anchor="end" class="lbl-o">Cuộn nối tiếp BC</text>
+    <text x="262" y="112" text-anchor="end" class="lbl-sm">60 V · I_BC = 12 A</text>
+
+    <circle cx="290" cy="122" r="4.5" fill="#b91c1c"/>
+    <text x="330" y="118" class="lbl-r">Tap C (80%)</text>
+    <line x1="290" y1="122" x2="545" y2="122" class="wire-teal"/>
+    <line x1="360" y1="122" x2="455" y2="122" class="wire-teal" marker-end="url(#arr-t)"/>
+    <text x="415" y="112" text-anchor="middle" class="lbl-t">I₂ = 15 A →</text>
+
+    <path d="M 290,122 A 12,9.0 0 0 0 290,140 A 12,9.0 0 0 0 290,158 A 12,9.0 0 0 0 290,176 A 12,9.0 0 0 0 290,194 A 12,9.0 0 0 0 290,212 A 12,9.0 0 0 0 290,230 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <text x="262" y="176" text-anchor="end" class="lbl-t">Cuộn chung CA</text>
+    <text x="262" y="192" text-anchor="end" class="lbl-sm">240 V · I_CA = I₂−I₁ = 3 A ↑</text>
+
+    <!-- Bottom common line -->
+    <line x1="72" y1="232" x2="545" y2="232" class="wire"/>
+    <text x="290" y="250" text-anchor="middle" class="lbl-sm">Điểm chung A</text>
+
+    <!-- Load -->
+    <line x1="545" y1="122" x2="545" y2="150" class="wire-teal"/>
+    <rect x="520" y="150" width="50" height="58" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+    <text x="545" y="176" text-anchor="middle" class="lbl-o">TẢI</text>
+    <text x="545" y="193" text-anchor="middle" class="lbl-sm">3.6 kW</text>
+    <line x1="545" y1="208" x2="545" y2="232" class="wire"/>
+    <text x="590" y="178" class="lbl-t">E₂ = 240 V</text>
+
+    <!-- Bottom note -->
+    <rect x="44" y="262" width="592" height="32" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+    <text x="340" y="282" text-anchor="middle" class="lbl-sm">Nhược điểm: KHÔNG có cách ly điện giữa sơ cấp và thứ cấp · Ưu điểm: tiết kiệm đồng, hiệu suất cao</text>
+    
+</svg>

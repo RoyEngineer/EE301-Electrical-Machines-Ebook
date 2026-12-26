@@ -1,0 +1,178 @@
+﻿English,Vietnamese,Chapter,Tags
+Electrical machine,Máy điện,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Electromagnetic induction,Cảm ứng điện từ,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Magnetic circuit,Mạch từ,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Electric circuit,Mạch điện,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Magnetic flux,Từ thông (Φ),Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Flux density,Mật độ từ thông (B),Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Magnetic field intensity,Cường độ từ trường (H),Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Magnetomotive force (MMF),Sức từ động (F = NI),Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Reluctance,Từ trở (R),Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Permeability,Độ từ thẩm (μ),Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Ampère's law,Định luật Ampère,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Faraday's law,Định luật Faraday,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Lenz's law,Định luật Lenz,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Lorentz force,Lực từ Lorentz,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Induced voltage (EMF),Suất điện động cảm ứng,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Induced torque,Mô-men điện từ,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Coupling magnetic field,Từ trường ghép nối,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Electric motor,Động cơ điện,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Generator,Máy phát điện,Chương 1. Nhập môn Máy điện & Khí cụ điện,EE301 Ch1
+Transformer,Máy biến áp,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Step-up transformer,Máy biến áp tăng áp,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Step-down transformer,Máy biến áp hạ áp,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Primary winding,Cuộn dây sơ cấp,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Secondary winding,Cuộn dây thứ cấp,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Ferromagnetic core,Lõi sắt từ,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Laminated steel core,Lõi thép ghép lá mỏng,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Core form,Kết cấu lõi trụ,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Shell form,Kết cấu lõi bọc,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Eddy-current loss,Tổn hao dòng điện xoáy,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Hysteresis loss,Tổn hao từ trễ,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Core loss (Iron loss),Tổn hao lõi thép (sắt từ),Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Copper loss,Tổn hao đồng (I²R),Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Ideal transformer,Máy biến áp lý tưởng,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Turns ratio,Tỷ số vòng dây (a),Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Dot convention,Quy ước dấu chấm,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Real transformer,Máy biến áp thực,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Leakage flux,Từ thông tản,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Leakage reactance,Điện kháng tản,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Magnetizing current,Dòng điện từ hóa,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Magnetizing reactance,Điện kháng từ hóa (Xm),Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Equivalent circuit,Mạch tương đương,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Approximate equivalent circuit,Mạch tương đương gần đúng,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Impedance transformation,Quy đổi tổng trở,Chương 2 (Phần 1). Máy biến áp 1 pha & Mạch tương đương,EE301 Ch2
+Voltage regulation (VR),Độ điều chỉnh điện áp,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Efficiency,Hiệu suất (η),"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Open-circuit test (OC test),Thí nghiệm hở mạch / không tải,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Short-circuit test (SC test),Thí nghiệm ngắn mạch,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Per-unit system (pu),Hệ đơn vị tương đối,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Autotransformer,Máy biến áp tự ngẫu,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Common winding,Cuộn dây dùng chung,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Series winding,Cuộn dây nối tiếp,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Electrical isolation,Cách ly điện,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Three-phase transformer,Máy biến áp 3 pha,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Wye connection (Y),Đấu hình Sao (Y),"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Delta connection (Δ),Đấu hình Tam giác (Δ),"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Vector group,Tổ đấu dây,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Clockwise method,Phương pháp kim đồng hồ,"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Lagging power factor,Hệ số công suất trễ pha (tải cảm),"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+Leading power factor,Hệ số công suất sớm pha (tải dung),"Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu & MBA 3 pha",EE301 Ch2
+DC machine,Máy điện một chiều,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Stator,Phần tĩnh (Stator),Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Rotor,Phần quay (Rotor),Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Armature,Phần ứng,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Field winding,Cuộn dây kích từ,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Yoke (Frame),Vỏ máy (gông từ),Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Pole shoe,Mặt cực từ,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Commutator,Cổ góp,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Carbon brush,Chổi than,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Back EMF,Sức phản điện động (EA),Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Separately excited motor,Động cơ kích từ độc lập,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Shunt DC motor,Động cơ DC kích từ song song,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Series DC motor,Động cơ DC kích từ nối tiếp,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Compound DC motor,Động cơ DC kích từ hỗn hợp,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Short-shunt,Nối song song ngắn,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Long-shunt,Nối song song dài,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Runaway speed,Tốc độ tăng vọt nguy hiểm,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Field weakening,Làm yếu từ trường,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Armature voltage control,Điều chỉnh điện áp phần ứng,Chương 3 (Phần 1). Cấu tạo & Động cơ Một chiều (DC),EE301 Ch3
+Lap winding,Dây quấn xếp (a = P),"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+Wave winding,Dây quấn sóng (a = 2),"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+Commutation,Sự đảo chiều dòng (chỉnh lưu cổ góp),"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+DC generator,Máy phát điện một chiều,"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+Residual magnetism,Từ dư,"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+Armature reaction,Phản ứng phần ứng,"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+Brush drop loss,Tổn hao tiếp xúc chổi than,"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+Friction and windage loss,Tổn hao cơ (ma sát và cản gió),"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+Stray-load loss,Tổn hao phụ,"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+Power flow diagram (Sankey),Giản đồ dòng công suất,"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+Converted power,Công suất chuyển đổi (Pconv),"Chương 3 (Phần 2). Máy phát DC, Tổn hao & Hiệu suất",EE301 Ch3
+Alternating current (AC),Dòng điện xoay chiều,Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Induction machine,Máy điện không đồng bộ (cảm ứng),Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Asynchronous machine,Máy điện không đồng bộ,Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Squirrel-cage rotor,Rotor lồng sóc,Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Wound rotor,Rotor dây quấn,Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Slip ring,Vành trượt,Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+End ring,Vòng ngắn mạch đầu rotor,Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Rotating magnetic field,Từ trường quay,Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Synchronous speed,Tốc độ đồng bộ (ns),Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Slip,Hệ số trượt (s),Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Rotor frequency,Tần số dòng rotor (fr = sf),Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Blocked rotor,Kẹt rotor (s = 1),Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Air-gap power,Công suất khe hở không khí (PAG),Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Stator copper loss (PSCL),Tổn hao đồng stator,Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Rotor copper loss (PRCL),Tổn hao đồng rotor,Chương 4 (Phần 1). Nhập môn AC & Nguyên lý KĐB 3 pha,EE301 Ch4
+Thevenin equivalent,Mạch tương đương Thevenin,"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Breakdown torque (Pull-out),Mô-men cực đại / tới hạn (Tmax),"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Starting torque,Mô-men khởi động (Tst),"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Starting current,Dòng điện khởi động (Ist),"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Kloss formula,Công thức Kloss,"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Torque-speed characteristic,Đặc tính cơ T(n),"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Direct on-line starting (DOL),Khởi động trực tiếp,"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Reactor starting,Khởi động bằng cuộn kháng,"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Autotransformer starter,Bộ khởi động biến áp tự ngẫu,"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Star–delta starter (Y–Δ),Khởi động Sao–Tam giác,"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Variable frequency drive (VFD),Biến tần điều chỉnh tốc độ,"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Constant V/f control,Điều khiển U/f không đổi,"Chương 4 (Phần 2). Mô-men, Khởi động & Điều chỉnh tốc độ KĐB",EE301 Ch4
+Dahlander winding,Dây quấn đổi cực Dahlander,Bài TN 4 & 5. Động cơ KĐB 3 pha,EE301 Lab
+Synchronous machine,Máy điện đồng bộ,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Doubly excited machine,Máy điện kích từ kép,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Round rotor (Cylindrical),Rotor cực ẩn,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Salient pole rotor,Rotor cực lồi,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Exciter,Bộ kích từ,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Synchronous reactance (XS),Điện kháng đồng bộ,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Phasor diagram,Giản đồ pha (véc-tơ),Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Power angle (δ),Góc tải δ,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Infinite bus,Thanh cái vô hạn (lưới lớn),Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Parallel operation,Vận hành song song,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Synchronization,Hòa đồng bộ,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Phase sequence,Thứ tự pha,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Synchronous condenser,Máy bù đồng bộ,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+V-curve,Đường cong hình V,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Over-excited,Quá kích từ,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Under-excited,Thiếu kích từ,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Power factor correction,Bù hệ số công suất,Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Unity power factor,Hệ số công suất đơn vị (PF = 1),Chương 5. Máy điện Đồng bộ (Synchronous Machines),EE301 Ch5
+Single-phase induction motor,Động cơ KĐB 1 pha,Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Double revolving field theory,Thuyết hai từ trường quay ngược chiều,Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Pulsating magnetic field,Từ trường đập mạch,Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Main winding,Cuộn dây chính,Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Auxiliary winding,Cuộn dây phụ (khởi động),Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Centrifugal switch,Công tắc ly tâm,Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Split-phase motor,Động cơ tách pha điện trở,Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Permanent-split capacitor (PSC),Động cơ tụ chạy thường trực,Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Capacitor-start motor,Động cơ tụ khởi động,Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Capacitor-run motor,Động cơ tụ kép (khởi động & chạy),Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Shaded-pole motor,Động cơ vòng ngắn mạch,Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Shading ring,Vòng đồng ngắn mạch,Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Universal motor,Động cơ vạn năng (chạy AC/DC),Chương 6. Động cơ Cảm ứng 1 pha & Động cơ Vạn năng,EE301 Ch6
+Electrical apparatus,Khí cụ điện,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Protective device,Thiết bị bảo vệ,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Fuse,Cầu chì,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Fuse-link,Dây chảy cầu chì,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Full-load current (IFL),Dòng điện đầy tải,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Circuit breaker (CB),Aptomat / Máy cắt hạ áp,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Miniature circuit breaker (MCB),Aptomat tép (MCB ≤ 125 A),"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Molded case circuit breaker (MCCB),Aptomat khối (MCCB ≤ 1600 A),"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Air circuit breaker (ACB),Máy cắt không khí,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Vacuum circuit breaker (VCB),Máy cắt chân không,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Earth leakage circuit breaker (ELCB),CB chống dòng rò đất,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Residual current circuit breaker (RCCB),CB bảo vệ dòng dư,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Breaking capacity (Icu),Khả năng cắt ngắn mạch cực đại,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Thermal overload relay (OL),Rơ-le nhiệt bảo vệ quá tải,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Bimetallic strip,Phiến lưỡng kim,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Contactor,Khởi động từ,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Main contacts,Tiếp điểm chính (động lực),"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Auxiliary contacts,Tiếp điểm phụ (NO/NC),"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Self-holding circuit,Mạch tự giữ,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Electrical interlock,Khóa chéo điện,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Power circuit,Mạch động lực,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+Control circuit,Mạch điều khiển,"Chương 7. Khí cụ điện Đóng cắt, Bảo vệ & Mạch khởi động",EE301 Ch7
+ON-delay / OFF-delay timer,Rơ-le thời gian trễ đóng / trễ ngắt,Bài TN 7. Khí cụ điện Bảo vệ Động cơ,EE301 Lab
+Thermistor (PTC / NTC),Điện trở nhiệt (hệ số dương / âm),Bài TN 7. Khí cụ điện Bảo vệ Động cơ,EE301 Lab
+Nameplate,Nhãn thông số định mức máy điện,Thiết bị phòng Lab 0.3 kW & ActiveServo,EE301 Lab
+Speed control mode,Chế độ điều khiển tốc độ,Thiết bị phòng Lab 0.3 kW & ActiveServo,EE301 Lab
+Torque control mode,Chế độ điều khiển mô-men,Thiết bị phòng Lab 0.3 kW & ActiveServo,EE301 Lab
+Inertia wheel (Flywheel),Tải bánh đà quán tính,Bài TN 7. Khí cụ điện Bảo vệ Động cơ,EE301 Lab
+Synchronizer,Bộ hòa đồng bộ 3 đèn,Bài TN 6. Máy điện Đồng bộ 3 pha,EE301 Lab

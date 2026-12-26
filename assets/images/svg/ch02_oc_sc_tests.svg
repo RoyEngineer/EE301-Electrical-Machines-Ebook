@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" width="780" height="260">
+
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f4c81; }
+    .sub { font-size: 12px; font-weight: 600; fill: #475569; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .lbl-b { font-size: 12.5px; font-weight: 700; fill: #0f4c81; }
+    .lbl-o { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .lbl-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .lbl-r { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .lbl-g { font-size: 12px; font-weight: 700; fill: #15803d; }
+    .math { font-family: 'Cambria Math', Georgia, serif; font-style: italic; font-size: 13.5px; fill: #0f172a; }
+    .wire { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue { stroke: #0f4c81; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-teal { stroke: #0f766e; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-orange { stroke: #c2410c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #b91c1c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #15803d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dash { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 5,4; }
+    .axis { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .core { fill: #dbeafe; stroke: #0f4c81; stroke-width: 2; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+  </marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="780" height="260" fill="#ffffff" rx="10"/>
+
+    <text x="390" y="26" text-anchor="middle" class="title">Hai thí nghiệm kinh điển: Không tải (OC) &amp; Ngắn mạch (SC)</text>
+
+    <!-- OC test -->
+    <rect x="20" y="46" width="360" height="196" rx="10" fill="#f8fafc" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="200" y="70" text-anchor="middle" class="lbl-t">Thí nghiệm Hở mạch / Không tải (OC Test)</text>
+    <line x1="48" y1="102" x2="102" y2="102" class="wire"/>
+    <circle cx="118" cy="102" r="14" fill="#fff" stroke="#0f766e" stroke-width="2"/><text x="118" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">A</text>
+    <line x1="132" y1="102" x2="162" y2="102" class="wire"/>
+    <rect x="162" y="88" width="32" height="28" rx="4" fill="#fff" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="178" y="106" text-anchor="middle" class="lbl-t">W</text>
+    <line x1="194" y1="102" x2="255" y2="102" class="wire"/>
+    <circle cx="220" cy="140" r="14" fill="#fff" stroke="#0f4c81" stroke-width="2"/><text x="220" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#0f4c81">V</text>
+    <line x1="220" y1="102" x2="220" y2="126" class="wire"/>
+    <line x1="220" y1="154" x2="220" y2="178" class="wire"/>
+    <line x1="48" y1="178" x2="255" y2="178" class="wire"/>
+    <path d="M 255,110 A 10,7.0 0 0 0 255,124 A 10,7.0 0 0 0 255,138 A 10,7.0 0 0 0 255,152 A 10,7.0 0 0 0 255,166 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <line x1="255" y1="102" x2="255" y2="110" class="wire"/>
+    <line x1="255" y1="166" x2="255" y2="178" class="wire"/>
+    <line x1="274" y1="104" x2="274" y2="176" stroke="#0f172a" stroke-width="2"/>
+    <line x1="280" y1="104" x2="280" y2="176" stroke="#0f172a" stroke-width="2"/>
+    <path d="M 298,110 A 10,7.0 0 0 1 298,124 A 10,7.0 0 0 1 298,138 A 10,7.0 0 0 1 298,152 A 10,7.0 0 0 1 298,166 " stroke="#0f4c81" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <line x1="298" y1="102" x2="345" y2="102" class="wire"/>
+    <line x1="298" y1="166" x2="298" y2="178" class="wire"/>
+    <line x1="298" y1="178" x2="345" y2="178" class="wire"/>
+    <circle cx="345" cy="102" r="4" fill="#fff" stroke="#b91c1c" stroke-width="2"/>
+    <circle cx="345" cy="178" r="4" fill="#fff" stroke="#b91c1c" stroke-width="2"/>
+    <text x="345" y="144" text-anchor="middle" class="lbl-r">Hở mạch</text>
+    <text x="345" y="159" text-anchor="middle" class="lbl-sm">(HV)</text>
+    <text x="200" y="206" text-anchor="middle" class="lbl-sm">Cấp nguồn Uđm phía LV · Đo Poc ≈ Pcore</text>
+    <text x="200" y="226" text-anchor="middle" class="math">→ Xác định nhánh kích từ Rc , Xm</text>
+
+    <!-- SC test -->
+    <rect x="400" y="46" width="360" height="196" rx="10" fill="#f8fafc" stroke="#c2410c" stroke-width="1.8"/>
+    <text x="580" y="70" text-anchor="middle" class="lbl-o">Thí nghiệm Ngắn mạch (SC Test)</text>
+    <line x1="428" y1="102" x2="482" y2="102" class="wire"/>
+    <circle cx="498" cy="102" r="14" fill="#fff" stroke="#c2410c" stroke-width="2"/><text x="498" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">A</text>
+    <line x1="512" y1="102" x2="542" y2="102" class="wire"/>
+    <rect x="542" y="88" width="32" height="28" rx="4" fill="#fff" stroke="#c2410c" stroke-width="1.8"/>
+    <text x="558" y="106" text-anchor="middle" class="lbl-o">W</text>
+    <line x1="574" y1="102" x2="635" y2="102" class="wire"/>
+    <circle cx="600" cy="140" r="14" fill="#fff" stroke="#0f4c81" stroke-width="2"/><text x="600" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#0f4c81">V</text>
+    <line x1="600" y1="102" x2="600" y2="126" class="wire"/>
+    <line x1="600" y1="154" x2="600" y2="178" class="wire"/>
+    <line x1="428" y1="178" x2="635" y2="178" class="wire"/>
+    <path d="M 635,110 A 10,7.0 0 0 0 635,124 A 10,7.0 0 0 0 635,138 A 10,7.0 0 0 0 635,152 A 10,7.0 0 0 0 635,166 " stroke="#c2410c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <line x1="635" y1="102" x2="635" y2="110" class="wire"/>
+    <line x1="635" y1="166" x2="635" y2="178" class="wire"/>
+    <line x1="654" y1="104" x2="654" y2="176" stroke="#0f172a" stroke-width="2"/>
+    <line x1="660" y1="104" x2="660" y2="176" stroke="#0f172a" stroke-width="2"/>
+    <path d="M 678,110 A 10,7.0 0 0 1 678,124 A 10,7.0 0 0 1 678,138 A 10,7.0 0 0 1 678,152 A 10,7.0 0 0 1 678,166 " stroke="#0f4c81" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <line x1="678" y1="102" x2="725" y2="102" class="wire"/>
+    <line x1="678" y1="166" x2="678" y2="178" class="wire"/>
+    <line x1="678" y1="178" x2="725" y2="178" class="wire"/>
+    <line x1="725" y1="102" x2="725" y2="178" stroke="#b91c1c" stroke-width="3.2"/>
+    <text x="725" y="92" text-anchor="middle" class="lbl-r">Nối tắt (LV)</text>
+    <text x="580" y="206" text-anchor="middle" class="lbl-sm">Cấp áp thấp phía HV sao cho I = Iđm · Đo Psc ≈ Pcu</text>
+    <text x="580" y="226" text-anchor="middle" class="math">→ Xác định Req = Psc/Isc² , Xeq = √(Zeq²−Req²)</text>
+    
+</svg>

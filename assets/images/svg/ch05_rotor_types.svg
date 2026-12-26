@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 276" width="720" height="276">
+
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f4c81; }
+    .sub { font-size: 12px; font-weight: 600; fill: #475569; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .lbl-b { font-size: 12.5px; font-weight: 700; fill: #0f4c81; }
+    .lbl-o { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .lbl-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .lbl-r { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .lbl-g { font-size: 12px; font-weight: 700; fill: #15803d; }
+    .math { font-family: 'Cambria Math', Georgia, serif; font-style: italic; font-size: 13.5px; fill: #0f172a; }
+    .wire { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue { stroke: #0f4c81; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-teal { stroke: #0f766e; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-orange { stroke: #c2410c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #b91c1c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #15803d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dash { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 5,4; }
+    .axis { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .core { fill: #dbeafe; stroke: #0f4c81; stroke-width: 2; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+  </marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="720" height="276" fill="#ffffff" rx="10"/>
+
+    <text x="360" y="26" text-anchor="middle" class="title">So sánh Rotor Cực ẩn (Round) vs Rotor Cực lồi (Salient Pole)</text>
+
+    <!-- Round rotor -->
+    <rect x="24" y="46" width="320" height="214" rx="10" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
+    <text x="184" y="70" text-anchor="middle" class="lbl-b">A) Rotor cực ẩn (Round / Cylindrical)</text>
+    <circle cx="184" cy="146" r="64" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="184" cy="146" r="46" fill="#dbeafe" stroke="#0f4c81" stroke-width="2"/>
+    <circle cx="184" cy="146" r="10" fill="#64748b"/>
+    <circle cx="217.8" cy="158.3" r="3.5" fill="#d97706"/><circle cx="211.6" cy="169.1" r="3.5" fill="#d97706"/><circle cx="202.0" cy="177.2" r="3.5" fill="#d97706"/><circle cx="166.0" cy="177.2" r="3.5" fill="#d97706"/><circle cx="156.4" cy="169.1" r="3.5" fill="#d97706"/><circle cx="150.2" cy="158.3" r="3.5" fill="#d97706"/><circle cx="150.2" cy="133.7" r="3.5" fill="#d97706"/><circle cx="156.4" cy="122.9" r="3.5" fill="#d97706"/><circle cx="166.0" cy="114.8" r="3.5" fill="#d97706"/><circle cx="202.0" cy="114.8" r="3.5" fill="#d97706"/><circle cx="211.6" cy="122.9" r="3.5" fill="#d97706"/><circle cx="217.8" cy="133.7" r="3.5" fill="#d97706"/>
+    <text x="184" y="102" text-anchor="middle" class="lbl-r">N</text>
+    <text x="184" y="200" text-anchor="middle" class="lbl-b">S</text>
+    <text x="184" y="232" text-anchor="middle" class="lbl-sm">Khe hở không khí ĐỀU · 2–4 cực · tốc độ cao</text>
+    <text x="184" y="248" text-anchor="middle" class="lbl-sm">(Tua-bin nhiệt điện / khí: 1500–3000 rpm)</text>
+
+    <!-- Salient pole -->
+    <rect x="376" y="46" width="320" height="214" rx="10" fill="#f8fafc" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="536" y="70" text-anchor="middle" class="lbl-t">B) Rotor cực lồi (Salient Pole)</text>
+    <circle cx="536" cy="146" r="64" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="536" cy="146" r="52" fill="#fff" stroke="#0f172a" stroke-width="1.2"/>
+    <!-- 4 projecting poles -->
+    <rect x="520" y="96" width="32" height="100" rx="6" fill="#dbeafe" stroke="#0f4c81" stroke-width="1.8"/>
+    <rect x="486" y="130" width="100" height="32" rx="6" fill="#dbeafe" stroke="#0f4c81" stroke-width="1.8"/>
+    <circle cx="536" cy="146" r="10" fill="#64748b"/>
+    <text x="536" y="110" text-anchor="middle" class="lbl-r">N</text>
+    <text x="536" y="191" text-anchor="middle" class="lbl-r">N</text>
+    <text x="498" y="150" text-anchor="middle" class="lbl-b">S</text>
+    <text x="574" y="150" text-anchor="middle" class="lbl-b">S</text>
+    <text x="536" y="232" text-anchor="middle" class="lbl-sm">Khe hở KHÔNG ĐỀU · nhiều cực · tốc độ thấp</text>
+    <text x="536" y="248" text-anchor="middle" class="lbl-sm">(Nhà máy thủy điện, máy phát Diesel)</text>
+    
+</svg>

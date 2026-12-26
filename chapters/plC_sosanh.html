@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phụ lục C. Bảng So sánh Nhanh &amp; Chẩn đoán lỗi Lab — EE 301 Máy điện &amp; Khí cụ điện</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/ebook.js"></script>
+</head>
+<body data-root-prefix="../" data-unit-id="plC" data-unit-file="plC_sosanh.html" data-unit-title="Phụ lục C. Bảng So sánh Nhanh &amp; Chẩn đoán lỗi Lab">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="btnSidebar" type="button" title="Ẩn/hiện mục lục">☰</button>
+      <a class="topbar-title" href="../index.html">EE 301 · Máy điện &amp; Khí cụ điện</a>
+    </div>
+    <div class="topbar-right">
+      <form class="top-search-form" id="topSearchForm">
+        <input id="topSearchInput" type="search" placeholder="Tìm toàn văn..." title="Tìm kiếm toàn văn (tiếng Việt / Anh)" />
+        <button class="btn" type="submit" title="Tìm kiếm">🔍</button>
+      </form>
+      <a class="btn" href="../chapters/quiz.html" title="Luyện trắc nghiệm 120 câu">📝 Quiz</a>
+      <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
+      <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
+      <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+    </div>
+  </header>
+  <aside class="sidebar"><div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Tìm chương / mục..." /></div><nav class="toc-scroll"><ul class="toc-list"><li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ & Lộ trình</span></a></li><li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Công thức</span></a></li><li class="toc-unit"><a href="../chapters/quiz.html"><span>📝 Trắc nghiệm 120 câu</span></a></li><li class="toc-unit"><a href="../chapters/search.html"><span>🔍 Tìm kiếm toàn văn</span></a></li><li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển Anh–Việt</span></a></li></ul><details class="toc-group"><summary class="toc-group-summary">🌱 Chặng 0 · Tổng quan môn học &amp; Thiết bị phòng Lab</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="mo_dau"><a href="../chapters/mo_dau.html"><span>Tổng quan môn học &amp; Rubric đánh giá</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab00"><a href="../chapters/lab00_thiet_bi.html"><span>Thiết bị phòng Lab 0.3 kW &amp; ActiveServo</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">⚡ Chặng 1 · Nền tảng Điện từ &amp; Máy biến áp</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c01"><a href="../chapters/c01.html"><span>Chương 1. Nhập môn Máy điện &amp; Khí cụ điện</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c02a"><a href="../chapters/c02a.html"><span>Chương 2 (Phần 1). Máy biến áp 1 pha &amp; Mạch tương đương</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c02b"><a href="../chapters/c02b.html"><span>Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu &amp; MBA 3 pha</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">⚙️ Chặng 2 · Máy điện Một chiều &amp; Không đồng bộ Ba pha</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c03a"><a href="../chapters/c03a.html"><span>Chương 3 (Phần 1). Cấu tạo &amp; Động cơ Một chiều (DC)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c03b"><a href="../chapters/c03b.html"><span>Chương 3 (Phần 2). Máy phát DC, Tổn hao &amp; Hiệu suất</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c04a"><a href="../chapters/c04a.html"><span>Chương 4 (Phần 1). Nhập môn AC &amp; Nguyên lý KĐB 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c04b"><a href="../chapters/c04b.html"><span>Chương 4 (Phần 2). Mô-men, Khởi động &amp; Điều chỉnh tốc độ KĐB</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">🔄 Chặng 3 · Máy điện Đồng bộ, Động cơ 1 pha &amp; Khí cụ điện</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c05"><a href="../chapters/c05.html"><span>Chương 5. Máy điện Đồng bộ (Synchronous Machines)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c06"><a href="../chapters/c06.html"><span>Chương 6. Động cơ Cảm ứng 1 pha &amp; Động cơ Vạn năng</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c07"><a href="../chapters/c07.html"><span>Chương 7. Khí cụ điện Đóng cắt, Bảo vệ &amp; Mạch khởi động</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">🔬 Chặng 4 · Cẩm nang 7 Bài Thí nghiệm Thực hành</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="lab01"><a href="../chapters/lab01_mba.html"><span>Bài TN 1. Máy biến áp 1 pha &amp; 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab02"><a href="../chapters/lab02_dc.html"><span>Bài TN 2. Máy điện Một chiều (DC)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab03"><a href="../chapters/lab03_1pha.html"><span>Bài TN 3. Động cơ Xoay chiều 1 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab04"><a href="../chapters/lab04_kdb.html"><span>Bài TN 4 &amp; 5. Động cơ KĐB 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab05"><a href="../chapters/lab05_db.html"><span>Bài TN 6. Máy điện Đồng bộ 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab06"><a href="../chapters/lab06_khicu.html"><span>Bài TN 7. Khí cụ điện Bảo vệ Động cơ</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group" open><summary class="toc-group-summary">📚 Chặng 5 · Kho tra cứu nhanh, Bài tập Ôn thi &amp; Phụ lục</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="plA"><a href="../chapters/plA_congthuc.html"><span>Phụ lục A. Hệ thống Công thức EE 301</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plB"><a href="../chapters/plB_baitap.html"><span>Phụ lục B. Tuyển tập Bài tập &amp; Đề ôn thi có Lời giải</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit active" data-unit-id="plC"><a href="../chapters/plC_sosanh.html"><span>Phụ lục C. Bảng So sánh Nhanh &amp; Chẩn đoán lỗi Lab</span><span class="toc-badge todo">○</span></a><ul class="toc-sub"><li class=""><a href="#c-1-so-sanh-3-may">1. So sánh 3 họ máy điện quay chính</a></li><li class=""><a href="#c-2-so-sanh-bao-ve">2. Bảng phân biệt 5 khí cụ điện bảo vệ &amp; đóng cắt</a></li><li class=""><a href="#c-3-checklist-an-toan">3. Checklist an toàn &amp; Chẩn đoán lỗi nhanh phòng Lab</a></li></ul></li><li class="toc-unit" data-unit-id="plD"><a href="../chapters/plD_thuatngu.html"><span>Phụ lục D. Thuật ngữ Anh–Việt Chuyên ngành</span><span class="toc-badge todo">○</span></a></li></ul></details></nav></aside>
+  <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
+    <div class="drawer-header">
+      <h3>🔖 Đánh dấu & Tự học</h3>
+      <button class="btn" id="btnCloseDrawer" type="button" title="Đóng">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Bookmark vị trí đọc</h4>
+        <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
+        <ul class="bm-list" id="bmList"></ul>
+      </div>
+      <div class="drawer-section">
+        <h4>Sao lưu / Khôi phục tiến độ</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
+          <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
+        <h4>Công cụ tra cứu & ôn thi</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn" href="../chapters/roadmap.html">🧭 Lộ trình & Công thức</a>
+          <a class="btn" href="../chapters/quiz.html">📝 Trắc nghiệm 120 câu</a>
+          <a class="btn" href="../chapters/plB_baitap.html">✏️ Bài tập ôn thi (ẩn/hiện ĐA)</a>
+          <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+          <a class="btn" href="../chapters/glossary.html">📖 Từ điển Anh–Việt</a>
+          <a class="btn" href="../EE301_Glossary_Anki.csv" download>📥 Tải từ vựng Anki (.csv)</a>
+          <a class="btn" href="../EE301_May_Dien_va_Khi_Cu_Dien.epub" download>📱 Tải EPUB 3 (.epub)</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <main class="layout-main">
+    <article class="reader-card">
+      <div class="chapter-header">
+        <div class="chapter-header-top">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="chapter-kicker">Phụ lục C · Tra cứu</span>
+            <span class="lvl-pill lvl-ref">📖 Tra cứu</span>
+            <span class="read-time">⏱ ~3 phút đọc</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            
+            <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>
+          </div>
+        </div>
+        <h1>Phụ lục C. Bảng So sánh Nhanh &amp; Chẩn đoán lỗi Lab</h1>
+        <p class="chapter-subtitle">DC vs KĐB vs ĐB, khởi động KĐB, động cơ 1 pha, khí cụ bảo vệ &amp; checklist an toàn</p>
+      </div>
+      <details class="chapter-mini-toc" open><summary>📋 Nội dung chính trong bài (3 mục)</summary><ol><li><a href="#c-1-so-sanh-3-may">1. So sánh 3 họ máy điện quay chính</a></li><li><a href="#c-2-so-sanh-bao-ve">2. Bảng phân biệt 5 khí cụ điện bảo vệ &amp; đóng cắt</a></li><li><a href="#c-3-checklist-an-toan">3. Checklist an toàn &amp; Chẩn đoán lỗi nhanh phòng Lab</a></li></ol></details>
+      <div class="reader-content">
+<h2 id="c-1-so-sanh-3-may">1. So sánh 3 họ máy điện quay chính</h2>
+<figure class="ebook-figure">
+  <figcaption>Bảng C.1. So sánh Động cơ DC vs KĐB 3 pha vs Đồng bộ</figcaption>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Tiêu chí</th><th>Động cơ DC</th><th>Động cơ KĐB 3 pha</th><th>Động cơ Đồng bộ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Nguồn cấp</td><td>DC (stator + rotor)</td><td>AC 3 pha (chỉ cấp stator)</td><td>AC 3 pha stator + DC rotor</td></tr>
+        <tr><td>Cổ góp / chổi than</td><td><strong>Có</strong> (tốn bảo trì)</td><td>Lồng sóc: <strong>Không</strong>; Dây quấn: vành trượt</td><td>Vành trượt (hoặc không chổi than)</td></tr>
+        <tr><td>Tốc độ theo tải</td><td>Thay đổi theo kiểu kích từ</td><td>Giảm nhẹ (\(n &lt; n_s\), có trượt \(s\))</td><td><strong>Hằng số đúng bằng \(n_s\)</strong></td></tr>
+        <tr><td>Hệ số công suất</td><td>—</td><td>Luôn trễ pha (\(\cos\varphi &lt; 1\))</td><td><strong>Chỉnh được trễ / 1 / sớm</strong> bằng \(I_F\)</td></tr>
+        <tr><td>Ưu điểm nổi bật</td><td>Chỉnh tốc độ rất mịn, \(T_{\text{st}}\) lớn</td><td>Rẻ, bền, phổ biến nhất công nghiệp</td><td>Bù \(\cos\varphi\), tốc độ tuyệt đối ổn định</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<h2 id="c-2-so-sanh-bao-ve">2. Bảng phân biệt 5 khí cụ điện bảo vệ &amp; đóng cắt</h2>
+<figure class="ebook-figure">
+  <figcaption>Bảng C.2. Chức năng từng khí cụ điện hạ áp (tránh nhầm khi thi trắc nghiệm!)</figcaption>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Thiết bị</th><th>Quá tải?</th><th>Ngắn mạch?</th><th>Dòng rò đất?</th><th>Đóng cắt lặp lại?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Cầu chì (Fuse)</strong></td><td>Có (chậm)</td><td><strong>Có (rất nhanh)</strong></td><td>Không</td><td><strong>Không</strong> (thay dây chảy)</td></tr>
+        <tr><td><strong>MCB</strong> (\(\le 125\text{ A}\))</td><td>Có (móc nhiệt)</td><td>Có (móc từ, &lt;10 kA)</td><td>Không</td><td>Có</td></tr>
+        <tr><td><strong>MCCB</strong> (\(\le 1600\text{ A}\))</td><td>Có (chỉnh được)</td><td>Có (10–85 kA)</td><td>Không</td><td>Có</td></tr>
+        <tr><td><strong>ELCB / RCCB</strong></td><td>Không*</td><td>Không*</td><td><strong>Có (30 mA chống giật)</strong></td><td>Có</td></tr>
+        <tr><td><strong>Rơ-le nhiệt (OL)</strong></td><td><strong>Có (lưỡng kim)</strong></td><td><strong>KHÔNG</strong></td><td>Không</td><td>Có (sau khi nguội → Reset)</td></tr>
+        <tr><td><strong>Contactor</strong></td><td>Không</td><td>Không</td><td>Không</td><td><strong>Có (từ xa, tần suất cao)</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+<p style="font-size:0.86rem;color:var(--text-muted);"><em>*Ghi chú: loại kết hợp cả bảo vệ quá dòng lẫn dòng rò là <strong>RCBO</strong>.</em></p>
+
+<h2 id="c-3-checklist-an-toan">3. Checklist an toàn &amp; Chẩn đoán lỗi nhanh phòng Lab</h2>
+<div class="callout-box callout-lab">
+  <div class="callout-title">✅ CHECKLIST 6 BƯỚC TRƯỚC KHI BẬT NGUỒN (ĐẠT TRỌN 10/10 Ý THỨC RUBRIC)</div>
+  <div class="callout-body">
+    <ol>
+      <li>Đã kiểm tra đúng nhãn điện áp động cơ (ví dụ \(\Delta 230\text{ V} / \text{Y } 400\text{ V}\))?</li>
+      <li>Đã mắc ngõ <strong>A (ampe kế) nối tiếp</strong> và ngõ <strong>V (vôn kế) song song</strong> trên <code>SO5127-1Z</code>?</li>
+      <li>Động cơ DC: đã chắc chắn <strong>mạch kích từ E1–E2 kín</strong> và biến trở khởi động ở mức tối đa?</li>
+      <li>MBA thí nghiệm ngắn mạch: núm điều chỉnh điện áp đã vặn về <strong>0 V</strong> trước khi bật CB nguồn?</li>
+      <li>ActiveServo: đã cập nhật tab <strong>Preset → Machine</strong> đúng theo máy điện hiện tại?</li>
+      <li>Đã gọi <strong>giảng viên kiểm tra mạch</strong> (đặc biệt ở Lab 1 SC, Lab 2 DC, Lab 6 Hòa đồng bộ)?</li>
+    </ol>
+  </div>
+</div>
+
+      </div>
+      <div class="chapter-nav"><a class="btn" href="plB_baitap.html">← Phụ lục B. Tuyển tập Bài tập &amp; Đề ôn thi có Lời giải</a><a class="btn" href="plD_thuatngu.html">Phụ lục D. Thuật ngữ Anh–Việt Chuyên ngành →</a></div>
+    </article>
+  </main>
+</body>
+</html>

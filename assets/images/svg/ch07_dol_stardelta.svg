@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 294" width="780" height="294">
+
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f4c81; }
+    .sub { font-size: 12px; font-weight: 600; fill: #475569; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .lbl-b { font-size: 12.5px; font-weight: 700; fill: #0f4c81; }
+    .lbl-o { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .lbl-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .lbl-r { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .lbl-g { font-size: 12px; font-weight: 700; fill: #15803d; }
+    .math { font-family: 'Cambria Math', Georgia, serif; font-style: italic; font-size: 13.5px; fill: #0f172a; }
+    .wire { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue { stroke: #0f4c81; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-teal { stroke: #0f766e; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-orange { stroke: #c2410c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #b91c1c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #15803d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dash { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 5,4; }
+    .axis { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .core { fill: #dbeafe; stroke: #0f4c81; stroke-width: 2; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+  </marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="780" height="294" fill="#ffffff" rx="10"/>
+
+    <text x="390" y="26" text-anchor="middle" class="title">Sơ đồ phối hợp bảo vệ &amp; Mạch khởi động Sao–Tam giác (Y–Δ)</text>
+
+    <!-- Left: Basic protection chain -->
+    <rect x="24" y="50" width="230" height="225" rx="10" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.6"/>
+    <text x="139" y="74" text-anchor="middle" class="lbl-b">Phối hợp cơ bản (DOL)</text>
+    <text x="139" y="98" text-anchor="middle" class="lbl-sm">Nguồn 3 pha (L1, L2, L3)</text>
+    <line x1="139" y1="104" x2="139" y2="118" class="wire" marker-end="url(#arr)"/>
+    <rect x="74" y="120" width="130" height="28" rx="5" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.6"/>
+    <text x="139" y="139" text-anchor="middle" class="lbl-b">CB (Ngắn mạch)</text>
+    <line x1="139" y1="148" x2="139" y2="162" class="wire" marker-end="url(#arr)"/>
+    <rect x="74" y="164" width="130" height="28" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="139" y="183" text-anchor="middle" class="lbl-t">Contactor K (Đóng cắt)</text>
+    <line x1="139" y1="192" x2="139" y2="206" class="wire" marker-end="url(#arr)"/>
+    <rect x="74" y="208" width="130" height="28" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6"/>
+    <text x="139" y="227" text-anchor="middle" class="lbl-o">OL (Quá tải nhiệt)</text>
+    <line x1="139" y1="236" x2="139" y2="246" class="wire" marker-end="url(#arr)"/>
+    <text x="139" y="263" text-anchor="middle" class="lbl-g">Động cơ 3 pha (M)</text>
+
+    <!-- Right: Star-Delta sequence -->
+    <rect x="278" y="50" width="478" height="225" rx="10" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="517" y="74" text-anchor="middle" class="lbl-t">Nguyên lý mạch điều khiển Sao–Tam giác (3 Contactor + Timer)</text>
+
+    <!-- Step boxes -->
+    <rect x="302" y="96" width="130" height="72" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+    <text x="367" y="118" text-anchor="middle" class="lbl-g">1. Nhấn START</text>
+    <text x="367" y="137" text-anchor="middle" class="lbl-sm">K chính + KY (Sao)</text>
+    <text x="367" y="154" text-anchor="middle" class="lbl-sm">+ Timer (ON-delay)</text>
+
+    <line x1="432" y1="132" x2="462" y2="132" class="wire-teal" marker-end="url(#arr-t)"/>
+
+    <rect x="466" y="96" width="118" height="72" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+    <text x="525" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">2. Chuyển tiếp</text>
+    <text x="525" y="137" text-anchor="middle" class="lbl-sm">Sau t = 3–10 s</text>
+    <text x="525" y="154" text-anchor="middle" class="lbl-sm">Mở KY (cắt Sao)</text>
+
+    <line x1="584" y1="132" x2="612" y2="132" class="wire-teal" marker-end="url(#arr-t)"/>
+
+    <rect x="616" y="96" width="120" height="72" rx="8" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.8"/>
+    <text x="676" y="118" text-anchor="middle" class="lbl-b">3. Chạy xác lập</text>
+    <text x="676" y="137" text-anchor="middle" class="lbl-sm">Đóng KΔ (Tam giác)</text>
+    <text x="676" y="154" text-anchor="middle" class="lbl-sm">Đủ áp Upha = Uđm</text>
+
+    <!-- Interlock note -->
+    <rect x="302" y="188" width="434" height="68" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="519" y="211" text-anchor="middle" class="lbl-r">⚠ BẮT BUỘC CÓ KHÓA CHÉO (INTERLOCK) GIỮA KY VÀ KΔ</text>
+    <text x="519" y="230" text-anchor="middle" class="lbl-sm">Dùng tiếp điểm thường đóng (NC) của KY nối tiếp cuộn KΔ và ngược lại.</text>
+    <text x="519" y="246" text-anchor="middle" class="lbl-sm">Nếu KY và KΔ cùng đóng → ngắn mạch 3 pha nguồn ngay lập tức!</text>
+    
+</svg>

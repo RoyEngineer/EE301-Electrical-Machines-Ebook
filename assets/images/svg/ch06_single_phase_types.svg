@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 314" width="780" height="314">
+
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f4c81; }
+    .sub { font-size: 12px; font-weight: 600; fill: #475569; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .lbl-b { font-size: 12.5px; font-weight: 700; fill: #0f4c81; }
+    .lbl-o { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .lbl-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .lbl-r { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .lbl-g { font-size: 12px; font-weight: 700; fill: #15803d; }
+    .math { font-family: 'Cambria Math', Georgia, serif; font-style: italic; font-size: 13.5px; fill: #0f172a; }
+    .wire { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue { stroke: #0f4c81; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-teal { stroke: #0f766e; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-orange { stroke: #c2410c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #b91c1c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #15803d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dash { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 5,4; }
+    .axis { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .core { fill: #dbeafe; stroke: #0f4c81; stroke-width: 2; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+  </marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="780" height="314" fill="#ffffff" rx="10"/>
+
+    <text x="390" y="26" text-anchor="middle" class="title">Tổng quan 6 loại Động cơ 1 pha thông dụng</text>
+    
+        <rect x="24" y="48" width="232" height="106" rx="9" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.7"/>
+        <text x="140" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f4c81">1. Tách pha điện trở (Split-Phase)</text>
+        <text x="140" y="98" text-anchor="middle" class="lbl-sm">Cuộn phụ R lớn, L nhỏ + công tắc ly tâm</text>
+        <text x="140" y="118" text-anchor="middle" class="lbl-sm">Tst trung bình · Quạt nhỏ, bơm nhẹ</text>
+        
+    
+        <rect x="274" y="48" width="232" height="106" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.7"/>
+        <text x="390" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">2. Tụ khởi động (Capacitor-Start)</text>
+        <text x="390" y="98" text-anchor="middle" class="lbl-sm">Tụ C lớn nối tiếp cuộn phụ, ngắt ở ~75% ns</text>
+        <text x="390" y="118" text-anchor="middle" class="lbl-sm">Tst RẤT LỚN (300–400%) · Máy nén, bơm</text>
+        
+    
+        <rect x="524" y="48" width="232" height="106" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.7"/>
+        <text x="640" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">3. Tụ chạy thường trực (PSC)</text>
+        <text x="640" y="98" text-anchor="middle" class="lbl-sm">1 tụ C nhỏ mắc liên tục (không công tắc ly tâm)</text>
+        <text x="640" y="118" text-anchor="middle" class="lbl-sm">Êm, bền, cos φ cao · Quạt trần, điều hòa</text>
+        
+    
+        <rect x="24" y="170" width="232" height="106" rx="9" fill="#ffedd5" stroke="#c2410c" stroke-width="1.7"/>
+        <text x="140" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">4. Tụ kép (Start–Run)</text>
+        <text x="140" y="220" text-anchor="middle" class="lbl-sm">C lớn khởi động (ngắt) + C nhỏ chạy liên tục</text>
+        <text x="140" y="240" text-anchor="middle" class="lbl-sm">Tst lớn &amp; chạy hiệu suất cao · Máy nén lớn</text>
+        
+    
+        <rect x="274" y="170" width="232" height="106" rx="9" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.7"/>
+        <text x="390" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">5. Vòng ngắn mạch (Shaded-Pole)</text>
+        <text x="390" y="220" text-anchor="middle" class="lbl-sm">Vòng đồng ngắn mạch 1 góc cực từ</text>
+        <text x="390" y="240" text-anchor="middle" class="lbl-sm">Rất rẻ, Tst yếu · Quạt mini, đồng hồ</text>
+        
+    
+        <rect x="524" y="170" width="232" height="106" rx="9" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.7"/>
+        <text x="640" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">6. Vạn năng (Universal Motor)</text>
+        <text x="640" y="220" text-anchor="middle" class="lbl-sm">Cổ góp + chổi than, chạy cả AC &amp; DC</text>
+        <text x="640" y="240" text-anchor="middle" class="lbl-sm">Tốc độ rất cao · Máy khoan, máy xay</text>
+        
+    <text x="390" y="298" text-anchor="middle" class="lbl-sm">Đảo chiều quay: đảo 1 trong 2 cuộn (chính hoặc phụ) · Riêng Shaded-pole phải lật ngược stator.</text>
+    
+</svg>
