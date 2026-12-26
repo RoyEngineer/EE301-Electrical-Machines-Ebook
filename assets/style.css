@@ -2383,3 +2383,225 @@ body.theme-dark .topbar-room-seg.lab-seg.active { background: #2dd4bf; color: #0
   .quick-tools-grid { grid-template-columns: 1fr; }
   .topbar-room-group { display: none; }
 }
+
+/* ================= Virtual Lab v2 (Wiring · Multi-Channel · Quiz · Print Report) ================= */
+.vlab-stage-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 5px;
+  border-radius: 11px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+.vlab-stage-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.vlab-stage-tab:hover { background: var(--surface); border-color: var(--border); }
+.vlab-stage-tab.active {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+.vst-badge {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.vlab-wiring-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  overflow-x: auto;
+}
+.vlab-wiring-svg {
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+  display: block;
+}
+.vlab-box rect {
+  fill: var(--surface-alt);
+  stroke: var(--border);
+  stroke-width: 1.8;
+}
+.vlab-box-title {
+  fill: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  font-family: "Segoe UI", sans-serif;
+}
+.vlab-box-sub {
+  fill: var(--text-muted);
+  font-size: 10px;
+  font-family: "Segoe UI", sans-serif;
+}
+.vlab-node-lbl {
+  fill: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  font-family: "Segoe UI", sans-serif;
+}
+.vlab-node.selected circle {
+  stroke: #fbbf24;
+  stroke-width: 4;
+}
+.vlab-cord { cursor: pointer; transition: stroke-width 0.12s; }
+.vlab-cord:hover { stroke-width: 6.5; }
+.vlab-wire-checklist {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+.vlab-wire-checklist li.done { color: var(--ok); font-weight: 600; }
+
+.vlab-nameplate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+.vlab-nameplate-table td {
+  border: 1px solid var(--border);
+  padding: 6px 9px;
+}
+.vlab-formula-strip {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+.vlab-chart-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.vlab-q-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 5px 0;
+  cursor: pointer;
+  background: var(--surface);
+  font-size: 0.89rem;
+}
+.vlab-q-opt.ok { background: var(--ok-bg); border-color: var(--ok); font-weight: 600; }
+.vlab-q-opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+
+.vlab-report-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.vlab-report-sheet {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow);
+}
+.vlab-rep-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #0f4c81;
+}
+.vlab-rep-logos { display: flex; align-items: center; gap: 12px; }
+.vlab-rep-title { margin: 14px 0 10px; font-size: 1.28rem; color: #0f4c81; }
+.vlab-rep-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.vlab-rep-meta-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+}
+.vlab-rep-meta-grid input, .vlab-rep-textarea {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: #1e293b;
+  background: #f8fafc;
+}
+.vlab-rep-textarea { width: 100%; resize: vertical; }
+.vlab-rep-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  font-size: 0.84rem;
+  margin-bottom: 14px;
+}
+.vlab-report-sheet h3 { font-size: 0.96rem; color: #0f4c81; margin: 14px 0 6px; }
+.vlab-rep-footer {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.78rem;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .vlab-stage-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vlab-wire-checklist, .vlab-rep-meta-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .topbar, .sidebar, .study-drawer, .study-drawer-backdrop, .chapter-header, .chapter-credit, .no-print, #hlPopover {
+    display: none !important;
+  }
+  .layout-main { margin-left: 0 !important; padding: 0 !important; }
+  .reader-card { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+  .vlab-report-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+}
