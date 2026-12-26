@@ -89,7 +89,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 4 · Lab 3</span>
             <span class="lvl-pill lvl-lab">🔵 Thực hành Lab</span>
-            <span class="read-time">⏱ ~4 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~5 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button><a class="btn btn-primary" href="vlab.html#lab3">🔬 Mở phòng Lab ảo</a>
@@ -113,6 +113,7 @@
 <ul>
   <li>Lắp mạch qua đồng hồ <code>SO5127-1Z</code> và bộ hãm Servo (PC Mode).</li>
   <li>Chạy thử lần lượt với nguồn AC và DC ở điện áp quy định, lưu đặc tính cơ \(M(n)\), hiệu suất \(\eta(n)\) và \(\cos\varphi(n)\).</li>
+  <li><strong>So sánh mô-men cực đại nguồn DC vs AC (3đ):</strong> ở cùng điện áp hiệu dụng, khi cấp <strong>DC</strong> động cơ đạt mô-men và tốc độ cao hơn so với <strong>AC</strong> vì khi chạy AC xuất hiện thêm sụt áp cảm kháng \(I X_L\) và tổn hao lõi thép (dòng xoáy + từ trễ) làm giảm điện áp hữu ích và giảm hiệu suất.</li>
   <li><strong>Lưu ý:</strong> <em>không</em> để động cơ vạn năng chạy không tải ở điện áp cao vì tốc độ tăng vọt rất lớn!</li>
 </ul>
 
@@ -129,6 +130,9 @@
 
 <h2 id="l3-khoi-dong-tu">3. Động cơ 1 pha khởi động bằng tụ điện</h2>
 <p>Nối tiếp một <strong>tụ điện khởi động</strong> vào cuộn phụ để kéo góc lệch pha giữa dòng cuộn chính và dòng cuộn phụ tiến gần \(90^\circ\) → <strong>mô-men khởi động tăng mạnh</strong> hơn hẳn so với loại tách pha điện trở.</p>
+<ul>
+  <li><strong>Hiện tượng khi không có tụ khởi động:</strong> cuộn chính chỉ tạo ra từ trường đập mạch (\(T_{\text{st}} = 0\)), động cơ <strong>không tự quay được</strong>, phát tiếng ù lớn và dòng điện kẹt rotor tăng cao làm nóng cuộn dây rất nhanh (nếu xoay nhẹ trục bằng tay, động cơ sẽ tăng tốc theo đúng chiều được mồi).</li>
+</ul>
 
 <figure class="ebook-figure"><img src="../assets/images/labs/lab03/lab03_fig13.png" loading="lazy" alt="Sơ đồ động cơ 1 pha khởi động bằng tụ" /><figcaption>Hình L3.3. Sơ đồ CAD đấu dây động cơ 1 pha khởi động bằng tụ điện</figcaption></figure>
 

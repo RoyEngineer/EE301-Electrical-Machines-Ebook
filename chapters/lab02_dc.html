@@ -115,6 +115,7 @@
   <li><strong>Chú ý an toàn tối đa:</strong> kiểm tra kỹ dây mạch kích từ (<code>E1–E2</code>) đã nối chắc chắn trước khi cấp điện phần ứng (<code>A1–A2</code>)! Luôn đặt biến trở khởi động về giá trị lớn nhất khi bắt đầu.</li>
   <li>Mở ActiveServo → <code>Settings → Preset</code>, nhập thông số nhãn máy DC 300 W → chọn chế độ <strong>Torque control</strong>.</li>
   <li>Tăng dần mô-men hãm từ 0 đến quá định mức nhẹ, lưu lại đặc tính cơ \(n(M)\) và đặc tính tốc độ \(n(I)\).</li>
+  <li><strong>Đảo chiều quay động cơ DC (Mục 1.1):</strong> hoán đổi 2 đầu dây <strong>phần ứng</strong> (<code>A1–A2</code>) <em>hoặc</em> 2 đầu dây <strong>kích từ</strong> (<code>E1–E2</code>) — <em>không</em> đảo cả hai cùng lúc (vì sẽ giữ nguyên chiều quay cũ).</li>
 </ol>
 
 <figure class="ebook-figure"><img src="../assets/images/labs/lab02/lab02_fig18.png" loading="lazy" alt="Sơ đồ nối dây động cơ DC kích từ song song" /><figcaption>Hình L2.1. Sơ đồ CAD nối dây động cơ DC kích từ song song (phần ứng A1–A2, kích từ E1–E2)</figcaption></figure>
@@ -132,7 +133,8 @@
 <p>Bộ Servo chạy chế độ <strong>Speed control</strong> kéo máy điện DC ở tốc độ định mức không đổi. Thực hiện đo 3 đặc tính:</p>
 <ol>
   <li><strong>Đặc tính không tải \(E_0 = f(I_{kt})\)</strong> (khi \(I = 0, n = \text{const}\)): đường cong có dạng đường từ hóa (ban đầu tuyến tính, sau uốn cong do bão hòa lõi thép; tại \(I_{kt} = 0\) vẫn có điện áp nhỏ do <em>từ dư</em>).</li>
-  <li><strong>Đặc tính ngoài \(U = f(I)\)</strong> (khi \(I_{kt} = \text{const}, n = \text{const}\)): khi tăng tải \(I\), điện áp đầu cực \(U\) giảm nhẹ do sụt áp \(I_A R_A\) và phản ứng phần ứng khử từ.</li>
+  <li><strong>Thay đổi cực tính điện áp máy phát (Mục 2.2 — 7đ):</strong> đảo chiều dòng kích từ \(I_{kt}\) (hoặc đảo chiều quay Servo kéo rotor) sẽ làm điện áp phát \(U_G\) đổi dấu từ dương sang âm (và ngược lại).</li>
+  <li><strong>Đặc tính ngoài \(U = f(I)\) tại 2 mức kích từ (Mục 2.3 — 6đ):</strong> đo <strong>Bảng 2.6 (\(100\%\, I_{kt,\text{đm}}\))</strong> và <strong>Bảng 2.7 (\(50\%\, I_{kt,\text{đm}}\))</strong> lần lượt theo các mốc dòng tải \(I = 0.3, 0.6, 0.8, 1.0, 1.2, 1.4\text{ A}\) để so sánh độ sụt áp khi tăng tải (\(U\) giảm nhẹ do \(I_A R_A\) và phản ứng phần ứng khử từ).</li>
   <li><strong>Đặc tính điều chỉnh \(I_{kt} = f(I)\)</strong> (khi \(U = \text{const}, n = \text{const}\)): để giữ điện áp không đổi khi tải tăng, phải tăng dần dòng kích từ \(I_{kt}\).</li>
 </ol>
 

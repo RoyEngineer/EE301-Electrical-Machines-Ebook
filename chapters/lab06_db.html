@@ -89,7 +89,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 4 · Lab 6</span>
             <span class="lvl-pill lvl-lab">🔵 Thực hành Lab</span>
-            <span class="read-time">⏱ ~6 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~7 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button><a class="btn btn-primary" href="vlab.html#lab6">🔬 Mở phòng Lab ảo</a>
@@ -120,7 +120,8 @@
     <em>Nhận xét:</em> Dòng kích từ càng lớn thì mô-men kéo ra (pull-out torque) trước khi mất đồng bộ càng cao!
   </li>
   <li>Thực hiện <strong>đổi chiều quay</strong> bằng cách hoán đổi 2 trong 3 dây pha stator (L1 ↔ L2).</li>
-  <li><strong>Khảo sát đường cong hình V (\(I_A = f(I_{kt})\)):</strong> giữ mô-men tải cố định (ví dụ <strong>Bảng 6.2a: \(M = 0.1\text{ N·m}\)</strong> và <strong>\(M = 1\text{ N·m}\)</strong>), quét \(I_{kt} = 0.3, 0.5, 0.7, 0.95\text{ A}\), ghi dòng \(I\) và \(\cos\varphi\). Tìm điểm đáy \(I_{\min}\) tương ứng \(\cos\varphi \approx 1\); vùng trái thiếu kích từ (trễ pha), vùng phải quá kích từ (sớm pha — phát \(Q\) bù lưới).</li>
+  <li><strong>Hoạt động của thiết bị lệch pha (Mục 1.2 — 6đ, Bảng 6.2a/b/c):</strong> giữ mô-men tải cố định ở 3 mức \(M = 0.1,\; 0.5,\; 1.0\text{ N·m}\), thay đổi dòng kích từ \(I_{kt} = 0.3,\; 0.5,\; 0.7,\; 0.95\text{ A}\) để quan sát sự đổi chiều công suất phản kháng \(Q\) và hệ số công suất \(\cos\varphi\).</li>
+  <li><strong>Khảo sát đường cong hình V \(I = f(I_{kt})\) (Mục 1.3 — 8đ, Bảng 6.3a/b/c):</strong> giữ mô-men tải cố định ở 3 mức \(M = 0.6,\; 1.2,\; 2.0\text{ N·m}\), quét \(I_{kt} = 0.1,\; 0.3,\; 0.5,\; 0.7,\; 0.9\text{ A}\) để vẽ 3 đường cong chữ V tương ứng. Tìm điểm đáy \(I_{\min}\) ứng với \(\cos\varphi \approx 1\); vùng trái thiếu kích từ (trễ pha), vùng phải quá kích từ (sớm pha — phát \(Q\) bù lưới).</li>
 </ol>
 
 <figure class="ebook-figure"><img src="../assets/images/labs/lab05/lab05_fig12.png" loading="lazy" alt="Sơ đồ đấu dây động cơ đồng bộ" /><figcaption>Hình L6.1. Sơ đồ CAD kết nối động cơ đồng bộ 3 pha (stator AC + kích từ rotor DC)</figcaption></figure>
@@ -134,6 +135,7 @@
   <li>Chỉnh tốc độ Servo sao cho <strong>\(f_G \approx f_{\text{lưới}} = 50\text{ Hz}\)</strong> (3 đèn nháy thật chậm).</li>
   <li>Kiểm tra thứ tự pha: 3 đèn phải sáng/tắt <em>hoàn toàn đồng thời</em> (nếu nháy đuổi nhau thì tắt nguồn và đảo 2 pha).</li>
   <li>Đóng công tắc hòa đúng lúc <strong>3 đèn tối hẳn cùng lúc</strong> (\(\Delta\theta = 0^\circ\)).</li>
+  <li><strong>Cấp công suất lên lưới sau khi hòa (Mục 3.2 — Bảng 6.7):</strong> đặt mô-men kéo máy phát \(M = -0.4\text{ N·m}\) (dấu âm thể hiện Servo đang kéo máy phát bơm công suất tác dụng \(P\) lên lưới), sau đó quét \(I_{kt} = 0.2,\; 0.4,\; 0.5,\; 0.6,\; 0.7,\; 0.8,\; 0.95\text{ A}\). <em>Nhận xét:</em> công suất tác dụng \(P\) giữ gần không đổi (do mô-men cơ cố định), còn việc tăng/giảm \(I_{kt}\) điều chỉnh <strong>công suất phản kháng \(Q\)</strong> và <strong>\(\cos\varphi\)</strong> phát lên lưới (từ nhận \(Q\) cảm khi thiếu kích từ sang phát \(Q\) dung khi quá kích từ)!</li>
 </ol>
 
 <figure class="ebook-figure"><img src="../assets/images/labs/lab05/lab05_fig18.png" loading="lazy" alt="Sơ đồ máy phát đồng bộ và bộ hòa 3 đèn" /><figcaption>Hình L6.3. Sơ đồ CAD thí nghiệm máy phát đồng bộ 3 pha &amp; hòa đồng bộ bằng 3 đèn</figcaption></figure>

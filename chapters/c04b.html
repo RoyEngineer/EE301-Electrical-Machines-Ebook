@@ -126,6 +126,9 @@
 
 <p><strong>Công thức Kloss gần đúng</strong> (bỏ qua \(R_1 \approx 0\)):</p>
 <div class="math-block">\[\tau = \frac{2\,\tau_{\max}}{\frac{s}{s_{\max}} + \frac{s_{\max}}{s}}, \qquad \tau_{\text{st}} = \frac{2\,\tau_{\max}}{s_{\max} + \frac{1}{s_{\max}}}\]</div>
+<p><strong>Hệ số quá tải mô-men (Overload coefficient — Slide Ch.4B, tr.53):</strong></p>
+<div class="math-block">\[k_m = \frac{\tau_{\max}}{\tau_{\text{đm}}}\]</div>
+<p>Chỉ số \(k_m\) cho biết khả năng chịu quá tải đột ngột của động cơ trước khi bị kéo dừng (mất ổn định), ở động cơ KĐB thông thường \(k_m \approx 1.8\text{--}2.5\).</p>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch04_torque_speed_r2.svg" loading="lazy" alt="Hình 4.4. Đặc tính cơ T(n) của động cơ KĐB 3 pha và ảnh hưởng khi tăng điện trở phụ rotor R₂" /><figcaption>Hình 4.4. Đặc tính cơ T(n) của động cơ KĐB 3 pha và ảnh hưởng khi tăng điện trở phụ rotor R₂</figcaption></figure>
 
@@ -244,25 +247,12 @@
 
 <div class="theory-sim" data-sim="im-start-speed"><div class="tsim-fallback">🚀 <strong>Mô phỏng tương tác:</strong> Mở phiên bản Web/HTML Ebook để tương tác trực tiếp với mô phỏng khởi động DOL/Y–Δ/Tự ngẫu &amp; điều khiển biến tần VFD.</div></div>
 
-<div class="callout-box callout-vidu">
-  <div class="callout-title">📌 VÍ DỤ 1 (SLIDE CH.4B, TR.50): CÂY CÔNG SUẤT &amp; HIỆU SUẤT ĐCKĐB 3 PHA 480 V, 60 A</div>
-  <div class="callout-body">
-    <p><strong>Đề bài:</strong> Động cơ KĐB 3 pha \(480\text{ V}, 50\text{ Hz}\) ăn dòng \(60\text{ A}\) với \(\cos\varphi = 0.80\) trễ. Tổn hao đồng stator \(P_{SCL} = 2\text{ kW}\), đồng rotor \(P_{RCL} = 700\text{ W}\), ma sát &amp; gió \(P_{F\&amp;W} = 600\text{ W}\), lõi thép \(P_{\text{core}} = 1800\text{ W}\). Tìm \(P_{AG}, P_{\text{conv}}, P_{\text{out}}\) và hiệu suất \(\eta\).</p>
-    <ul>
-      <li>\(P_{\text{in}} = \sqrt{3} \times 480 \times 60 \times 0.80 = \mathbf{39.91\text{ kW}}\).</li>
-      <li>\(P_{AG} = P_{\text{in}} - P_{SCL} - P_{\text{core}} = 39.91 - 2.0 - 1.8 = \mathbf{36.11\text{ kW}}\).</li>
-      <li>\(P_{\text{conv}} = P_{AG} - P_{RCL} = 36.11 - 0.7 = \mathbf{35.41\text{ kW}}\).</li>
-      <li>\(P_{\text{out}} = P_{\text{conv}} - P_{F\&amp;W} = 35.41 - 0.6 = \mathbf{34.81\text{ kW}} \implies \eta = \frac{34.81}{39.91} \approx \mathbf{87.2\%}\).</li>
-    </ul>
-  </div>
-</div>
-
 <h2 id="4-7-dieu-chinh-toc-do">4.7. Điều chỉnh tốc độ động cơ KĐB 3 pha</h2>
 <p>Từ \(n_m = (1 - s)\frac{120 f}{P}\), ta có 4 phương pháp chính:</p>
 <ol>
   <li><strong>Thay đổi điện trở rotor (\(R_2\)):</strong> chỉ áp dụng cho động cơ <em>rotor dây quấn</em>; tốc độ giảm khi tăng \(R_2\), hiệu suất giảm do tiêu tán nhiệt trên biến trở.</li>
   <li><strong>Thay đổi số cực (\(P\)):</strong> dùng dây quấn đổi cực như <strong>mạch Dahlander</strong> (Lab 4/5) để có các cấp tốc độ nhảy bậc (ví dụ 1500/3000 rpm).</li>
-  <li><strong>Thay đổi điện áp cấp (\(U\)):</strong> chỉ thay đổi mô-men (\(T \propto U^2\)), dải điều chỉnh hẹp, thường dùng cho tải quạt/bơm nhỏ.</li>
+  <li><strong>Thay đổi điện áp cấp stator (Varying voltage — Slide Ch.4B, tr.63):</strong> sử dụng bộ biến đổi điện áp xoay chiều 3 pha (3 cặp <strong>thyristor mắc song song ngược</strong> điều khiển góc kích). Khi giảm điện áp \(U_1 &gt; U_2 &gt; U_3\), mô-men cực đại giảm theo bình phương (\(T_{\max} \propto U^2\)) trong khi tốc độ đồng bộ \(n_s\) và độ trượt tới hạn \(s_{\max}\) <em>không đổi</em> → giao điểm với đường đặc tính tải \(M_c\) (như bơm/quạt \(M_c \propto n^2\)) dịch về tốc độ thấp hơn. Nhược điểm: dải điều chỉnh hẹp và tổn hao đồng rotor (\(P_{RCL} = s P_{AG}\)) tăng mạnh khi chạy trượt lớn.</li>
   <li><strong>Thay đổi tần số giữ tỷ lệ \(U/f = \text{const}\) (Biến tần — VFD):</strong> phương pháp <strong>hiện đại và hiệu quả nhất</strong>. Giữ \(U/f\) không đổi giúp từ thông khe hở không khí \(\Phi_m \propto E/f\) không đổi → không bị bão hòa lõi thép, giữ nguyên mô-men cực đại \(T_{\max}\) trong toàn dải dưới tần số định mức!</li>
 </ol>
 

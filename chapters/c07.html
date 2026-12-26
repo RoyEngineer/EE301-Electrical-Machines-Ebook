@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 3 · Chương 7</span>
             <span class="lvl-pill lvl-basic">🟢 Cơ bản</span>
-            <span class="read-time">⏱ ~8 phút đọc · 2 hình</span>
+            <span class="read-time">⏱ ~9 phút đọc · 2 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -156,12 +156,21 @@
   </div>
 </figure>
 
+<p><strong>Đặc tuyến thời gian–dòng điện 3 vùng của CB (Slide Ch.7, tr.8 / slide 16):</strong></p>
+<ul>
+  <li><strong>Vùng L (Long-delay — ngưỡng \(I_r\)):</strong> bảo vệ quá tải bằng móc nhiệt (lưỡng kim), thời gian cắt tỷ lệ nghịch với dòng quá tải.</li>
+  <li><strong>Vùng S (Short-delay — ngưỡng \(I_m\)):</strong> bảo vệ ngắn mạch có trễ thời gian ngắn để phối hợp chọn lọc với các nhánh tầng dưới.</li>
+  <li><strong>Vùng I (Instantaneous — ngưỡng \(I_i\)):</strong> cắt ngắn mạch tức thời bằng móc điện từ (vài mili-giây).</li>
+  <li><strong>\(I_{cu}\) (Breaking capacity):</strong> dòng cắt ngắn mạch giới hạn lớn nhất mà CB có thể ngắt an toàn mà không nổ hỏng.</li>
+</ul>
+
 <p><strong>ELCB / RCCB (chống dòng rò đất):</strong> so sánh dòng điện đi (dây pha L) và về (dây trung tính N) qua một lõi biến dòng thứ tự không (ZCT). Khi bình thường \(I_L = I_N \Rightarrow\) từ thông tổng bằng 0. Khi có rò điện ra vỏ/đất (hoặc người chạm điện), \(I_L \ne I_N \Rightarrow\) xuất hiện dòng cảm ứng cắt CB trong vài chục mili-giây (loại bảo vệ người thường có ngưỡng <strong>30 mA</strong>).</p>
 
 <h2 id="7-4-relay-nhiet-va-contactor">7.4. Rơ-le nhiệt (Overload Relay) &amp; Contactor</h2>
 <ul>
   <li><strong>Rơ-le nhiệt (OL):</strong> sử dụng <strong>phiến lưỡng kim</strong> (bimetallic strip) gồm 2 kim loại có hệ số giãn nở nhiệt khác nhau ghép chặt. Khi quá tải kéo dài, phiến lưỡng kim nóng lên và uốn cong về phía kim loại có hệ số giãn nở nhỏ hơn, đẩy lẫy mở tiếp điểm phụ thường đóng <strong>95–96</strong> để ngắt cuộn hút Contactor. Rơ-le nhiệt <em>có quán tính nhiệt lớn</em> nên <strong>chỉ bảo vệ quá tải, KHÔNG cắt được ngắn mạch</strong>.</li>
   <li><strong>Contactor (khởi động từ):</strong> là công tắc điện từ đóng cắt mạch động lực từ xa (không tự khóa cơ khí). Gồm cuộn hút (coil A1–A2), mạch từ nam châm điện, <strong>tiếp điểm chính</strong> (chịu dòng tải lớn) và <strong>tiếp điểm phụ</strong> (NO/NC dùng để tự giữ — self-holding, báo đèn, khóa chéo).</li>
+  <li><strong>Phân biệt Control Relay (Rơ-le điều khiển / trung gian) vs Contactor (Slide Ch.7, tr.17 / slide 34):</strong> Cả hai đều hoạt động theo nguyên lý nam châm điện tương tự nhau nhưng khác ứng dụng — <strong>Contactor</strong> đóng cắt <em>mạch động lực</em> dòng lớn cấp trực tiếp cho động cơ (có buồng dập hồ quang), còn <strong>Control Relay</strong> có tiếp điểm công suất nhỏ chuyên dùng trong <em>mạch điều khiển</em> để đóng/cắt cuộn hút contactor, tạo logic tự giữ, khóa chéo và báo tín hiệu.</li>
 </ul>
 
 <h3 id="7-4b-thermistor-ptc">7.4B. Bảo vệ quá nhiệt cuộn dây bằng Thermistor PTC</h3>

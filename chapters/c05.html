@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 3 · Chương 5</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~8 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~10 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             
@@ -147,6 +147,14 @@
 <div class="math-block">\[P_{\text{conv}} \approx P_{\text{out}} = \frac{3 V_\phi E_A}{X_S} \sin\delta, \qquad \tau_{\text{ind}} = \frac{3 V_\phi E_A}{\omega_m X_S} \sin\delta\]</div>
 <p>Mô-men đạt cực đại (<strong>pull-out torque</strong>) tại \(\delta = 90^\circ\). Nếu tải cơ vượt quá ngưỡng này, máy sẽ bị <strong>mất đồng bộ</strong> (lose synchronism).</p>
 
+<p><strong>Đặc tính không tải (OCC) &amp; Giản đồ pha không gian (Slide Ch.5, tr.16):</strong></p>
+<ul>
+  <li><strong>Đặc tính không tải (Open Circuit Characteristic — OCC):</strong> biểu diễn quan hệ suất điện động cảm ứng theo dòng kích từ \(E_f = f(I_f)\) khi giữ tốc độ không đổi \(n_s\) — ban đầu gần tuyến tính (vùng chưa bão hòa), sau uốn cong nằm ngang khi lõi thép bão hòa từ.</li>
+  <li><strong>Giản đồ pha không gian (Space Phasor Diagram):</strong> từ thông khe hở không khí tổng hợp \(\vec{\Phi}_r\) là tổng véc-tơ của từ thông kích từ rotor \(\vec{\Phi}_f\) (do dòng DC \(I_f\) sinh ra) và từ thông phản ứng phần ứng \(\vec{\Phi}_a\) (do dòng stator \(I_a\) sinh ra):
+    \[\vec{\Phi}_r = \vec{\Phi}_f + \vec{\Phi}_a\]
+  </li>
+</ul>
+
 <h2 id="5-3-hoa-dong-bo">5.3. Bốn điều kiện Hòa đồng bộ (Parallel Operation)</h2>
 <p>Trước khi đóng máy cắt hòa một máy phát đồng bộ vào lưới điện lớn (hoặc chạy song song với máy phát khác), bắt buộc thỏa mãn <strong>4 điều kiện</strong>:</p>
 <ol>
@@ -155,6 +163,10 @@
   <li><strong>Thứ tự pha giống nhau:</strong> cùng chiều quay véc-tơ pha (A–B–C).</li>
   <li><strong>Góc pha trùng nhau (không lệch pha):</strong> dùng <strong>bộ hòa đồng bộ 3 đèn</strong> (tối hẳn hoặc sáng xoay chiều theo sơ đồ Lab 6) hoặc đồng bộ kế để đóng đúng thời điểm \(\Delta\theta = 0^\circ\).</li>
 </ol>
+
+<p><strong>Chia tải công suất tác dụng &amp; Độ sụt tốc độ (Speed Droop — Slide Ch.5, tr.18):</strong> Khi nhiều máy phát vận hành song song trên hệ thống tần số \(f_{\text{sys}}\), công suất tác dụng \(P_j\) mà máy phát thứ \(j\) cung cấp cho tải tuân theo đặc tính độ dốc tần số–công suất:</p>
+<div class="math-block">\[P_j = s_{Pj}\,(f_{nlj} - f_{\text{sys}}), \qquad s_{Pj} = \frac{P_{2j}}{f_{nlj} - f_{flj}}, \qquad \text{SD} = \frac{n_{nl} - n_{fl}}{n_{fl}} \times 100\%\]</div>
+<p>Trong đó: \(f_{nlj}, f_{flj}\) lần lượt là tần số không tải và đầy tải của máy thứ \(j\); \(f_{\text{sys}}\) là tần số lưới; \(s_{Pj}\) là độ dốc đường đặc tính công suất; \(P_{2j}\) là công suất định mức; \(\text{SD}\) là độ sụt tốc độ (speed droop, %).</p>
 
 <h2 id="5-4-dong-co-dong-bo-va-duong-cong-v">5.4. Động cơ Đồng bộ &amp; Đường cong hình V (V-Curve)</h2>
 <p>Với <strong>động cơ đồng bộ</strong> (synchronous motor), phương trình điện áp đổi dấu dòng điện \(\vec{I}_A\):</p>
@@ -168,20 +180,33 @@
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch05_v_curve.svg" loading="lazy" alt="Đường cong hình V của động cơ đồng bộ" /><figcaption>Hình 5.3. Đường cong hình V (IA theo IF) minh họa vùng thiếu kích từ, PF = 1 và quá kích từ</figcaption></figure>
 
+<div class="callout-box callout-ghinho">
+  <div class="callout-title">💡 KHỞI ĐỘNG ĐỘNG CƠ ĐỒNG BỘ</div>
+  <div class="callout-body">
+    <p>Động cơ đồng bộ thuần túy <strong>không tự khởi động được</strong> vì lúc rotor đứng yên (\(n = 0\)), từ trường stator quét qua cực rotor luân phiên đẩy–kéo khiến mô-men trung bình bằng 0. Trong thực tế, người ta dùng <strong>cuộn dây lồng sóc khởi động / cản dao động (damper / amortisseur winding)</strong> đặt trên mặt cực rotor để khởi động như động cơ KĐB đến gần \(n_s\) rồi đóng dòng kích từ DC kéo vào đồng bộ (hoặc kéo bằng động cơ phụ / khởi động mềm qua biến tần VFD).</p>
+  </div>
+</div>
+
 <div class="theory-sim" data-sim="sync-vcurve"><div class="tsim-fallback">🧲 <strong>Mô phỏng tương tác:</strong> Mở phiên bản Web/HTML Ebook để tương tác trực tiếp với khóa từ đồng bộ &amp; đường cong hình V.</div></div>
 
 <h2 id="5-5-vi-du-giai-chi-tiet">5.5. Ví dụ giải chi tiết (Slide Ch.5, tr.33–44)</h2>
 
 <div class="callout-box callout-vidu">
-  <div class="callout-title">📌 VÍ DỤ 5.1 (SLIDE CH.5, TR.33–34): MÁY PHÁT ĐỒNG BỘ 2500 kVA</div>
+  <div class="callout-title">📌 VÍ DỤ 5.1 (SLIDE CH.5, TR.33–34): ĐỘ ĐIỀU CHỈNH ĐIỆN ÁP MÁY PHÁT ĐỒNG BỘ 2500 kVA</div>
   <div class="callout-body">
-    <p><strong>Đề bài:</strong> Máy phát đồng bộ 3 pha đấu Sao (Y), \(2500\text{ kVA}, 6.6\text{ kV}\), \(R_A = 0.2\,\Omega/\text{pha}\), \(X_S = 2.5\,\Omega/\text{pha}\), làm việc đầy tải ở \(\text{PF} = 0.8\) trễ. Tìm suất điện động pha \(E_A\) và độ điều chỉnh điện áp VR%.</p>
-    <p><strong>Giải:</strong></p>
+    <p><strong>Đề bài:</strong> Máy phát đồng bộ 3 pha đấu Sao (Y), \(2500\text{ kVA}, 6.6\text{ kV}\), tổng trở đồng bộ mỗi pha \(R_a + jX_d = (0.07 + j10.4)\,\Omega\), làm việc đầy tải. Tính độ điều chỉnh điện áp VR% với <strong>(a) PF = 0.8 trễ (lagging)</strong> và <strong>(b) PF = 0.8 sớm (leading)</strong>.</p>
+    <p><strong>Giải chi tiết (đối chiếu chính xác Slide tr.34):</strong> Vì \(R_a = 0.07\,\Omega \ll X_d = 10.4\,\Omega\), ta bỏ qua \(R_a\):</p>
     <ul>
-      <li>\(V_\phi = \frac{6600}{\sqrt{3}} = 3810.5\angle 0^\circ\text{ V}\).</li>
-      <li>\(I_A = \frac{2500 \times 10^3}{\sqrt{3} \times 6600} = 218.7\text{ A}\); góc \(\varphi = \arccos(0.8) = 36.87^\circ \Rightarrow \vec{I}_A = 218.7\angle -36.87^\circ\text{ A}\).</li>
-      <li>\(\vec{E}_A = 3810.5\angle 0^\circ + (218.7\angle -36.87^\circ)(0.2 + j2.5) = 3810.5 + (363 + j411) = 4173.5 + j411 \approx \mathbf{4194\angle 5.6^\circ\text{ V}}\).</li>
-      <li>\(\text{VR}\% = \frac{4194 - 3810.5}{3810.5} \times 100\% \approx \mathbf{10.1\%}\).</li>
+      <li>Điện áp pha: \(V_T = \frac{6600}{\sqrt{3}} = \mathbf{3811\text{ V}}\); dòng điện đầy tải: \(I_a = \frac{2500 \times 10^3}{\sqrt{3} \times 6600} = \mathbf{218.7\text{ A}}\); góc \(\varphi = \arccos(0.8) = 36.9^\circ\).</li>
+      <li><strong>(a) PF = 0.8 trễ (lagging):</strong> \(\vec{I}_a = 218.7\angle -36.9^\circ\text{ A}\):
+        \[\vec{E} = 3811\angle 0^\circ + (218.7\angle -36.9^\circ)(j10.4) = \mathbf{5485\angle 19.3^\circ\text{ V}}\]
+        \[\text{VR} = \frac{|E| - |V_T|}{|V_T|} \times 100\% = \frac{5485 - 3811}{3811} \times 100\% = \mathbf{+44\%}\]
+      </li>
+      <li><strong>(b) PF = 0.8 sớm (leading):</strong> \(\vec{I}_a = 218.7\angle +36.9^\circ\text{ A}\):
+        \[\vec{E} = 3811\angle 0^\circ + (218.7\angle +36.9^\circ)(j10.4) = \mathbf{3048\angle 36.6^\circ\text{ V}}\]
+        \[\text{VR} = \frac{|E| - |V_T|}{|V_T|} \times 100\% = \frac{3048 - 3811}{3811} \times 100\% = \mathbf{-20\%}\]
+      </li>
+      <li><em>Kết luận:</em> Độ điều chỉnh điện áp của máy phát đồng bộ phụ thuộc mạnh vào hệ số công suất tải (dương lớn với tải cảm, âm với tải dung).</li>
     </ul>
   </div>
 </div>

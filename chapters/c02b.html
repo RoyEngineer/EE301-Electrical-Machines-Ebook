@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 1 · Chương 2B</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~12 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~14 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -206,6 +206,8 @@
 
 <p><strong>Quy ước kim đồng hồ:</strong> Véc-tơ điện áp dây sơ cấp \(V_{AB}\) luôn đặt chỉ <strong>12 giờ</strong> (kim phút). Véc-tơ điện áp dây thứ cấp \(V_{ab}\) (kim giờ) chỉ số mấy thì đó là chỉ số tổ đấu dây (ví dụ <strong>Dyn11</strong> có \(V_{ab}\) trễ 330°, tức sớm 30° so với \(V_{AB}\); <strong>Yy0</strong> cùng pha 0°; <strong>Yd5</strong> lệch 150°).</p>
 
+<p><strong>Tổ đấu dây Zig-Zag (<code>Y–Z</code> / <code>Y/Z-11</code>, <code>D–Z</code> — Slide Ch.2, tr.54 &amp; tr.59):</strong> Ngoài 4 kiểu nối cơ bản, phía thứ cấp có thể đấu kiểu <strong>Zig-Zag (Z)</strong>, trong đó mỗi pha thứ cấp gồm <strong>hai nửa cuộn dây</strong> quấn trên <strong>hai trụ lõi thép khác nhau</strong> mắc nối tiếp ngược cực tính. Ví dụ trong <code>Y/Z-11</code> (<code>Yz11</code>), điện áp dây thứ cấp \(E_{ab}\) sớm \(30^\circ\) so với \(E_{AB}\) (chỉ 11 giờ). Nhờ từ thông do dòng không cân bằng triệt tiêu lẫn nhau trên mỗi trụ, tổ đấu dây <code>Yz</code> giữ <strong>ổn định điểm trung tính rất tốt</strong> khi mang tải 1 pha lệch pha (được khảo sát trực tiếp trong <a href="lab01_mba.html">Bài TN 1</a>).</p>
+
 <div class="callout-box callout-vidu">
   <div class="callout-title">📌 VÍ DỤ 1.5 &amp; 1.6 (SLIDE CH.2, TR.62–65): MBA 3 PHA Δ–Y</div>
   <div class="callout-body">
@@ -225,34 +227,18 @@
 <h2 id="2-10-assignment-2">2.10. Ví dụ bổ sung &amp; Lời giải trọn bộ Assignment #2 (Slide tr.52, 61, 66)</h2>
 
 <div class="callout-box callout-vidu">
-  <div class="callout-title">📌 VÍ DỤ EX2 (SLIDE CH.2, TR.52): MBA TỰ NGẪU 10 kVA, 480/120 V → 600/120 V</div>
+  <div class="callout-title">📌 VÍ DỤ EX2 (SLIDE CH.2, TR.52): BIẾN MBA 2 DÂY QUẤN 10 kVA, 480/120 V THÀNH TỰ NGẪU 600/120 V</div>
   <div class="callout-body">
-    <p><strong>Đề bài:</strong> Một MBA thông thường lý tưởng \(10\text{ kVA}, 480/120\text{ V}\) được đấu thành MBA tự ngẫu để cấp tải \(120\text{ V}\) từ nguồn \(600\text{ V}\) (giả sử cách điện chịu được \(600\text{ V}\)). Tìm: (a) cách đấu nối, (b) công suất định mức \(S_{IO}\) mới, (c) dòng cực đại sơ cấp và thứ cấp.</p>
-    <ul>
-      <li><strong>(a) Cách đấu:</strong> Cuộn \(120\text{ V}\) làm <strong>cuộn chung</strong> (\(V_C = 120\text{ V}\)), nối tiếp cực tính cộng với cuộn \(480\text{ V}\) (<strong>cuộn nối tiếp</strong>, \(V_{SE} = 480\text{ V}\)) → nguồn \(V_H = V_C + V_{SE} = 120 + 480 = \mathbf{600\text{ V}}\); tải lấy hai đầu cuộn chung \(120\text{ V}\).</li>
-      <li><strong>(b) Công suất định mức mới:</strong>
-        \[S_{IO} = S_W \cdot \frac{V_H}{V_{SE}} = 10 \times \frac{600}{480} = \mathbf{12.5\text{ kVA}}\]
-      </li>
-      <li><strong>(c) Dòng điện cực đại:</strong>
-        \[I_{1\max} = I_{SE} = \frac{S_{IO}}{V_H} = \frac{12{,}500}{600} = \mathbf{20.83\text{ A}}, \qquad I_{2\max} = \frac{S_{IO}}{V_L} = \frac{12{,}500}{120} = \mathbf{104.17\text{ A}}\]
-      </li>
-    </ul>
-  </div>
-</div>
-
-<div class="callout-box callout-vidu">
-  <div class="callout-title">📌 VÍ DỤ TỰ NGẪU 2 (SLIDE CH.2, TR.52): BIẾN MBA 2 DÂY QUẤN THÀNH TỰ NGẪU</div>
-  <div class="callout-body">
-    <p><strong>Đề bài:</strong> Một MBA thường \(10\text{ kVA}, 480\text{ V}/120\text{ V}\) lý tưởng được đấu nối tiếp cộng điện áp thành MBA tự ngẫu để cấp nguồn từ lưới \(600\text{ V}\) xuống tải \(120\text{ V}\) (giả sử cách điện chịu được 600 V). Tìm (a) cách đấu nối, (b) công suất định mức mới \(S_{\text{auto}}\) và (c) dòng cực đại sơ cấp/thứ cấp.</p>
+    <p><strong>Đề bài:</strong> Một MBA thông thường lý tưởng \(10\text{ kVA}, 480\text{ V}/120\text{ V}\) được đấu nối tiếp cộng điện áp thành MBA tự ngẫu để cấp nguồn từ lưới \(600\text{ V}\) xuống tải \(120\text{ V}\) (giả sử cách điện chịu được \(600\text{ V}\)). Tìm (a) cách đấu nối, (b) công suất định mức mới \(S_{IO}\) và (c) dòng cực đại sơ cấp/thứ cấp.</p>
     <p><strong>Giải chi tiết:</strong></p>
     <ul>
-      <li>(a) Đấu cuộn \(480\text{ V}\) nối tiếp cộng áp với cuộn \(120\text{ V}\) tạo phía cao áp \(V_H = 480 + 120 = 600\text{ V}\); lấy điện áp tải từ cuộn chung \(V_L = 120\text{ V}\).</li>
-      <li>(b) Dòng định mức cuộn nối tiếp (\(480\text{ V}\)): \(I_H = I_{SE} = \frac{10{,}000}{480} = \mathbf{20.83\text{ A}}\).<br/>
-        Công suất biểu kiến định mức ở chế độ tự ngẫu:<br/>
-        \[S_{\text{auto}} = V_H \cdot I_H = 600 \times 20.83 = \mathbf{12.5\text{ kVA}}\]
-        <em>(Tăng thêm 25% công suất định mức nhờ tỷ số \(1 + V_L/V_{SE} = 1 + 120/480 = 1.25\)!)</em></li>
-      <li>(c) Dòng sơ cấp cực đại: \(I_H = \mathbf{20.83\text{ A}}\). Dòng thứ cấp cực đại: \(I_L = \frac{S_{\text{auto}}}{V_L} = \frac{12{,}500}{120} = \mathbf{104.2\text{ A}}\).<br/>
-        Kiểm tra dòng trong cuộn chung (\(120\text{ V}\)): \(I_C = I_L - I_H = 104.2 - 20.83 = 83.33\text{ A} = \frac{10{,}000}{120}\text{ A}\) (đúng bằng định mức cuộn \(120\text{ V}\)!).</li>
+      <li><strong>(a) Cách đấu nối:</strong> Cuộn \(120\text{ V}\) làm <strong>cuộn chung</strong> (\(V_C = 120\text{ V}\)), nối tiếp cực tính cộng với cuộn \(480\text{ V}\) (<strong>cuộn nối tiếp</strong>, \(V_{SE} = 480\text{ V}\)) tạo phía cao áp \(V_H = V_C + V_{SE} = 120 + 480 = \mathbf{600\text{ V}}\); tải lấy hai đầu cuộn chung \(V_L = 120\text{ V}\).</li>
+      <li><strong>(b) Công suất định mức mới:</strong> Vì \(N_{SE} = 4 N_C\), công suất biểu kiến ở chế độ tự ngẫu là:
+        \[S_{IO} = \frac{N_{SE} + N_C}{N_{SE}}\, S_W = \frac{4 N_C + N_C}{4 N_C}\,(10\text{ kVA}) = \mathbf{12.5\text{ kVA}}\]
+        <em>(Tăng thêm 25% công suất định mức so với đấu 2 dây quấn thông thường!)</em></li>
+      <li><strong>(c) Dòng điện cực đại:</strong>
+        \[I_P = I_{SE} = \frac{12{,}500}{600} = \mathbf{20.83\text{ A}}, \qquad I_S = \frac{12{,}500}{120} = \mathbf{104.2\text{ A}}\]
+        Kiểm tra dòng trong cuộn chung (\(120\text{ V}\)): \(I_C = I_S - I_P = 104.2 - 20.83 = 83.33\text{ A} = \frac{10{,}000}{120}\text{ A}\) (đúng bằng định mức cuộn \(120\text{ V}\)!).</li>
     </ul>
   </div>
 </div>
@@ -274,6 +260,23 @@
       </table>
     </div>
   </div>
+</div>
+
+<div class="callout-box callout-baitap">
+  <div class="callout-title">✏️ ASSIGNMENT #1 — XÁC ĐỊNH 6 TỔ ĐẤU DÂY MBA 3 PHA (SLIDE CH.2, TR.60)</div>
+  <div class="callout-body">
+    <p>Theo quy ước kim đồng hồ trên Slide tr.57–58 (đặt véc-tơ điện áp dây sơ cấp \(\vec{E}_{AB}\) chỉ <strong>12 giờ</strong>, thứ tự pha thuận quay theo chiều kim đồng hồ), hãy xác định tổ đấu dây của 6 sơ đồ <strong>(a)–(f)</strong>:</p>
+    <p><strong>(a)</strong> Y–Y (<code>A-B-C</code> / <code>b-c-a</code>) &nbsp;|&nbsp; <strong>(b)</strong> Y–Δ (<code>A-B-C</code> / <code>c-b-a</code>, nối <code>c-y, b-z, a-x</code>) &nbsp;|&nbsp; <strong>(c)</strong> Δ–Y (<code>A-Y, B-Z, C-X</code> / <code>a-b-c</code>) &nbsp;|&nbsp; <strong>(d)</strong> Y–Y (<code>A-B-C</code> / <code>c-a-b</code>) &nbsp;|&nbsp; <strong>(e)</strong> Y–Δ (<code>A-B-C</code> / <code>b-a-c</code>, nối <code>b-y, a-z, c-x</code>) &nbsp;|&nbsp; <strong>(f)</strong> Δ–Y (<code>A-Y, B-Z, C-X</code> / <code>c-a-b</code>).</p>
+  </div>
+</div>
+<div class="answer-note">
+  <strong>Lời giải chi tiết (quy ước 3 trụ theo Slide tr.57–58):</strong><br/>
+  • <strong>(a) <code>Y/y-8</code> (<code>Yy8</code>):</strong> Thứ cấp dịch vòng tròn <code>b-c-a</code> làm \(\vec{E}_{ab}\) trễ \(240^\circ\) so với \(\vec{E}_{AB}\) (chỉ <strong>8 giờ</strong>).<br/>
+  • <strong>(b) Góc 9 giờ — <em>đảo thứ tự pha</em>:</strong> Góc giữa \(\vec{E}_{AB}\) và \(\vec{E}_{ab}\) chỉ <strong>9 giờ</strong> (\(270^\circ\)), nhưng lưu ý nhãn <code>c-b-a</code> là hoán vị lẻ → <strong>thứ tự pha thứ cấp bị đảo ngược</strong> so với sơ cấp (không thuộc nhóm chuẩn IEC nếu không đổi lại ký hiệu vòng tròn <code>a-b-c</code>).<br/>
+  • <strong>(c) <code>Δ/y-1</code> (<code>Dy1</code>):</strong> Sơ cấp Δ (<code>A-Y, B-Z, C-X</code>), thứ cấp Y (<code>a-b-c</code>) → \(\vec{E}_{ab}\) trễ \(30^\circ\) so với \(\vec{E}_{AB}\) (chỉ <strong>1 giờ</strong>).<br/>
+  • <strong>(d) <code>Y/y-4</code> (<code>Yy4</code>):</strong> Thứ cấp dịch vòng tròn <code>c-a-b</code> làm \(\vec{E}_{ab}\) trễ \(120^\circ\) so với \(\vec{E}_{AB}\) (chỉ <strong>4 giờ</strong>).<br/>
+  • <strong>(e) Góc 5 giờ — <em>đảo thứ tự pha</em>:</strong> Góc giữa \(\vec{E}_{AB}\) và \(\vec{E}_{ab}\) chỉ <strong>5 giờ</strong> (\(150^\circ\)), tương tự câu (b) nhãn <code>b-a-c</code> là hoán vị lẻ → <strong>đảo thứ tự pha thứ cấp</strong>.<br/>
+  • <strong>(f) <code>Δ/y-5</code> (<code>Dy5</code>):</strong> Sơ cấp Δ (<code>A-Y, B-Z, C-X</code>), thứ cấp Y (<code>c-a-b</code>) → \(\vec{E}_{ab}\) trễ \(150^\circ\) so với \(\vec{E}_{AB}\) (chỉ <strong>5 giờ</strong> — đúng tổ đấu dây thực hành trong <a href="lab01_mba.html">Bài TN 1</a>!).
 </div>
 
 <div class="callout-box callout-baitap">
