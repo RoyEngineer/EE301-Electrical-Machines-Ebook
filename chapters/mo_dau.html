@@ -25,6 +25,7 @@
       <a class="btn" href="../chapters/vlab.html" title="Phòng thí nghiệm ảo 7 bài Lab EE 301">🔬 Lab ảo</a>
       <a class="btn" href="../chapters/quiz.html" title="Luyện trắc nghiệm 120 câu">📝 Quiz</a>
       <a class="btn" href="../chapters/glossary.html" title="Từ điển thuật ngữ Anh–Việt">📖 Từ điển</a>
+      <button class="btn" id="btnHighlights" type="button" title="Highlight &amp; Ghi chú đã lưu (bôi đen văn bản để highlight)">🖍 <span class="bm-badge" id="hlBadge">0</span></button>
       <button class="btn" id="btnBookmarks" type="button" title="Mở danh sách Bookmark & tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
       <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
       <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
@@ -45,9 +46,19 @@
         <button class="btn btn-primary" id="btnAddBookmark" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">+ Lưu vị trí hiện tại</button>
         <ul class="bm-list" id="bmList"></ul>
       </div>
+      <div class="drawer-section" id="drawerHighlightsSec">
+        <h4>🖍 Highlight đã đánh dấu (<span id="hlDrawerCount">0</span>)</h4>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 8px;">Bôi đen bất kỳ đoạn chữ nào trong bài để tô màu (Vàng / Xanh lá / Xanh dương / Hồng) hoặc thêm ghi chú.</p>
+        <div class="hl-filter-row">
+          <button class="btn active" id="hlFilterAll" type="button">Tất cả</button>
+          <button class="btn" id="hlFilterPage" type="button">Trang này</button>
+          <button class="btn" id="hlClearPage" type="button" title="Xóa toàn bộ highlight ở trang hiện tại">🗑 Xóa trang này</button>
+        </div>
+        <ul class="hl-list" id="hlList"></ul>
+      </div>
       <div class="drawer-section">
         <h4>Sao lưu / Khôi phục tiến độ</h4>
-        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">Lưu toàn bộ bookmark, highlight, trang đọc dở và danh sách chương đã học xong ra file JSON.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn" id="btnExportStudy" type="button">⬇ Xuất .json</button>
           <label class="btn" style="cursor:pointer;">⬆ Nhập .json<input id="inpImportStudy" type="file" accept=".json,application/json" style="display:none;" /></label>

@@ -7,8 +7,9 @@
   const LAST_READ_KEY = "ee301_ebook_last_read";
   const DONE_UNITS_KEY = "ee301_ebook_done_units";
   const BOOKMARKS_KEY = "ee301_ebook_bookmarks";
+  const HIGHLIGHTS_KEY = "ee301_ebook_highlights";
 
-  const UTIL_IDS = ["__home__", "search", "glossary", "roadmap", "quiz"];
+  const UTIL_IDS = ["__home__", "search", "glossary", "roadmap", "quiz", "vlab"];
   const themes = ["light", "sepia", "dark"];
 
   // Vietnamese diacritic folding for accent-insensitive search
@@ -355,6 +356,7 @@
         lastRead: loadJson(LAST_READ_KEY, null),
         doneUnits: loadJson(DONE_UNITS_KEY, []),
         bookmarks: loadJson(BOOKMARKS_KEY, []),
+        highlights: loadJson(HIGHLIGHTS_KEY, []),
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -377,8 +379,10 @@
           if (data.lastRead) saveJson(LAST_READ_KEY, data.lastRead);
           if (Array.isArray(data.doneUnits)) saveJson(DONE_UNITS_KEY, data.doneUnits);
           if (Array.isArray(data.bookmarks)) saveJson(BOOKMARKS_KEY, data.bookmarks);
+          if (Array.isArray(data.highlights)) saveJson(HIGHLIGHTS_KEY, data.highlights);
           renderBookmarks();
           if (typeof window.EE301_refreshDoneUI === "function") window.EE301_refreshDoneUI();
+          if (typeof window.EE301_refreshHighlights === "function") window.EE301_refreshHighlights();
           alert("Đã nhập dữ liệu tiến độ học tập thành công!");
         } catch {
           alert("File JSON không hợp lệ.");
@@ -522,6 +526,424 @@
     });
   }
 
+  function initHighlighter() {
+    const uid = document.body.dataset.unitId || "";
+    const file = document.body.dataset.unitFile || "";
+    const title = document.body.dataset.unitTitle || "";
+    const container = document.querySelector(".reader-content");
+    const isContentUnit = !!(container && uid && !UTIL_IDS.includes(uid));
+
+    const btnOpen = document.getElementById("btnHighlights");
+    const badge = document.getElementById("hlBadge");
+    const countEl = document.getElementById("hlDrawerCount");
+    const listEl = document.getElementById("hlList");
+    const btnFilterAll = document.getElementById("hlFilterAll");
+    const btnFilterPage = document.getElementById("hlFilterPage");
+    const btnClearPage = document.getElementById("hlClearPage");
+    const drawer = document.getElementById("studyDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const secEl = document.getElementById("drawerHighlightsSec");
+
+    const COLORS = ["yellow", "green", "blue", "pink"];
+    const COLOR_LABELS = { yellow: "Vàng", green: "Xanh lá", blue: "Xanh dương", pink: "Hồng" };
+    let filterMode = "all";
+    let pendingRange = null; // { start, end, text }
+    let activeEditId = null;
+
+    function loadAll() {
+      const arr = loadJson(HIGHLIGHTS_KEY, []);
+      return Array.isArray(arr) ? arr : [];
+    }
+    function saveAll(arr) { saveJson(HIGHLIGHTS_KEY, arr); }
+
+    function getEligibleTextNodes(root) {
+      const nodes = [];
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          if (p.closest(".katex, .katex-mathml, script, style, textarea, input, button, .chapter-nav")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          if (!node.nodeValue || node.nodeValue.length === 0) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      return nodes;
+    }
+
+    function getRangeOffsets(root, range) {
+      if (!range || range.collapsed) return null;
+      if (!root.contains(range.commonAncestorContainer)) return null;
+      const nodes = getEligibleTextNodes(root);
+      let pos = 0;
+      let start = -1;
+      let end = -1;
+      const pieces = [];
+      for (const n of nodes) {
+        const len = n.nodeValue.length;
+        if (range.intersectsNode(n)) {
+          const s = n === range.startContainer ? range.startOffset : 0;
+          const e = n === range.endContainer ? range.endOffset : len;
+          if (e > s) {
+            if (start === -1) start = pos + s;
+            end = pos + e;
+            pieces.push(n.nodeValue.slice(s, e));
+          }
+        }
+        pos += len;
+      }
+      const text = pieces.join("").replace(/\s+/g, " ").trim();
+      if (start === -1 || end <= start || text.length < 2) return null;
+      return { start, end, text };
+    }
+
+    function unwrapHighlight(id) {
+      if (!container) return;
+      const marks = Array.from(container.querySelectorAll(`mark.user-hl[data-hl-id="${CSS.escape(id)}"]`));
+      for (const m of marks) {
+        const parent = m.parentNode;
+        while (m.firstChild) parent.insertBefore(m.firstChild, m);
+        parent.removeChild(m);
+        parent.normalize();
+      }
+    }
+
+    function clearAllMarksInDom() {
+      if (!container) return;
+      const marks = Array.from(container.querySelectorAll("mark.user-hl"));
+      for (const m of marks) {
+        const parent = m.parentNode;
+        while (m.firstChild) parent.insertBefore(m.firstChild, m);
+        parent.removeChild(m);
+        parent.normalize();
+      }
+    }
+
+    function applyHighlightToDom(hl) {
+      if (!container || !hl || !hl.id) return false;
+      const nodes = getEligibleTextNodes(container);
+      let total = 0;
+      const spans = nodes.map((n) => {
+        const st = total;
+        total += n.nodeValue.length;
+        return { node: n, start: st, end: total };
+      });
+      let s = typeof hl.start === "number" ? hl.start : -1;
+      let e = typeof hl.end === "number" ? hl.end : -1;
+      const fullText = nodes.map((n) => n.nodeValue).join("");
+      const normSnippet = (hl.text || "").trim();
+      const sliceCheck = s >= 0 && e > s && e <= fullText.length
+        ? fullText.slice(s, e).replace(/\s+/g, " ").trim()
+        : "";
+      if (!sliceCheck || (normSnippet && sliceCheck !== normSnippet)) {
+        const idx = normSnippet ? fullText.indexOf(normSnippet) : -1;
+        if (idx === -1) return false;
+        s = idx;
+        e = idx + normSnippet.length;
+      }
+
+      const targets = spans.filter((sp) => sp.end > s && sp.start < e);
+      // Wrap from last node to first so earlier offsets stay valid
+      for (let i = targets.length - 1; i >= 0; i--) {
+        const sp = targets[i];
+        let targetNode = sp.node;
+        const localStart = Math.max(0, s - sp.start);
+        const localEnd = Math.min(targetNode.nodeValue.length, e - sp.start);
+        if (localEnd <= localStart) continue;
+        if (localEnd < targetNode.nodeValue.length) targetNode.splitText(localEnd);
+        if (localStart > 0) targetNode = targetNode.splitText(localStart);
+        if (targetNode.parentElement?.closest("mark.user-hl")) continue;
+        const mark = document.createElement("mark");
+        const color = COLORS.includes(hl.color) ? hl.color : "yellow";
+        mark.className = `user-hl hl-${color}`;
+        mark.dataset.hlId = hl.id;
+        mark.dataset.hasNote = hl.note ? "1" : "0";
+        mark.title = hl.note ? `📝 ${hl.note} (bấm để sửa/xóa)` : "Bấm để đổi màu, thêm ghi chú hoặc xóa";
+        targetNode.parentNode.insertBefore(mark, targetNode);
+        mark.appendChild(targetNode);
+      }
+      return targets.length > 0;
+    }
+
+    function applyPageHighlights() {
+      if (!isContentUnit) return;
+      clearAllMarksInDom();
+      const mine = loadAll().filter((h) => h.uid === uid);
+      // Apply longest / later offsets first to avoid nesting shifts
+      mine.slice().sort((a, b) => (b.start || 0) - (a.start || 0)).forEach(applyHighlightToDom);
+    }
+
+    // Floating popover
+    let pop = document.getElementById("hlPopover");
+    if (!pop) {
+      pop = document.createElement("div");
+      pop.id = "hlPopover";
+      pop.className = "hl-popover";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-label", "Tùy chọn highlight");
+      document.body.appendChild(pop);
+    }
+
+    function closePopover() {
+      pop.classList.remove("open");
+      pendingRange = null;
+      activeEditId = null;
+    }
+
+    function positionPopover(rect) {
+      if (!rect) return;
+      pop.classList.add("open");
+      const pw = pop.offsetWidth || 220;
+      const ph = pop.offsetHeight || 42;
+      let left = rect.left + rect.width / 2 - pw / 2;
+      left = Math.max(8, Math.min(window.innerWidth - pw - 8, left));
+      let top = rect.top - ph - 10;
+      if (top < 64) top = Math.min(window.innerHeight - ph - 8, rect.bottom + 10);
+      pop.style.left = Math.round(left) + "px";
+      pop.style.top = Math.round(top) + "px";
+    }
+
+    function renderCreatePopover(rect) {
+      activeEditId = null;
+      const dots = COLORS.map(
+        (c) => `<button type="button" class="hl-dot ${c}" data-color="${c}" title="Highlight màu ${COLOR_LABELS[c]}"></button>`
+      ).join("");
+      pop.innerHTML = `<div class="hl-popover-row">${dots}<button type="button" class="hl-act" data-act="note">📝 Ghi chú</button></div>`;
+      positionPopover(rect);
+      pop.querySelectorAll(".hl-dot").forEach((b) => {
+        b.addEventListener("mousedown", (ev) => ev.preventDefault());
+        b.addEventListener("click", () => createHighlight(b.dataset.color, ""));
+      });
+      pop.querySelector('[data-act="note"]')?.addEventListener("mousedown", (ev) => ev.preventDefault());
+      pop.querySelector('[data-act="note"]')?.addEventListener("click", () => {
+        const note = window.prompt("Nhập ghi chú cho đoạn highlight này:", "");
+        if (note === null) return;
+        createHighlight("yellow", note.trim());
+      });
+    }
+
+    function renderEditPopover(hl, rect) {
+      pendingRange = null;
+      activeEditId = hl.id;
+      const dots = COLORS.map(
+        (c) => `<button type="button" class="hl-dot ${c}${hl.color === c ? " active" : ""}" data-color="${c}" title="Đổi sang màu ${COLOR_LABELS[c]}"></button>`
+      ).join("");
+      const noteHtml = hl.note ? `<div class="hl-note-preview">📝 ${escapeHtml(hl.note)}</div>` : "";
+      pop.innerHTML =
+        `${noteHtml}` +
+        `<div class="hl-popover-row">${dots}` +
+        `<button type="button" class="hl-act" data-act="edit-note">📝</button>` +
+        `<button type="button" class="hl-act danger" data-act="del" title="Xóa highlight">🗑</button></div>`;
+      positionPopover(rect);
+      pop.querySelectorAll(".hl-dot").forEach((b) => {
+        b.addEventListener("click", () => {
+          const arr = loadAll();
+          const item = arr.find((x) => x.id === hl.id);
+          if (!item) return;
+          item.color = b.dataset.color;
+          saveAll(arr);
+          container.querySelectorAll(`mark.user-hl[data-hl-id="${CSS.escape(hl.id)}"]`).forEach((m) => {
+            m.className = `user-hl hl-${item.color}`;
+          });
+          renderList();
+          closePopover();
+        });
+      });
+      pop.querySelector('[data-act="edit-note"]')?.addEventListener("click", () => {
+        const arr = loadAll();
+        const item = arr.find((x) => x.id === hl.id);
+        if (!item) return;
+        const nextNote = window.prompt("Sửa ghi chú cho highlight (để trống để xóa ghi chú):", item.note || "");
+        if (nextNote === null) return;
+        item.note = nextNote.trim();
+        saveAll(arr);
+        container.querySelectorAll(`mark.user-hl[data-hl-id="${CSS.escape(hl.id)}"]`).forEach((m) => {
+          m.dataset.hasNote = item.note ? "1" : "0";
+          m.title = item.note ? `📝 ${item.note} (bấm để sửa/xóa)` : "Bấm để đổi màu, thêm ghi chú hoặc xóa";
+        });
+        renderList();
+        closePopover();
+      });
+      pop.querySelector('[data-act="del"]')?.addEventListener("click", () => {
+        deleteHighlight(hl.id);
+        closePopover();
+      });
+    }
+
+    function createHighlight(color, note) {
+      if (!pendingRange || !isContentUnit) return;
+      const arr = loadAll();
+      const id = "hl_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+      const hl = {
+        id,
+        uid,
+        file,
+        title,
+        color: COLORS.includes(color) ? color : "yellow",
+        text: pendingRange.text.slice(0, 500),
+        start: pendingRange.start,
+        end: pendingRange.end,
+        note: note || "",
+        ts: Date.now(),
+      };
+      arr.push(hl);
+      saveAll(arr);
+      applyPageHighlights();
+      renderList();
+      try { window.getSelection()?.removeAllRanges(); } catch {}
+      closePopover();
+    }
+
+    function deleteHighlight(id) {
+      const arr = loadAll().filter((x) => x.id !== id);
+      saveAll(arr);
+      unwrapHighlight(id);
+      renderList();
+    }
+
+    function jumpToHighlight(id) {
+      if (!container) return false;
+      const mark = container.querySelector(`mark.user-hl[data-hl-id="${CSS.escape(id)}"]`);
+      if (!mark) return false;
+      mark.scrollIntoView({ behavior: "smooth", block: "center" });
+      container.querySelectorAll(`mark.user-hl[data-hl-id="${CSS.escape(id)}"]`).forEach((m) => {
+        m.classList.remove("user-hl-flash");
+        void m.offsetWidth;
+        m.classList.add("user-hl-flash");
+      });
+      return true;
+    }
+
+    function renderList() {
+      const all = loadAll();
+      if (badge) badge.textContent = String(all.length);
+      if (countEl) countEl.textContent = String(all.length);
+      if (btnFilterPage) btnFilterPage.style.display = isContentUnit ? "" : "none";
+      if (btnClearPage) btnClearPage.style.display = isContentUnit ? "" : "none";
+      if (!listEl) return;
+
+      const shown = filterMode === "page" && isContentUnit ? all.filter((h) => h.uid === uid) : all;
+      if (!shown.length) {
+        listEl.innerHTML = '<li style="font-size:0.82rem;color:var(--text-muted);">Chưa có highlight nào' + (filterMode === "page" ? " ở trang này" : "") + '. Bôi đen văn bản trong bài để tô màu!</li>';
+        return;
+      }
+      const pfx = rootPrefix();
+      listEl.innerHTML = shown
+        .slice()
+        .reverse()
+        .map((hl) => {
+          const snippet = hl.text.length > 130 ? hl.text.slice(0, 130) + "…" : hl.text;
+          const href = `${pfx}chapters/${encodeURIComponent(hl.file)}?hl=${encodeURIComponent(hl.id)}`;
+          const noteHtml = hl.note ? `<div class="hl-item-note">📝 ${escapeHtml(hl.note)}</div>` : "";
+          const cClass = COLORS.includes(hl.color) ? hl.color : "yellow";
+          return (
+            `<li class="hl-item hl-${cClass}">` +
+            `  <div style="flex:1;min-width:0;">` +
+            `    <a href="${href}" data-hl-jump="${escapeHtml(hl.id)}" data-hl-uid="${escapeHtml(hl.uid)}">“${escapeHtml(snippet)}”</a>` +
+            `    <div class="hl-item-meta">${escapeHtml(hl.title)}</div>` +
+            `    ${noteHtml}` +
+            `  </div>` +
+            `  <button class="bm-del" type="button" data-hl-del="${escapeHtml(hl.id)}" title="Xóa highlight">×</button>` +
+            `</li>`
+          );
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-hl-del]").forEach((b) => {
+        b.addEventListener("click", () => deleteHighlight(b.dataset.hlDel));
+      });
+      listEl.querySelectorAll("[data-hl-jump]").forEach((a) => {
+        a.addEventListener("click", (ev) => {
+          if (a.dataset.hlUid === uid && jumpToHighlight(a.dataset.hlJump)) {
+            ev.preventDefault();
+            drawer?.classList.remove("open");
+            backdrop?.classList.remove("open");
+          }
+        });
+      });
+    }
+
+    if (isContentUnit) {
+      applyPageHighlights();
+
+      function handleSelection() {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+        const range = sel.getRangeAt(0);
+        const offsets = getRangeOffsets(container, range);
+        if (!offsets) return;
+        pendingRange = offsets;
+        const rect = range.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) return;
+        renderCreatePopover(rect);
+      }
+
+      container.addEventListener("mouseup", () => setTimeout(handleSelection, 10));
+      container.addEventListener("touchend", () => setTimeout(handleSelection, 60), { passive: true });
+
+      container.addEventListener("click", (ev) => {
+        const mark = ev.target && ev.target.closest ? ev.target.closest("mark.user-hl") : null;
+        if (!mark) return;
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed) return; // user is creating a new selection
+        const id = mark.dataset.hlId;
+        const hl = loadAll().find((x) => x.id === id);
+        if (!hl) return;
+        ev.stopPropagation();
+        renderEditPopover(hl, mark.getBoundingClientRect());
+      });
+
+      const hlParam = new URLSearchParams(window.location.search).get("hl");
+      if (hlParam) setTimeout(() => jumpToHighlight(hlParam), 320);
+    }
+
+    document.addEventListener("mousedown", (ev) => {
+      if (!pop.classList.contains("open")) return;
+      if (pop.contains(ev.target)) return;
+      if (ev.target && ev.target.closest && ev.target.closest("mark.user-hl")) return;
+      closePopover();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePopover(); });
+    window.addEventListener("scroll", () => { if (pop.classList.contains("open")) closePopover(); }, { passive: true });
+
+    btnOpen?.addEventListener("click", () => {
+      drawer?.classList.add("open");
+      backdrop?.classList.add("open");
+      renderList();
+      if (secEl) setTimeout(() => secEl.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    });
+    btnFilterAll?.addEventListener("click", () => {
+      filterMode = "all";
+      btnFilterAll.classList.add("active");
+      btnFilterPage?.classList.remove("active");
+      renderList();
+    });
+    btnFilterPage?.addEventListener("click", () => {
+      filterMode = "page";
+      btnFilterPage.classList.add("active");
+      btnFilterAll?.classList.remove("active");
+      renderList();
+    });
+    btnClearPage?.addEventListener("click", () => {
+      if (!isContentUnit) return;
+      const mine = loadAll().filter((h) => h.uid === uid);
+      if (!mine.length) return;
+      if (!window.confirm(`Xóa toàn bộ ${mine.length} highlight trên trang này?`)) return;
+      saveAll(loadAll().filter((h) => h.uid !== uid));
+      clearAllMarksInDom();
+      renderList();
+      closePopover();
+    });
+
+    window.EE301_refreshHighlights = () => {
+      applyPageHighlights();
+      renderList();
+    };
+    renderList();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY) || "light"; } catch { return "light"; } })();
     applyTheme(savedTheme);
@@ -566,5 +988,6 @@
     }
 
     initReadingTracker();
+    initHighlighter();
   });
 })();
