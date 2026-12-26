@@ -1,4 +1,8 @@
-<p align="left"><img src="assets/images/eiu_logo.png" alt="Logo Eastern International University (EIU)" height="76" /></p>
+<p align="left">
+  <img src="assets/images/eiu_logo.png" alt="Logo Eastern International University (EIU)" height="76" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/images/roy_logo.png" alt="Logo RoyEngineering" height="60" />
+</p>
 
 # EE 301 — Máy điện và Khí cụ điện (Electrical Machines and Apparatus)
 

@@ -120,6 +120,21 @@ body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   flex-shrink: 0;
 }
+.topbar-logo-roy {
+  height: 30px;
+  width: auto;
+  background: #ffffff;
+  padding: 3px 7px;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+.brand-sep {
+  width: 1px;
+  height: 26px;
+  background: #cbd5e1;
+  flex-shrink: 0;
+}
 
 .btn {
   background: var(--surface-alt);
@@ -1383,7 +1398,9 @@ body.theme-dark mark { background: #eab308; color: #0f172a; }
   .top-search-form { display: none; }
   .topbar-title { max-width: 44vw; }
   .topbar-logo { height: 28px; }
+  .topbar-logo-roy { height: 24px; }
   .hero-eiu-logo { height: 54px; }
+  .hero-roy-logo { height: 42px; }
   .quiz-bar { left: 0; padding: 10px 12px; }
   .formula-grid { grid-template-columns: 1fr; }
   .start-steps-grid { grid-template-columns: 1fr; }
@@ -1429,11 +1446,15 @@ body.theme-dark .lvl-lab { background: rgba(56, 189, 248, 0.18); color: #7dd3fc;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
 }
 .sidebar-brand-logo img {
-  height: 56px;
+  height: 52px;
   width: auto;
   display: block;
+}
+.sidebar-brand-logo img.roy-logo {
+  height: 38px;
 }
 .sidebar-brand-sub {
   font-size: 0.72rem;
@@ -1465,11 +1486,18 @@ body.theme-dark .lvl-lab { background: rgba(56, 189, 248, 0.18); color: #7dd3fc;
   border-radius: 10px;
   display: inline-flex;
   align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   flex-shrink: 0;
 }
 .hero-eiu-logo {
   height: 76px;
+  width: auto;
+  display: block;
+}
+.hero-roy-logo {
+  height: 56px;
   width: auto;
   display: block;
 }
@@ -1529,11 +1557,19 @@ body.theme-dark .eiu-info-card {
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 .eiu-info-logo-wrap img {
   height: 68px;
   width: auto;
   display: block;
+}
+.eiu-info-logo-wrap img.roy-logo {
+  height: 50px;
 }
 .eiu-info-text {
   flex: 1;
@@ -1573,6 +1609,15 @@ body.theme-dark .eiu-info-card {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
 }
+.credit-logo-roy {
+  height: 28px;
+  width: auto;
+  background: #ffffff;
+  padding: 3px 7px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
 .vlab-brand-row {
   display: flex;
   align-items: center;
@@ -1587,12 +1632,16 @@ body.theme-dark .eiu-info-card {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   flex-shrink: 0;
 }
 .vlab-brand-badge img {
   height: 52px;
   width: auto;
   display: block;
+}
+.vlab-brand-badge img.roy-logo {
+  height: 36px;
 }
 .chapter-credit strong { color: var(--text); }
 
