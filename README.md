@@ -1,4 +1,9 @@
+<p align="left"><img src="assets/images/eiu_logo.png" alt="Logo Eastern International University (EIU)" height="76" /></p>
+
 # EE 301 — Máy điện và Khí cụ điện (Electrical Machines and Apparatus)
+
+> **📌 Ghi chú:** Đây là **bộ môn của thầy Cao Thanh Việt** — Giảng viên tại **Eastern International University (EIU — Trường Đại học Quốc tế Miền Đông)**, Khoa Kỹ thuật (School of Engineering).
+> **Tài liệu này được biên soạn nhằm hỗ trợ sinh viên ôn tập, thực hành thí nghiệm và học qua môn thầy.**
 
 🌐 **Đọc trực tuyến (GitHub Pages):** https://royengineer.github.io/EE301-Electrical-Machines-Ebook/
 
