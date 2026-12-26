@@ -28,7 +28,8 @@ Mở trực tiếp **`index.html`** bằng trình duyệt bất kỳ — không 
   - Lab 7: Khí cụ điện Bảo vệ Động cơ (`lab07_khicu.html` — đủ cả CB, Rơ-le nhiệt & Thermistor PTC)
 - **Chặng 5 · Kho tra cứu nhanh, Bài tập Ôn thi & Phụ lục** *(📖 Tra cứu)*: Hệ thống công thức (`plA_congthuc.html`), **18 bài tập ôn thi có lời giải từng bước & nút ẩn/hiện đáp án** (`plB_baitap.html`), Bảng so sánh & checklist an toàn (`plC_sosanh.html`), Thuật ngữ (`plD_thuatngu.html`).
 
-## 4 công cụ tương tác & Tệp xuất bản
+## 5 công cụ tương tác & Tệp xuất bản
+- 🔬 **Phòng Lab ảo 7 bài thí nghiệm (Lucas-Nülle 0.3 kW / ActiveServo, 100% offline):** `chapters/vlab.html` (Đồng hồ `SO5127-1Z`, đồ thị động, cảnh báo Rubric an toàn 10đ, hòa đồng bộ 3 đèn, Thermistor PTC + Flywheel, xuất CSV)
 - 🧭 **Lộ trình & 8 nhóm công thức KaTeX offline:** `chapters/roadmap.html`
 - 📝 **Trắc nghiệm 120 câu (8 chủ đề, 15 câu/chủ đề):** `chapters/quiz.html` (Thi thử 32 câu, ôn theo chủ đề, làm lại câu sai, xem toàn bộ đáp án)
 - 🔍 **Tìm kiếm toàn văn (có dấu / không dấu):** `chapters/search.html`
