@@ -174,7 +174,7 @@
     const uid = document.body.dataset.unitId || "";
     const homeCards = document.querySelectorAll(".unit-card[data-unit-id]");
     const sidebarUnits = document.querySelectorAll(".toc-unit[data-unit-id]");
-    const totalStudyable = homeCards.length || sidebarUnits.length || 22;
+    const totalStudyable = homeCards.length || sidebarUnits.length || 23;
     const validIds = new Set(
       Array.from(homeCards.length ? homeCards : sidebarUnits).map((el) => el.dataset.unitId)
     );

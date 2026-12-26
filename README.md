@@ -9,13 +9,20 @@ Toàn bộ hình minh họa lý thuyết đã được **gõ lại sạch đẹp
 ## Cách đọc offline trên máy
 Mở trực tiếp **`index.html`** bằng trình duyệt bất kỳ — không cần Internet hay server.
 
-## Lộ trình 6 chặng (22 bài học)
+## Lộ trình 6 chặng (23 bài học — đủ 7 bài Lab riêng biệt)
 - **Chặng 0 · Tổng quan & Thiết bị Lab 0** *(🟢 Cơ bản)*: Cấu trúc môn học, Rubric 100 điểm, 9 thiết bị 0.3 kW & phần mềm ActiveServo (`mo_dau.html`, `lab00_thiet_bi.html`).
-- **Chặng 1 · Nền tảng Điện từ & Máy biến áp** *(🟢 Cơ bản / 🟡 Trung bình)*: Chương 1 (`c01.html`), Chương 2A (`c02a.html`), Chương 2B (`c02b.html`).
-- **Chặng 2 · Máy điện Một chiều & KĐB 3 pha** *(🟡 Trung bình)*: Chương 3A (`c03a.html`), Chương 3B (`c03b.html`), Chương 4A (`c04a.html`), Chương 4B (`c04b.html`).
-- **Chặng 3 · Đồng bộ, Động cơ 1 pha & Khí cụ điện** *(🟡 Trung bình / 🟢 Cơ bản)*: Chương 5 (`c05.html`), Chương 6 (`c06.html`), Chương 7 (`c07.html`).
-- **Chặng 4 · Cẩm nang 7 Bài Thí nghiệm Thực hành** *(🔵 Thực hành Lab)*: Lab 1–7 (`lab01_mba.html` → `lab06_khicu.html`).
-- **Chặng 5 · Kho tra cứu nhanh, Bài tập Ôn thi & Phụ lục** *(📖 Tra cứu)*: Hệ thống công thức (`plA_congthuc.html`), Bài tập có nút ẩn/hiện đáp án (`plB_baitap.html`), Bảng so sánh & checklist an toàn (`plC_sosanh.html`), Thuật ngữ (`plD_thuatngu.html`).
+- **Chặng 1 · Nền tảng Điện từ & Máy biến áp** *(🟢 Cơ bản / 🟡 Trung bình)*: Chương 1 (`c01.html`), Chương 2A (`c02a.html`), Chương 2B (`c02b.html`) — đủ ví dụ slide & trọn bộ Assignment #2 có lời giải chi tiết.
+- **Chặng 2 · Máy điện Một chiều & KĐB 3 pha** *(🟡 Trung bình)*: Chương 3A (`c03a.html`), Chương 3B (`c03b.html`), Chương 4A (`c04a.html`), Chương 4B (`c04b.html`) — đủ toàn bộ bài toán mẫu Thevenin/Kloss/mạch tương đương có lời giải chi tiết.
+- **Chặng 3 · Đồng bộ, Động cơ 1 pha & Khí cụ điện** *(🟡 Trung bình / 🟢 Cơ bản)*: Chương 5 (`c05.html` — đủ Ex 5.1, 6-2, 6-3), Chương 6 (`c06.html`), Chương 7 (`c07.html`).
+- **Chặng 4 · Cẩm nang đủ 7 Bài Thí nghiệm Thực hành** *(🔵 Thực hành Lab)*:
+  - Lab 1: Máy biến áp (`lab01_mba.html`)
+  - Lab 2: Máy điện DC (`lab02_dc.html`)
+  - Lab 3: Động cơ AC 1 pha (`lab03_1pha.html`)
+  - Lab 4: Động cơ KĐB 3 pha — Phần 1 (`lab04_kdb1.html` — kèm đáp án 6 câu ôn tập)
+  - Lab 5: Động cơ KĐB 3 pha — Phần 2 (`lab05_kdb2.html` — Dahlander, 2 cuộn dây, mô phỏng lỗi & đáp án 2 câu ôn tập)
+  - Lab 6: Máy điện Đồng bộ 3 pha (`lab06_db.html`)
+  - Lab 7: Khí cụ điện Bảo vệ Động cơ (`lab07_khicu.html` — đủ cả CB, Rơ-le nhiệt & Thermistor PTC)
+- **Chặng 5 · Kho tra cứu nhanh, Bài tập Ôn thi & Phụ lục** *(📖 Tra cứu)*: Hệ thống công thức (`plA_congthuc.html`), **18 bài tập ôn thi có lời giải từng bước & nút ẩn/hiện đáp án** (`plB_baitap.html`), Bảng so sánh & checklist an toàn (`plC_sosanh.html`), Thuật ngữ (`plD_thuatngu.html`).
 
 ## 4 công cụ tương tác & Tệp xuất bản
 - 🧭 **Lộ trình & 8 nhóm công thức KaTeX offline:** `chapters/roadmap.html`
