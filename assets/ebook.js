@@ -989,5 +989,15 @@
 
     initReadingTracker();
     initHighlighter();
+
+    // Auto-open collapsible <details> sections when jumping via hash links
+    function openHashTarget() {
+      const id = (location.hash || "").replace(/^#/, "");
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el && el.tagName === "DETAILS") el.open = true;
+    }
+    openHashTarget();
+    window.addEventListener("hashchange", openHashTarget);
   });
 })();

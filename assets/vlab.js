@@ -1227,23 +1227,32 @@
       ? '<figure class="ebook-figure vlab-cad-fig"><img src="' + escHtml(sub.cadImg) + '" alt="' + escHtml(sub.cadCaption) + '" /><figcaption>' + escHtml(sub.cadCaption) + ' <em>(bấm ảnh để phóng to)</em></figcaption></figure>'
       : "";
 
+    const prevDetails = box.querySelector(".vlab-doc-accordion");
+    const isOpen = prevDetails ? prevDetails.open : true;
+
     box.innerHTML =
-      '<div class="vlab-doc-grid">' +
-        '<div class="vlab-panel">' +
-          '<h3 class="vlab-panel-title">📐 Sơ đồ CAD gốc (' + escHtml(labSpec.reportFile) + ')</h3>' +
-          '<div class="vlab-doc-meta"><strong>' + escHtml(labSpec.totalPoints) + '</strong> · ' + escHtml(labSpec.devices) + '</div>' +
-          cadHtml +
-        '</div>' +
-        '<div class="vlab-panel">' +
-          '<h3 class="vlab-panel-title">📋 Quy trình thực hành &amp; Kiểm tra an toàn</h3>' +
-          (sub ? '<div class="vlab-table-badge">📊 ' + escHtml(sub.reportTableTitle) + '</div>' : "") +
-          stepsHtml +
-          '<div class="vlab-safety-box ' + (allSafe ? "ok" : "") + '">' +
-            '<div class="vlab-safety-head">' + (allSafe ? "✅ Đã xác nhận đủ 3 bước an toàn!" : "⚠️ Checklist trước khi đóng nguồn (Rubric 10đ)") + '</div>' +
-            '<div class="vlab-safety-list">' + safetyHtml + '</div>' +
+      '<details class="vlab-doc-accordion"' + (isOpen ? " open" : "") + '>' +
+        '<summary class="vlab-doc-accordion-sum">' +
+          '<span>📐 Sơ đồ CAD gốc &amp; Quy trình thực hành — ' + escHtml(labSpec.reportFile) + '</span>' +
+          '<span class="home-accordion-hint">' + (allSafe ? "✅ An toàn OK" : "Bấm thu gọn / mở rộng") + '</span>' +
+        '</summary>' +
+        '<div class="vlab-doc-grid" style="margin-top:10px;margin-bottom:0;">' +
+          '<div class="vlab-panel">' +
+            '<h3 class="vlab-panel-title">📐 Sơ đồ CAD gốc (' + escHtml(labSpec.reportFile) + ')</h3>' +
+            '<div class="vlab-doc-meta"><strong>' + escHtml(labSpec.totalPoints) + '</strong> · ' + escHtml(labSpec.devices) + '</div>' +
+            cadHtml +
+          '</div>' +
+          '<div class="vlab-panel">' +
+            '<h3 class="vlab-panel-title">📋 Quy trình thực hành &amp; Kiểm tra an toàn</h3>' +
+            (sub ? '<div class="vlab-table-badge">📊 ' + escHtml(sub.reportTableTitle) + '</div>' : "") +
+            stepsHtml +
+            '<div class="vlab-safety-box ' + (allSafe ? "ok" : "") + '">' +
+              '<div class="vlab-safety-head">' + (allSafe ? "✅ Đã xác nhận đủ 3 bước an toàn!" : "⚠️ Checklist trước khi đóng nguồn (Rubric 10đ)") + '</div>' +
+              '<div class="vlab-safety-list">' + safetyHtml + '</div>' +
+            '</div>' +
           '</div>' +
         '</div>' +
-      '</div>';
+      '</details>';
 
     box.querySelectorAll("[data-safe-idx]").forEach((cb) => {
       cb.onchange = () => {
