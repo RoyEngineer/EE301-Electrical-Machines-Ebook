@@ -2945,3 +2945,103 @@ body.theme-dark .vgb-stage { color: #2dd4bf; }
   }
   .vlab-powerbar .btn, .vlab-stage-tab, .vgb-actions .btn { min-height: 40px; }
 }
+
+/* ================= Embedded Interactive Theory Simulations (c01–c07) ================= */
+.theory-sim {
+  margin: 20px 0 24px;
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.tsim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.tsim-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.tsim-canvas-wrap {
+  width: 100%;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.tsim-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 270px;
+}
+.tsim-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 14px;
+  padding: 12px 14px 8px;
+  align-items: end;
+}
+.tsim-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+}
+.tsim-ctrl label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 600;
+}
+.tsim-ctrl label strong { color: var(--accent); font-family: "Consolas", monospace; }
+.tsim-ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+.tsim-toggle-grp { display: flex; flex-wrap: wrap; gap: 5px; }
+.tsim-toggle-grp .btn { font-size: 0.76rem; padding: 5px 9px; }
+.tsim-readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 7px;
+  padding: 6px 14px 10px;
+}
+.tsim-pill {
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.tsim-pill span { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+.tsim-pill strong { font-size: 0.88rem; color: var(--accent); font-family: "Consolas", monospace; }
+.tsim-note {
+  padding: 8px 14px 11px;
+  font-size: 0.82rem;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-top: 1px dashed var(--border);
+  line-height: 1.45;
+}
+.tsim-fallback {
+  padding: 12px 16px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+@media print {
+  .tsim-controls { display: none !important; }
+}

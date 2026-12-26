@@ -10,6 +10,7 @@
   <script defer src="../assets/katex/katex.min.js"></script>
   <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
   <script defer src="../assets/ebook.js"></script>
+  <script defer src="../assets/theory_sims.js"></script>
 </head>
 <body data-root-prefix="../" data-unit-id="c04b" data-unit-file="c04b.html" data-unit-title="Chương 4 (Phần 2). Mô-men, Khởi động &amp; Điều chỉnh tốc độ KĐB">
   <header class="topbar">
@@ -89,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 2 · Chương 4B</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~9 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~10 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             
@@ -240,6 +241,21 @@
 </figure>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch04_starters.svg" loading="lazy" alt="Hình 4.5. So sánh nhanh 4 phương pháp khởi động động cơ KĐB 3 pha (DOL, Cuộn kháng, Tự ngẫu, Y–Δ)" /><figcaption>Hình 4.5. So sánh nhanh 4 phương pháp khởi động động cơ KĐB 3 pha (DOL, Cuộn kháng, Tự ngẫu, Y–Δ)</figcaption></figure>
+
+<div class="theory-sim" data-sim="im-start-speed"><div class="tsim-fallback">🚀 <strong>Mô phỏng tương tác:</strong> Mở phiên bản Web/HTML Ebook để tương tác trực tiếp với mô phỏng khởi động DOL/Y–Δ/Tự ngẫu &amp; điều khiển biến tần VFD.</div></div>
+
+<div class="callout-box callout-vidu">
+  <div class="callout-title">📌 VÍ DỤ 1 (SLIDE CH.4B, TR.50): CÂY CÔNG SUẤT &amp; HIỆU SUẤT ĐCKĐB 3 PHA 480 V, 60 A</div>
+  <div class="callout-body">
+    <p><strong>Đề bài:</strong> Động cơ KĐB 3 pha \(480\text{ V}, 50\text{ Hz}\) ăn dòng \(60\text{ A}\) với \(\cos\varphi = 0.80\) trễ. Tổn hao đồng stator \(P_{SCL} = 2\text{ kW}\), đồng rotor \(P_{RCL} = 700\text{ W}\), ma sát &amp; gió \(P_{F\&amp;W} = 600\text{ W}\), lõi thép \(P_{\text{core}} = 1800\text{ W}\). Tìm \(P_{AG}, P_{\text{conv}}, P_{\text{out}}\) và hiệu suất \(\eta\).</p>
+    <ul>
+      <li>\(P_{\text{in}} = \sqrt{3} \times 480 \times 60 \times 0.80 = \mathbf{39.91\text{ kW}}\).</li>
+      <li>\(P_{AG} = P_{\text{in}} - P_{SCL} - P_{\text{core}} = 39.91 - 2.0 - 1.8 = \mathbf{36.11\text{ kW}}\).</li>
+      <li>\(P_{\text{conv}} = P_{AG} - P_{RCL} = 36.11 - 0.7 = \mathbf{35.41\text{ kW}}\).</li>
+      <li>\(P_{\text{out}} = P_{\text{conv}} - P_{F\&amp;W} = 35.41 - 0.6 = \mathbf{34.81\text{ kW}} \implies \eta = \frac{34.81}{39.91} \approx \mathbf{87.2\%}\).</li>
+    </ul>
+  </div>
+</div>
 
 <h2 id="4-7-dieu-chinh-toc-do">4.7. Điều chỉnh tốc độ động cơ KĐB 3 pha</h2>
 <p>Từ \(n_m = (1 - s)\frac{120 f}{P}\), ta có 4 phương pháp chính:</p>

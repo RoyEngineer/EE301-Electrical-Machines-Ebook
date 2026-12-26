@@ -10,6 +10,7 @@
   <script defer src="../assets/katex/katex.min.js"></script>
   <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
   <script defer src="../assets/ebook.js"></script>
+  <script defer src="../assets/theory_sims.js"></script>
 </head>
 <body data-root-prefix="../" data-unit-id="c02b" data-unit-file="c02b.html" data-unit-title="Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu &amp; MBA 3 pha">
   <header class="topbar">
@@ -89,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 1 · Chương 2B</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~11 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~12 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -144,6 +145,8 @@
     </ul>
   </div>
 </div>
+
+<div class="theory-sim" data-sim="transformer-vr"><div class="tsim-fallback">📐 <strong>Mô phỏng tương tác:</strong> Mở phiên bản Web/HTML Ebook để tương tác trực tiếp với giản đồ pha &amp; VR% của MBA.</div></div>
 
 <h2 id="2-7-thi-nghiem-oc-sc">2.7. Thí nghiệm Không tải (OC) &amp; Ngắn mạch (SC)</h2>
 <p>Để tìm các thông số mạch tương đương mà không cần chạy đầy tải thực tế (rất tốn năng lượng với MBA lớn), người ta thực hiện hai thí nghiệm kinh điển:</p>
@@ -220,6 +223,22 @@
 </div>
 
 <h2 id="2-10-assignment-2">2.10. Ví dụ bổ sung &amp; Lời giải trọn bộ Assignment #2 (Slide tr.52, 61, 66)</h2>
+
+<div class="callout-box callout-vidu">
+  <div class="callout-title">📌 VÍ DỤ EX2 (SLIDE CH.2, TR.52): MBA TỰ NGẪU 10 kVA, 480/120 V → 600/120 V</div>
+  <div class="callout-body">
+    <p><strong>Đề bài:</strong> Một MBA thông thường lý tưởng \(10\text{ kVA}, 480/120\text{ V}\) được đấu thành MBA tự ngẫu để cấp tải \(120\text{ V}\) từ nguồn \(600\text{ V}\) (giả sử cách điện chịu được \(600\text{ V}\)). Tìm: (a) cách đấu nối, (b) công suất định mức \(S_{IO}\) mới, (c) dòng cực đại sơ cấp và thứ cấp.</p>
+    <ul>
+      <li><strong>(a) Cách đấu:</strong> Cuộn \(120\text{ V}\) làm <strong>cuộn chung</strong> (\(V_C = 120\text{ V}\)), nối tiếp cực tính cộng với cuộn \(480\text{ V}\) (<strong>cuộn nối tiếp</strong>, \(V_{SE} = 480\text{ V}\)) → nguồn \(V_H = V_C + V_{SE} = 120 + 480 = \mathbf{600\text{ V}}\); tải lấy hai đầu cuộn chung \(120\text{ V}\).</li>
+      <li><strong>(b) Công suất định mức mới:</strong>
+        \[S_{IO} = S_W \cdot \frac{V_H}{V_{SE}} = 10 \times \frac{600}{480} = \mathbf{12.5\text{ kVA}}\]
+      </li>
+      <li><strong>(c) Dòng điện cực đại:</strong>
+        \[I_{1\max} = I_{SE} = \frac{S_{IO}}{V_H} = \frac{12{,}500}{600} = \mathbf{20.83\text{ A}}, \qquad I_{2\max} = \frac{S_{IO}}{V_L} = \frac{12{,}500}{120} = \mathbf{104.17\text{ A}}\]
+      </li>
+    </ul>
+  </div>
+</div>
 
 <div class="callout-box callout-vidu">
   <div class="callout-title">📌 VÍ DỤ TỰ NGẪU 2 (SLIDE CH.2, TR.52): BIẾN MBA 2 DÂY QUẤN THÀNH TỰ NGẪU</div>

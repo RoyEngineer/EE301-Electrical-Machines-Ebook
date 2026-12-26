@@ -16,7 +16,7 @@ Toàn bộ hình minh họa lý thuyết đã được **gõ lại sạch đẹp
 
 ## Cách đọc offline trên máy
 Mở trực tiếp **`index.html`** bằng trình duyệt bất kỳ — không cần Internet hay server. Hệ thống được **tách riêng 2 không gian rõ ràng**:
-- 📚 **Phòng Lý thuyết (`chapters/ly_thuyet.html`):** 15 bài học (Mở đầu, 7 chương lý thuyết với 29 sơ đồ SVG & ví dụ giải chi tiết, 4 phụ lục ôn thi với 18 bài tập có lời giải), Trắc nghiệm 120 câu, Bảng công thức KaTeX & Từ điển 177 thuật ngữ.
+- 📚 **Phòng Lý thuyết (`chapters/ly_thuyet.html`):** 15 bài học (Mở đầu, 7 chương lý thuyết với 29 sơ đồ SVG, **10 mô phỏng tương tác vật lý trực quan nhúng ngay trong bài giảng**, đủ ví dụ & bài tập có lời giải chi tiết, 4 phụ lục ôn thi với 18 bài tập), Trắc nghiệm 120 câu, Bảng công thức KaTeX & Từ điển 177 thuật ngữ.
 - 🔬 **Phòng Lab (`chapters/phong_lab.html` + `chapters/vlab.html`):** Lab 0 (9 thiết bị 0.3 kW & ActiveServo), cẩm nang đủ 7 bài thí nghiệm với sơ đồ CAD gốc, và Phòng Lab ảo tương tác 100% offline bám sát 7 file PDF báo cáo EIU.
 
 ## Lộ trình 6 chặng (23 bài học — đủ 7 bài Lab riêng biệt)

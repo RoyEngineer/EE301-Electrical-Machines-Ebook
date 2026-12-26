@@ -89,7 +89,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 4 · Lab 1</span>
             <span class="lvl-pill lvl-lab">🔵 Thực hành Lab</span>
-            <span class="read-time">⏱ ~5 phút đọc · 6 hình</span>
+            <span class="read-time">⏱ ~6 phút đọc · 6 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <a class="btn btn-primary" href="vlab.html#lab1">🔬 Mở phòng Lab ảo</a>
@@ -138,15 +138,17 @@
 <figure class="ebook-figure"><img src="../assets/images/labs/lab01/lab01_fig17.png" loading="lazy" alt="Sơ đồ tải cuộn dây MBA 1 pha" /><figcaption>Hình L1.4. Sơ đồ thí nghiệm khi mang tải cuộn dây (L)</figcaption></figure>
 
 <h3 id="l1-ton-hao-ngan-mach">2.3. Tổn hao sắt từ &amp; Thí nghiệm ngắn mạch 1 pha</h3>
-<p>Từ số liệu đo không tải \((U_{01}, I_{01}, P_{01}, \cos\varphi_{01})\), tách dòng không tải thành hai thành phần để điền vào báo cáo:</p>
-<div class="math-block">\[I_R = I_{01}\cos\varphi_{01} \quad (\text{tổn hao sắt từ}), \qquad I_X = I_{01}\sin\varphi_{01} \quad (\text{từ hóa})\]</div>
-<p>Trong thí nghiệm ngắn mạch (SC), nối tắt cuộn thứ cấp qua ampe kế, <strong>tăng điện áp sơ cấp thật từ từ từ 0 V</strong> cho đến khi dòng điện đạt giá trị định mức (tuyệt đối không cấp 230 V trực tiếp!). Từ \(U_k, I_k, P_k\), tính tổng trở ngắn mạch \(Z_n = U_k/I_k\), \(r_n = P_k/I_k^2\), \(x_n = \sqrt{Z_n^2 - r_n^2}\).</p>
+<p>Từ số liệu đo không tải \((U_{01}, I_{01}, P_{01}, \cos\varphi_{01})\), tách dòng không tải thành hai thành phần và xác định thông số nhánh từ hóa lõi thép (Mục 1.4):</p>
+<div class="math-block">\[I_R = I_{01}\cos\varphi_{01}, \quad I_X = I_{01}\sin\varphi_{01} \implies R_{Fe} = \frac{U_{01}}{I_R}, \quad X_H = \frac{U_{01}}{I_X}\]</div>
+<p>Trong thí nghiệm ngắn mạch (SC — Mục 1.5), nối tắt cuộn thứ cấp qua ampe kế, <strong>vặn biến áp về 0 V rồi tăng thật chậm chỉ đến khi dòng đạt giá trị định mức \(I_1 = 0.145\text{ A}\) (chỉ cấp áp thấp \(U_1 \le 25\text{ V}\) — tuyệt đối không cấp 230 V trực tiếp!)</strong>. Từ \(U_k, I_k, P_k\), tính tổng trở và điện áp ngắn mạch phần trăm:</p>
+<div class="math-block">\[Z_{eq} = \frac{U_k}{I_k}, \quad R_{eq} = \frac{P_k}{I_k^2}, \quad X_{eq} = \sqrt{Z_{eq}^2 - R_{eq}^2}, \quad u_n\% = \frac{U_k}{U_{1\text{đm}}}\times 100\%, \quad u_{nr}\% = \frac{I_1 R_{eq}}{U_{1\text{đm}}}\times 100\%, \quad u_{nx}\% = \frac{I_1 X_{eq}}{U_{1\text{đm}}}\times 100\%\]</div>
 
 <figure class="ebook-figure"><img src="../assets/images/labs/lab01/lab01_fig19.png" loading="lazy" alt="Sơ đồ thí nghiệm tổn hao sắt từ" /><figcaption>Hình L1.5. Sơ đồ thí nghiệm xác định tổn hao sắt từ và dòng từ hóa</figcaption></figure>
 <figure class="ebook-figure"><img src="../assets/images/labs/lab01/lab01_fig20.png" loading="lazy" alt="Sơ đồ thí nghiệm ngắn mạch MBA 1 pha" /><figcaption>Hình L1.6. Sơ đồ thí nghiệm ngắn mạch MBA 1 pha (tăng áp thật chậm từ 0 V)</figcaption></figure>
 
 <h2 id="l1-3-pha">3. Thí nghiệm MBA 3 pha &amp; Tổ đấu dây</h2>
-<p>Thực hiện đấu nối 3 tổ máy biến áp thành các tổ đấu dây thông dụng: <strong>Yy0, Yd5, Yy6, Yz11, Dd0, Dy5</strong>. Luôn dùng quy ước đánh dấu đầu dây: phía cao áp đầu đầu <code>A, B, C</code> / đầu cuối <code>X, Y, Z</code> / trung tính <code>N</code>; phía hạ áp đầu đầu <code>a, b, c</code> / đầu cuối <code>x, y, z</code> / trung tính <code>n</code>. Đo điện áp dây/pha sơ cấp và thứ cấp rồi kiểm tra tỷ số \(\sqrt{3}\) giữa các kiểu Y và Δ.</p>
+<p>Thực hiện đấu nối 3 tổ máy biến áp theo đúng báo cáo <code>1. TRANSFORMER.pdf</code> với 4 tổ đấu dây trọng tâm: <strong>Yy0, YNy0, Yz11, Dy5</strong> (ngoài ra tham khảo Yd5, Yy6, Dd0). Khi nối thêm dây trung tính phía sơ cấp (chuyển từ <code>Yy0</code> → <strong><code>YNy0</code></strong>) hoặc dùng <code>Yz11</code> / <code>Dy5</code>, điểm trung tính được ổn định rõ rệt nên điện áp pha thứ cấp ít bị lệch khi mang tải 1 pha hoặc 2 pha không đối xứng.</p>
+<p>Luôn dùng quy ước đánh dấu đầu dây: phía cao áp đầu đầu <code>A, B, C</code> / đầu cuối <code>X, Y, Z</code> / trung tính <code>N</code>; phía hạ áp đầu đầu <code>a, b, c</code> / đầu cuối <code>x, y, z</code> / trung tính <code>n</code>. Đo điện áp dây/pha sơ cấp và thứ cấp rồi kiểm tra tỷ số \(\sqrt{3}\) giữa các kiểu Y và Δ.</p>
 
 <div class="callout-box callout-canhbao">
   <div class="callout-title">⚠️ MẸO ĐẠT ĐIỂM CAO BÁO CÁO LAB 1</div>

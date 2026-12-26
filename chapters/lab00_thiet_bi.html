@@ -89,7 +89,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 0 · Hướng dẫn Lab 0</span>
             <span class="lvl-pill lvl-basic">🟢 Cơ bản</span>
-            <span class="read-time">⏱ ~5 phút đọc · 2 hình</span>
+            <span class="read-time">⏱ ~7 phút đọc · 2 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <a class="btn btn-primary" href="vlab.html">🔬 Mở phòng Lab ảo</a>
@@ -137,6 +137,30 @@
 </figure>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/lab00_bench_arch.svg" loading="lazy" alt="Hình L0.1. Kiến trúc tổng thể bàn thử nghiệm Máy điện 0.3 kW (Lucas-Nülle / ActiveServo)" /><figcaption>Hình L0.1. Kiến trúc tổng thể bàn thử nghiệm Máy điện 0.3 kW (Lucas-Nülle / ActiveServo)</figcaption></figure>
+
+<figure class="ebook-figure">
+  <figcaption>Bảng L0.2. Danh mục mã thiết bị Lucas-Nülle dùng riêng trong từng bài Lab EE 301 (đồng bộ với Phòng Lab ảo v3)</figcaption>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Mã sản phẩm</th><th>Tên thiết bị</th><th>Bài Lab sử dụng</th><th>Lưu ý an toàn / Thông số</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>SO3212-5K</code></td><td>Bộ tải R–L–C cho máy biến áp</td><td>Lab 1</td><td>R: 230 V/25 W · C: 3×1 μF · L: 3×6.7 H</td></tr>
+        <tr><td><code>SO3212-6M</code></td><td>Biến áp cách ly điều chỉnh kích từ</td><td>Lab 2, Lab 6</td><td>Ngõ ra 0–230 V / 2 A cách ly an toàn</td></tr>
+        <tr><td><code>SO3636-6V</code></td><td>Bàn thử nghiệm Servo 0.3 kW (bản 6V)</td><td>Lab 2, 4, 5, 7</td><td>Đồng trục máy DC / KĐB / đo Timing 100 s</td></tr>
+        <tr><td><code>SE2672-3D</code></td><td>Máy điện DC kích từ độc lập 0.3 kW</td><td>Lab 2</td><td>Cuộn phần ứng A1–A2 · kích từ E1–E2</td></tr>
+        <tr><td><code>SE2672-3G</code></td><td>Động cơ KĐB 3φ rotor lồng sóc 0.3 kW</td><td>Lab 4</td><td>6 đầu dây U1–W1 / U2–W2 (Y / Δ)</td></tr>
+        <tr><td><code>CO3212-1W</code></td><td>Công tắc chuyển đổi Y–Δ</td><td>Lab 4</td><td>Giảm dòng &amp; mô-men khởi động còn 1/3</td></tr>
+        <tr><td><code>SO3212-2D</code></td><td>Bảng cực &amp; mặt nối ĐCKĐB lồng sóc</td><td>Lab 4</td><td>Chuẩn giắc an toàn 4 mm, nối PE trước</td></tr>
+        <tr><td><code>SE2672-3W</code></td><td>Bộ tụ bù công suất phản kháng 3φ</td><td>Lab 4</td><td>1 μF / 2 μF mỗi pha (cải thiện cosφ)</td></tr>
+        <tr><td><code>SE2672-3K</code> / <code>SO3212-2H</code></td><td>Động cơ Dahlander &amp; công tắc Δ–YY</td><td>Lab 5</td><td>Chuyển 2 cấp 4 cực ↔ 2 cực (1 : 2)</td></tr>
+        <tr><td><code>SE2672-3L</code> / <code>SO3212-2K</code></td><td>Động cơ 2 cuộn dây &amp; công tắc chuyển</td><td>Lab 5</td><td>Không cấp nguồn đồng thời cả 2 cuộn</td></tr>
+        <tr><td><code>SE2672-3Y</code></td><td>Động cơ KĐB 3φ tích hợp Thermistor PTC</td><td>Lab 7</td><td>Chốt cảm biến T1–T2 chỉ nối mạch điều khiển</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
 
 <h2 id="nguyen-ly-dau-noi">2. Nguyên lý đo U, I, P bằng đồng hồ SO5127-1Z</h2>
 <p>Đồng hồ <code>SO5127-1Z</code> tích hợp mạch đo điện áp và dòng điện bên trong để tự động tính công suất tác dụng \(P\), phản kháng \(Q\), biểu kiến \(S\) và hệ số công suất \(\cos\varphi\). Khi đấu dây:</p>

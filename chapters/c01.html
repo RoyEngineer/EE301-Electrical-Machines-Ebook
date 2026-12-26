@@ -10,6 +10,7 @@
   <script defer src="../assets/katex/katex.min.js"></script>
   <script defer src="../assets/katex/contrib/auto-render.min.js"></script>
   <script defer src="../assets/ebook.js"></script>
+  <script defer src="../assets/theory_sims.js"></script>
 </head>
 <body data-root-prefix="../" data-unit-id="c01" data-unit-file="c01.html" data-unit-title="Chương 1. Nhập môn Máy điện &amp; Khí cụ điện">
   <header class="topbar">
@@ -89,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 1 · Chương 1</span>
             <span class="lvl-pill lvl-basic">🟢 Cơ bản</span>
-            <span class="read-time">⏱ ~7 phút đọc · 2 hình</span>
+            <span class="read-time">⏱ ~8 phút đọc · 2 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -141,6 +142,34 @@
     \[d\vec{F} = I\,(d\vec{l} \times \vec{B})\]
     Trong máy điện quay, tổng hợp các lực này trên chu vi rotor tạo ra <strong>mô-men điện từ</strong> (induced torque \(T\)).</li>
 </ol>
+
+<div class="theory-sim" data-sim="em-induction"><div class="tsim-fallback">⚡ <strong>Mô phỏng tương tác:</strong> Mở phiên bản Web/HTML Ebook để tương tác trực tiếp với mô phỏng Faraday &amp; Lorentz.</div></div>
+
+<figure class="ebook-figure">
+  <figcaption>Bảng 1.0. Quy đổi đơn vị cơ–điện thường gặp trong bài thi EE 301</figcaption>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Đại lượng</th><th>Quan hệ quy đổi</th><th>Ghi chú nhanh</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Công suất cơ</td><td>\(1\text{ hp} = 746\text{ W} = 0.746\text{ kW}\)</td><td>Dùng nhiều trong đề bài Mỹ (Slide Ch.3–4)</td></tr>
+        <tr><td>Tốc độ góc &amp; vòng/phút</td><td>\(\omega = \frac{2\pi n}{60}\text{ (rad/s)}\)</td><td>\(1500\text{ rpm} \approx 157.08\text{ rad/s}\); \(1800\text{ rpm} \approx 188.50\text{ rad/s}\)</td></tr>
+        <tr><td>Từ thông &amp; Mật độ từ thông</td><td>\(\Phi = B \cdot A\text{ (Wb)}\)</td><td>Chú ý đổi \(A\) từ \(\text{cm}^2 \to \text{m}^2\) (\(\times 10^{-4}\))</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<div class="callout-box callout-vidu">
+  <div class="callout-title">📌 VÍ DỤ NHANH 1.1: LỰC LORENTZ &amp; ĐỊNH LUẬT AMPÈRE</div>
+  <div class="callout-body">
+    <ul>
+      <li><strong>Lực Lorentz:</strong> Một thanh dẫn dài \(l = 0.3\text{ m}\) mang dòng \(I = 10\text{ A}\) đặt vuông góc trong từ trường \(B = 0.8\text{ T}\) → \(F = B I l = 0.8 \times 10 \times 0.3 = \mathbf{2.4\text{ N}}\).</li>
+      <li><strong>Định luật Ampère:</strong> Cuộn dây \(N = 500\) vòng có dòng \(I = 2\text{ A}\) quấn trên lõi thép dài \(l_c = 0.4\text{ m}\) → \(\mathcal{F} = N I = \mathbf{1000\text{ A·vòng}}\) và \(H = \mathcal{F}/l_c = \mathbf{2500\text{ A/m}}\).</li>
+    </ul>
+  </div>
+</div>
 
 <h2 id="1-3-dinh-luat-ampere">1.3. Định luật Ampère &amp; Sức từ động (MMF)</h2>
 <p><strong>Định luật Ampère</strong> (Ampère's Law) mô tả cách dòng điện tạo ra từ trường trong máy điện. Tích phân đường của cường độ từ trường \(\vec{H}\) dọc theo một đường cong kín bằng tổng dòng điện xuyên qua diện tích bao bởi đường cong đó:</p>
