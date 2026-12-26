@@ -70,16 +70,17 @@
     <line x1="98" y1="164" x2="98" y2="184" class="wire"/>
 
     <rect x="155" y="71.0" width="56" height="14" fill="#fff" stroke="#0f4c81" stroke-width="2" rx="1"/>
-    <text x="183" y="65" text-anchor="middle" class="lbl-sm">Req1 = R₁+a²R₂</text>
+    <text x="183" y="65" text-anchor="middle" class="lbl-sm">Req1</text>
     <line x1="211" y1="78" x2="236" y2="78" class="wire"/>
     <path d="M 236,78 A 7.0,11 0 0 1 250,78 A 7.0,11 0 0 1 264,78 A 7.0,11 0 0 1 278,78 A 7.0,11 0 0 1 292,78 " stroke="#0f4c81" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <text x="264" y="65" text-anchor="middle" class="lbl-sm">jXeq1 = j(X₁+a²X₂)</text>
+    <text x="264" y="65" text-anchor="middle" class="lbl-sm">jXeq1</text>
     <line x1="292" y1="78" x2="355" y2="78" class="wire"/>
     <line x1="355" y1="78" x2="355" y2="108" class="wire"/>
     <rect x="335" y="108" width="40" height="48" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.8"/>
     <text x="355" y="137" text-anchor="middle" class="lbl-o">a²ZL</text>
     <line x1="355" y1="156" x2="355" y2="184" class="wire"/>
     <text x="323" y="137" text-anchor="end" class="math">aV₂</text>
+    <text x="200" y="218" text-anchor="middle" class="lbl-sm">Req1 = R₁ + a²R₂   |   Xeq1 = X₁ + a²X₂</text>
 
     <!-- Divider -->
     <line x1="400" y1="44" x2="400" y2="205" class="wire-dash"/>

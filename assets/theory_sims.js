@@ -129,8 +129,8 @@
       },
       draw(ctx, w, h, p, s) {
         ctx.fillStyle = p.bg; ctx.fillRect(0, 0, w, h);
-        const cx = w * 0.32, cy = h * 0.5;
-        const r = Math.min(w * 0.16, h * 0.32);
+        const r = Math.min(w * 0.15, h * 0.31);
+        const cx = Math.max(r + 62, w * 0.30), cy = h * 0.5;
 
         // N & S magnet poles
         ctx.fillStyle = p.magN; roundRect(ctx, cx - r - 56, cy - r * 0.9, 44, r * 1.8, 7); ctx.fill();
@@ -250,7 +250,7 @@
         ctx.stroke();
         ctx.restore();
         ctx.fillStyle = p.text; ctx.font = "bold 11px 'Segoe UI', sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("Φ(t) = Φm·sin(ωt)", cx + cw / 2, cy + ch / 2 + 4);
+        ctx.fillText(cw - thick * 2 < 120 ? "Φ(t)" : "Φ(t) = Φm·sin(ωt)", cx + cw / 2, cy + ch / 2 + 4);
 
         // Primary turns (left leg) & secondary turns (right leg)
         const pTurns = Math.round(clamp(s.n1 / 120, 3, 10));
@@ -334,14 +334,16 @@
         // Draw IR drop (parallel to I2)
         const irx = u2x + scale * rDrop * Math.cos(-iAng) * 1.8;
         const iry = u2y - scale * rDrop * Math.sin(-iAng) * 1.8;
-        arrow(ctx, u2x, u2y, irx, iry, p.amber, 2.4, "I₂R");
+        arrow(ctx, u2x, u2y, irx, iry, p.amber, 2.4, f >= 0.35 ? "I₂R" : "");
         // Draw jIX drop (90° ahead of I2)
         const jxAng = -iAng + Math.PI / 2;
         const ex = irx + scale * xDrop * Math.cos(jxAng) * 1.8;
         const ey = iry - scale * xDrop * Math.sin(jxAng) * 1.8;
-        arrow(ctx, irx, iry, ex, ey, p.teal, 2.4, "jI₂X");
+        arrow(ctx, irx, iry, ex, ey, p.teal, 2.4, f >= 0.35 ? "jI₂X" : "");
         // Draw E2 vector
-        arrow(ctx, ox, oy, ex, ey, p.red, 2.8, "E₂ (=U₂₀)");
+        arrow(ctx, ox, oy, ex, ey, p.red, 2.8);
+        ctx.fillStyle = p.red; ctx.font = "bold 11px 'Segoe UI', sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("E₂ (=U₂₀)", (ox + ex) / 2, (oy + ey) / 2 - 14);
 
         // Right bar comparison: U20 vs U2
         const bx = w * 0.68, bw = w * 0.25, base = h - 42, maxH = h - 88;
@@ -493,11 +495,11 @@
           ["ΔPFe+cơ", pCore + pMech, p.red],
         ];
         losses.forEach(([lbl, val, col], idx) => {
-          const lx = x0 + bwMax * (0.4 + idx * 0.11);
-          arrow(ctx, lx, cy + hIn * 0.25, lx, cy + hIn * 0.25 + 22 + Math.min(34, val / 35), col, 2.5);
-          ctx.fillStyle = p.text; ctx.font = "9px 'Segoe UI', sans-serif"; ctx.textAlign = "center";
+          const lx = x0 + bwMax * (0.18 + idx * 0.32);
+          arrow(ctx, lx, cy + hIn * 0.28, lx, Math.min(h - 34, cy + hIn * 0.28 + 20 + Math.min(28, val / 45)), col, 2.5);
+          ctx.fillStyle = p.text; ctx.font = "bold 10px 'Segoe UI', sans-serif"; ctx.textAlign = "center";
           ctx.fillText(lbl, lx, h - 18);
-          ctx.fillStyle = p.muted;
+          ctx.fillStyle = p.muted; ctx.font = "10px 'Segoe UI', sans-serif";
           ctx.fillText(Math.round(val) + " W", lx, h - 6);
         });
 
@@ -568,7 +570,7 @@
         ctx.beginPath(); ctx.moveTo(xMap(curX), gy); ctx.lineTo(xMap(curX), gy + gh); ctx.stroke();
 
         // Right: Stator + summed rotating magnetic vector Bs + lagging rotor
-        const cx = w * 0.74, cy = h * 0.5, r = Math.min(w * 0.18, h * 0.36);
+        const cx = w * 0.74, cy = h * 0.5, r = Math.min(w * 0.15, h * 0.31);
         ctx.strokeStyle = p.steel; ctx.lineWidth = 12;
         ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
 

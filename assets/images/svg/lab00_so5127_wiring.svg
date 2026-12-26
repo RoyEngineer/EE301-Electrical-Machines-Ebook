@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 306" width="740" height="306">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 308" width="780" height="308">
 
 <defs>
   <style>
@@ -46,14 +46,14 @@
   </marker>
 </defs>
 
-<rect x="0" y="0" width="740" height="306" fill="#ffffff" rx="10"/>
+<rect x="0" y="0" width="780" height="308" fill="#ffffff" rx="10"/>
 
-    <text x="370" y="28" text-anchor="middle" class="title">Nguyên lý đấu nối đồng hồ đa năng SO5127-1Z (đo U, I, P, Q, cos φ)</text>
+    <text x="390" y="28" text-anchor="middle" class="title">Nguyên lý đấu nối đồng hồ đa năng SO5127-1Z (đo U, I, P, Q, cos φ)</text>
     <!-- Source lines -->
-    <text x="40" y="75" class="lbl-b">L (hoặc +)</text>
-    <line x1="110" y1="70" x2="180" y2="70" class="wire-red"/>
-    <text x="40" y="195" class="lbl-b">N (hoặc −)</text>
-    <line x1="110" y1="190" x2="560" y2="190" class="wire-blue"/>
+    <text x="102" y="75" text-anchor="end" class="lbl-b">L (hoặc +)</text>
+    <line x1="112" y1="70" x2="180" y2="70" class="wire-red"/>
+    <text x="102" y="195" text-anchor="end" class="lbl-b">N (hoặc −)</text>
+    <line x1="112" y1="190" x2="580" y2="190" class="wire-blue"/>
 
     <!-- Meter enclosure -->
     <rect x="180" y="48" width="245" height="162" rx="10" fill="#f8fafc" stroke="#0f4c81" stroke-width="2" stroke-dasharray="6,4"/>
@@ -63,8 +63,9 @@
     <line x1="180" y1="70" x2="275" y2="70" class="wire-red"/>
     <circle cx="300" cy="70" r="18" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="300" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">A</text>
     <text x="208" y="61" class="lbl-r">I vào</text>
-    <text x="355" y="61" class="lbl-r">I ra (→ Tải)</text>
-    <line x1="318" y1="70" x2="560" y2="70" class="wire-red"/>
+    <text x="368" y="61" class="lbl-r">I ra</text>
+    <text x="444" y="61" class="lbl-sm">(→ Tải)</text>
+    <line x1="318" y1="70" x2="580" y2="70" class="wire-red"/>
     <circle cx="180" cy="70" r="4" fill="#b91c1c"/>
     <circle cx="425" cy="70" r="4" fill="#b91c1c"/>
 
@@ -80,15 +81,15 @@
     <text x="300" y="103" text-anchor="middle" class="lbl-sm">mắc NỐI TIẾP</text>
 
     <!-- Load -->
-    <rect x="525" y="96" width="70" height="68" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
-    <text x="560" y="127" text-anchor="middle" class="lbl-o">TẢI</text>
-    <text x="560" y="145" text-anchor="middle" class="lbl-sm">(Động cơ)</text>
-    <line x1="560" y1="70" x2="560" y2="96" class="wire-red"/>
-    <line x1="560" y1="164" x2="560" y2="190" class="wire-blue"/>
+    <rect x="545" y="96" width="70" height="68" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+    <text x="580" y="127" text-anchor="middle" class="lbl-o">TẢI</text>
+    <text x="580" y="145" text-anchor="middle" class="lbl-sm">(Động cơ)</text>
+    <line x1="580" y1="70" x2="580" y2="96" class="wire-red"/>
+    <line x1="580" y1="164" x2="580" y2="190" class="wire-blue"/>
 
     <!-- Warning callout box -->
-    <rect x="30" y="248" width="680" height="44" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
-    <text x="48" y="274" font-size="12" font-weight="700" fill="#b91c1c">⚠ CẢNH BÁO:</text>
-    <text x="148" y="274" class="lbl-sm">Tuyệt đối KHÔNG mắc ngõ Ampe (A) song song với nguồn L–N → gây ngắn mạch, cháy cầu chì (−2 điểm Rubric).</text>
+    <rect x="24" y="248" width="732" height="44" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="40" y="274" font-size="11.5" font-weight="700" fill="#b91c1c">⚠ CẢNH BÁO:</text>
+    <text x="134" y="274" font-size="10.8" fill="#475569">Tuyệt đối KHÔNG mắc ngõ Ampe (A) song song nguồn L–N → ngắn mạch, cháy cầu chì (−2đ Rubric).</text>
     
 </svg>

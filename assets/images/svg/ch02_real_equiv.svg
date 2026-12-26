@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" width="800" height="290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" width="820" height="290">
 
 <defs>
   <style>
@@ -46,7 +46,7 @@
   </marker>
 </defs>
 
-<rect x="0" y="0" width="800" height="290" fill="#ffffff" rx="10"/>
+<rect x="0" y="0" width="820" height="290" fill="#ffffff" rx="10"/>
 
     <text x="400" y="28" text-anchor="middle" class="title">Mạch tương đương chính xác của Máy biến áp thực</text>
 
@@ -67,58 +67,58 @@
     <line x1="232" y1="82" x2="365" y2="82" class="wire"/>
 
     <!-- Shunt branch Rc || jXm -->
-    <circle cx="300" cy="82" r="3.8" fill="#0f172a"/>
-    <circle cx="300" cy="210" r="3.8" fill="#0f172a"/>
-    <text x="318" y="99" class="lbl-sm">I₀</text>
-    <line x1="300" y1="82" x2="300" y2="106" class="wire"/>
-    <line x1="266" y1="106" x2="334" y2="106" class="wire"/>
-    <line x1="266" y1="106" x2="266" y2="122" class="wire"/>
-    <rect x="259.0" y="122" width="14" height="46" fill="#fff" stroke="#c2410c" stroke-width="2" rx="1"/>
-    <line x1="266" y1="168" x2="266" y2="186" class="wire"/>
-    <text x="246" y="150" text-anchor="end" class="lbl-o">Rc</text>
-    <line x1="334" y1="106" x2="334" y2="122" class="wire"/>
-    <path d="M 334,122 A 10,5.75 0 0 1 334,133.5 A 10,5.75 0 0 1 334,145.0 A 10,5.75 0 0 1 334,156.5 A 10,5.75 0 0 1 334,168.0 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <line x1="334" y1="168" x2="334" y2="186" class="wire"/>
-    <text x="356" y="150" class="lbl-t">jXm</text>
-    <line x1="266" y1="186" x2="334" y2="186" class="wire"/>
-    <line x1="300" y1="186" x2="300" y2="210" class="wire"/>
+    <circle cx="284" cy="82" r="3.8" fill="#0f172a"/>
+    <circle cx="284" cy="210" r="3.8" fill="#0f172a"/>
+    <text x="302" y="99" class="lbl-sm">I₀</text>
+    <line x1="284" y1="82" x2="284" y2="106" class="wire"/>
+    <line x1="252" y1="106" x2="316" y2="106" class="wire"/>
+    <line x1="252" y1="106" x2="252" y2="122" class="wire"/>
+    <rect x="245.0" y="122" width="14" height="46" fill="#fff" stroke="#c2410c" stroke-width="2" rx="1"/>
+    <line x1="252" y1="168" x2="252" y2="186" class="wire"/>
+    <text x="234" y="150" text-anchor="end" class="lbl-o">Rc</text>
+    <line x1="316" y1="106" x2="316" y2="122" class="wire"/>
+    <path d="M 316,122 A 10,5.75 0 0 1 316,133.5 A 10,5.75 0 0 1 316,145.0 A 10,5.75 0 0 1 316,156.5 A 10,5.75 0 0 1 316,168.0 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <line x1="316" y1="168" x2="316" y2="186" class="wire"/>
+    <text x="328" y="150" font-size="11.5" font-weight="700" fill="#0f766e">jXm</text>
+    <line x1="252" y1="186" x2="316" y2="186" class="wire"/>
+    <line x1="284" y1="186" x2="284" y2="210" class="wire"/>
 
     <!-- Ideal transformer core box -->
-    <rect x="378" y="64" width="84" height="164" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" rx="6"/>
-    <line x1="365" y1="82" x2="395" y2="82" class="wire"/>
-    <line x1="395" y1="82" x2="395" y2="112" class="wire"/>
-    <path d="M 395,112 A 11,7.0 0 0 0 395,126 A 11,7.0 0 0 0 395,140 A 11,7.0 0 0 0 395,154 A 11,7.0 0 0 0 395,168 " stroke="#0f4c81" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <line x1="395" y1="168" x2="395" y2="210" class="wire"/>
-    <line x1="416" y1="86" x2="416" y2="204" stroke="#0f172a" stroke-width="2"/>
-    <line x1="424" y1="86" x2="424" y2="204" stroke="#0f172a" stroke-width="2"/>
-    <line x1="445" y1="82" x2="445" y2="112" class="wire"/>
-    <path d="M 445,112 A 11,7.0 0 0 1 445,126 A 11,7.0 0 0 1 445,140 A 11,7.0 0 0 1 445,154 A 11,7.0 0 0 1 445,168 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <line x1="445" y1="168" x2="445" y2="210" class="wire"/>
-    <text x="420" y="244" text-anchor="middle" class="lbl-sm">MBA lý tưởng (N₁ : N₂)</text>
-    <text x="372" y="148" text-anchor="end" class="math">E₁</text>
-    <text x="468" y="148" class="math">E₂</text>
-    <circle cx="388" cy="102" r="3.5" fill="#b91c1c"/>
-    <circle cx="452" cy="102" r="3.5" fill="#b91c1c"/>
+    <rect x="394" y="64" width="84" height="164" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" rx="6"/>
+    <line x1="365" y1="82" x2="411" y2="82" class="wire"/>
+    <line x1="411" y1="82" x2="411" y2="112" class="wire"/>
+    <path d="M 411,112 A 11,7.0 0 0 0 411,126 A 11,7.0 0 0 0 411,140 A 11,7.0 0 0 0 411,154 A 11,7.0 0 0 0 411,168 " stroke="#0f4c81" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <line x1="411" y1="168" x2="411" y2="210" class="wire"/>
+    <line x1="432" y1="86" x2="432" y2="204" stroke="#0f172a" stroke-width="2"/>
+    <line x1="440" y1="86" x2="440" y2="204" stroke="#0f172a" stroke-width="2"/>
+    <line x1="461" y1="82" x2="461" y2="112" class="wire"/>
+    <path d="M 461,112 A 11,7.0 0 0 1 461,126 A 11,7.0 0 0 1 461,140 A 11,7.0 0 0 1 461,154 A 11,7.0 0 0 1 461,168 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <line x1="461" y1="168" x2="461" y2="210" class="wire"/>
+    <text x="436" y="244" text-anchor="middle" class="lbl-sm">MBA lý tưởng (N₁ : N₂)</text>
+    <text x="386" y="148" text-anchor="end" class="math">E₁</text>
+    <text x="486" y="148" class="math">E₂</text>
+    <circle cx="404" cy="102" r="3.5" fill="#b91c1c"/>
+    <circle cx="468" cy="102" r="3.5" fill="#b91c1c"/>
 
     <!-- Bottom return primary -->
-    <line x1="58" y1="210" x2="395" y2="210" class="wire"/>
+    <line x1="58" y1="210" x2="411" y2="210" class="wire"/>
 
     <!-- Secondary X2, R2, Load -->
-    <line x1="445" y1="82" x2="505" y2="82" class="wire" marker-end="url(#arr)"/>
-    <text x="486" y="72" text-anchor="middle" class="lbl-sm">I₂</text>
-    <path d="M 505,82 A 6.5,12 0 0 1 518,82 A 6.5,12 0 0 1 531,82 A 6.5,12 0 0 1 544,82 A 6.5,12 0 0 1 557,82 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <text x="531" y="64" text-anchor="middle" class="lbl-t">jX₂</text>
-    <line x1="557" y1="82" x2="585" y2="82" class="wire"/>
-    <rect x="585" y="75.0" width="48" height="14" fill="#fff" stroke="#0f766e" stroke-width="2" rx="1"/>
-    <text x="609" y="64" text-anchor="middle" class="lbl-t">R₂</text>
-    <line x1="633" y1="82" x2="725" y2="82" class="wire"/>
-    <line x1="445" y1="210" x2="725" y2="210" class="wire"/>
-    <line x1="725" y1="82" x2="725" y2="116" class="wire"/>
-    <rect x="703" y="116" width="44" height="58" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
-    <text x="725" y="150" text-anchor="middle" class="lbl-o">Z_L</text>
-    <line x1="725" y1="174" x2="725" y2="210" class="wire"/>
-    <text x="688" y="150" text-anchor="end" class="math">V₂</text>
+    <line x1="461" y1="82" x2="521" y2="82" class="wire" marker-end="url(#arr)"/>
+    <text x="500" y="72" text-anchor="middle" class="lbl-sm">I₂</text>
+    <path d="M 521,82 A 6.5,12 0 0 1 534,82 A 6.5,12 0 0 1 547,82 A 6.5,12 0 0 1 560,82 A 6.5,12 0 0 1 573,82 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <text x="547" y="64" text-anchor="middle" class="lbl-t">jX₂</text>
+    <line x1="573" y1="82" x2="601" y2="82" class="wire"/>
+    <rect x="601" y="75.0" width="48" height="14" fill="#fff" stroke="#0f766e" stroke-width="2" rx="1"/>
+    <text x="625" y="64" text-anchor="middle" class="lbl-t">R₂</text>
+    <line x1="649" y1="82" x2="745" y2="82" class="wire"/>
+    <line x1="461" y1="210" x2="745" y2="210" class="wire"/>
+    <line x1="745" y1="82" x2="745" y2="116" class="wire"/>
+    <rect x="723" y="116" width="44" height="58" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+    <text x="745" y="150" text-anchor="middle" class="lbl-o">Z_L</text>
+    <line x1="745" y1="174" x2="745" y2="210" class="wire"/>
+    <text x="708" y="150" text-anchor="end" class="math">V₂</text>
 
-    <text x="400" y="274" text-anchor="middle" class="lbl-sm">Tổn hao đồng: I₁²R₁ + I₂²R₂   ·   Tổn hao lõi thép: Rc   ·   Dòng từ hóa: Xm   ·   Từ thông tản: X₁, X₂</text>
+    <text x="410" y="274" text-anchor="middle" class="lbl-sm">Tổn hao đồng: I₁²R₁ + I₂²R₂   ·   Tổn hao lõi thép: Rc   ·   Dòng từ hóa: Xm   ·   Từ thông tản: X₁, X₂</text>
     
 </svg>

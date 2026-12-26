@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 304" width="760" height="304">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 304" width="800" height="304">
 
 <defs>
   <style>
@@ -46,52 +46,52 @@
   </marker>
 </defs>
 
-<rect x="0" y="0" width="760" height="304" fill="#ffffff" rx="10"/>
+<rect x="0" y="0" width="800" height="304" fill="#ffffff" rx="10"/>
 
-    <text x="380" y="26" text-anchor="middle" class="title">Tổ đấu dây MBA 3 pha theo phương pháp kim đồng hồ (1 giờ = 30°)</text>
+    <text x="400" y="26" text-anchor="middle" class="title">Tổ đấu dây MBA 3 pha theo phương pháp kim đồng hồ (1 giờ = 30°)</text>
     
-        <circle cx="135" cy="118" r="56" fill="#f8fafc" stroke="#0f4c81" stroke-width="2"/>
-        <line x1="135.0" y1="69.8" x2="135.0" y2="62.0" stroke="#475569" stroke-width="1.5"/><line x1="159.1" y1="76.3" x2="163.0" y2="69.5" stroke="#475569" stroke-width="1.5"/><line x1="176.7" y1="93.9" x2="183.5" y2="90.0" stroke="#475569" stroke-width="1.5"/><line x1="183.2" y1="118.0" x2="191.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="176.7" y1="142.1" x2="183.5" y2="146.0" stroke="#475569" stroke-width="1.5"/><line x1="159.1" y1="159.7" x2="163.0" y2="166.5" stroke="#475569" stroke-width="1.5"/><line x1="135.0" y1="166.2" x2="135.0" y2="174.0" stroke="#475569" stroke-width="1.5"/><line x1="110.9" y1="159.7" x2="107.0" y2="166.5" stroke="#475569" stroke-width="1.5"/><line x1="93.3" y1="142.1" x2="86.5" y2="146.0" stroke="#475569" stroke-width="1.5"/><line x1="86.8" y1="118.0" x2="79.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="93.3" y1="93.9" x2="86.5" y2="90.0" stroke="#475569" stroke-width="1.5"/><line x1="110.9" y1="76.3" x2="107.0" y2="69.5" stroke="#475569" stroke-width="1.5"/>
-        <text x="135" y="54" text-anchor="middle" class="lbl-sm">12 (0°)</text>
-        <line x1="135" y1="118" x2="135" y2="74.32" stroke="#0f4c81" stroke-width="2.6" marker-end="url(#arr-b)"/>
-        <line x1="135" y1="118" x2="135.0" y2="83.3" stroke="#c2410c" stroke-width="2.6" marker-end="url(#arr-o)"/>
-        <circle cx="135" cy="118" r="3.5" fill="#0f172a"/>
-        <text x="135" y="194" text-anchor="middle" class="lbl-b">Yy0</text>
-        <text x="135" y="210" text-anchor="middle" class="lbl-sm">Vab cùng pha VAB (0°)</text>
+        <circle cx="115" cy="118" r="54" fill="#f8fafc" stroke="#0f4c81" stroke-width="2"/>
+        <line x1="115.0" y1="71.6" x2="115.0" y2="64.0" stroke="#475569" stroke-width="1.5"/><line x1="138.2" y1="77.8" x2="142.0" y2="71.2" stroke="#475569" stroke-width="1.5"/><line x1="155.2" y1="94.8" x2="161.8" y2="91.0" stroke="#475569" stroke-width="1.5"/><line x1="161.4" y1="118.0" x2="169.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="155.2" y1="141.2" x2="161.8" y2="145.0" stroke="#475569" stroke-width="1.5"/><line x1="138.2" y1="158.2" x2="142.0" y2="164.8" stroke="#475569" stroke-width="1.5"/><line x1="115.0" y1="164.4" x2="115.0" y2="172.0" stroke="#475569" stroke-width="1.5"/><line x1="91.8" y1="158.2" x2="88.0" y2="164.8" stroke="#475569" stroke-width="1.5"/><line x1="74.8" y1="141.2" x2="68.2" y2="145.0" stroke="#475569" stroke-width="1.5"/><line x1="68.6" y1="118.0" x2="61.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="74.8" y1="94.8" x2="68.2" y2="91.0" stroke="#475569" stroke-width="1.5"/><line x1="91.8" y1="77.8" x2="88.0" y2="71.2" stroke="#475569" stroke-width="1.5"/>
+        <text x="115" y="56" text-anchor="middle" class="lbl-sm">12 (0°)</text>
+        <line x1="115" y1="118" x2="115" y2="75.88" stroke="#0f4c81" stroke-width="2.6" marker-end="url(#arr-b)"/>
+        <line x1="115" y1="118" x2="115.0" y2="84.5" stroke="#c2410c" stroke-width="2.6" marker-end="url(#arr-o)"/>
+        <circle cx="115" cy="118" r="3.5" fill="#0f172a"/>
+        <text x="115" y="192" text-anchor="middle" class="lbl-b">Yy0</text>
+        <text x="115" y="208" text-anchor="middle" class="lbl-sm">Vab cùng pha VAB (0°)</text>
         
     
-        <circle cx="300" cy="118" r="56" fill="#f8fafc" stroke="#0f4c81" stroke-width="2"/>
-        <line x1="300.0" y1="69.8" x2="300.0" y2="62.0" stroke="#475569" stroke-width="1.5"/><line x1="324.1" y1="76.3" x2="328.0" y2="69.5" stroke="#475569" stroke-width="1.5"/><line x1="341.7" y1="93.9" x2="348.5" y2="90.0" stroke="#475569" stroke-width="1.5"/><line x1="348.2" y1="118.0" x2="356.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="341.7" y1="142.1" x2="348.5" y2="146.0" stroke="#475569" stroke-width="1.5"/><line x1="324.1" y1="159.7" x2="328.0" y2="166.5" stroke="#475569" stroke-width="1.5"/><line x1="300.0" y1="166.2" x2="300.0" y2="174.0" stroke="#475569" stroke-width="1.5"/><line x1="275.9" y1="159.7" x2="272.0" y2="166.5" stroke="#475569" stroke-width="1.5"/><line x1="258.3" y1="142.1" x2="251.5" y2="146.0" stroke="#475569" stroke-width="1.5"/><line x1="251.8" y1="118.0" x2="244.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="258.3" y1="93.9" x2="251.5" y2="90.0" stroke="#475569" stroke-width="1.5"/><line x1="275.9" y1="76.3" x2="272.0" y2="69.5" stroke="#475569" stroke-width="1.5"/>
-        <text x="300" y="54" text-anchor="middle" class="lbl-sm">12 (0°)</text>
-        <line x1="300" y1="118" x2="300" y2="74.32" stroke="#0f4c81" stroke-width="2.6" marker-end="url(#arr-b)"/>
-        <line x1="300" y1="118" x2="317.4" y2="148.1" stroke="#c2410c" stroke-width="2.6" marker-end="url(#arr-o)"/>
-        <circle cx="300" cy="118" r="3.5" fill="#0f172a"/>
-        <text x="300" y="194" text-anchor="middle" class="lbl-b">Yd5 / Dy5</text>
-        <text x="300" y="210" text-anchor="middle" class="lbl-sm">Vab trễ 150° (5 giờ)</text>
+        <circle cx="305" cy="118" r="54" fill="#f8fafc" stroke="#0f4c81" stroke-width="2"/>
+        <line x1="305.0" y1="71.6" x2="305.0" y2="64.0" stroke="#475569" stroke-width="1.5"/><line x1="328.2" y1="77.8" x2="332.0" y2="71.2" stroke="#475569" stroke-width="1.5"/><line x1="345.2" y1="94.8" x2="351.8" y2="91.0" stroke="#475569" stroke-width="1.5"/><line x1="351.4" y1="118.0" x2="359.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="345.2" y1="141.2" x2="351.8" y2="145.0" stroke="#475569" stroke-width="1.5"/><line x1="328.2" y1="158.2" x2="332.0" y2="164.8" stroke="#475569" stroke-width="1.5"/><line x1="305.0" y1="164.4" x2="305.0" y2="172.0" stroke="#475569" stroke-width="1.5"/><line x1="281.8" y1="158.2" x2="278.0" y2="164.8" stroke="#475569" stroke-width="1.5"/><line x1="264.8" y1="141.2" x2="258.2" y2="145.0" stroke="#475569" stroke-width="1.5"/><line x1="258.6" y1="118.0" x2="251.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="264.8" y1="94.8" x2="258.2" y2="91.0" stroke="#475569" stroke-width="1.5"/><line x1="281.8" y1="77.8" x2="278.0" y2="71.2" stroke="#475569" stroke-width="1.5"/>
+        <text x="305" y="56" text-anchor="middle" class="lbl-sm">12 (0°)</text>
+        <line x1="305" y1="118" x2="305" y2="75.88" stroke="#0f4c81" stroke-width="2.6" marker-end="url(#arr-b)"/>
+        <line x1="305" y1="118" x2="321.7" y2="147.0" stroke="#c2410c" stroke-width="2.6" marker-end="url(#arr-o)"/>
+        <circle cx="305" cy="118" r="3.5" fill="#0f172a"/>
+        <text x="305" y="192" text-anchor="middle" class="lbl-b">Yd5 / Dy5</text>
+        <text x="305" y="208" text-anchor="middle" class="lbl-sm">Vab trễ 150° (5 giờ)</text>
         
     
-        <circle cx="465" cy="118" r="56" fill="#f8fafc" stroke="#0f4c81" stroke-width="2"/>
-        <line x1="465.0" y1="69.8" x2="465.0" y2="62.0" stroke="#475569" stroke-width="1.5"/><line x1="489.1" y1="76.3" x2="493.0" y2="69.5" stroke="#475569" stroke-width="1.5"/><line x1="506.7" y1="93.9" x2="513.5" y2="90.0" stroke="#475569" stroke-width="1.5"/><line x1="513.2" y1="118.0" x2="521.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="506.7" y1="142.1" x2="513.5" y2="146.0" stroke="#475569" stroke-width="1.5"/><line x1="489.1" y1="159.7" x2="493.0" y2="166.5" stroke="#475569" stroke-width="1.5"/><line x1="465.0" y1="166.2" x2="465.0" y2="174.0" stroke="#475569" stroke-width="1.5"/><line x1="440.9" y1="159.7" x2="437.0" y2="166.5" stroke="#475569" stroke-width="1.5"/><line x1="423.3" y1="142.1" x2="416.5" y2="146.0" stroke="#475569" stroke-width="1.5"/><line x1="416.8" y1="118.0" x2="409.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="423.3" y1="93.9" x2="416.5" y2="90.0" stroke="#475569" stroke-width="1.5"/><line x1="440.9" y1="76.3" x2="437.0" y2="69.5" stroke="#475569" stroke-width="1.5"/>
-        <text x="465" y="54" text-anchor="middle" class="lbl-sm">12 (0°)</text>
-        <line x1="465" y1="118" x2="465" y2="74.32" stroke="#0f4c81" stroke-width="2.6" marker-end="url(#arr-b)"/>
-        <line x1="465" y1="118" x2="465.0" y2="152.7" stroke="#c2410c" stroke-width="2.6" marker-end="url(#arr-o)"/>
-        <circle cx="465" cy="118" r="3.5" fill="#0f172a"/>
-        <text x="465" y="194" text-anchor="middle" class="lbl-b">Yy6</text>
-        <text x="465" y="210" text-anchor="middle" class="lbl-sm">Vab ngược pha 180° (6 giờ)</text>
+        <circle cx="495" cy="118" r="54" fill="#f8fafc" stroke="#0f4c81" stroke-width="2"/>
+        <line x1="495.0" y1="71.6" x2="495.0" y2="64.0" stroke="#475569" stroke-width="1.5"/><line x1="518.2" y1="77.8" x2="522.0" y2="71.2" stroke="#475569" stroke-width="1.5"/><line x1="535.2" y1="94.8" x2="541.8" y2="91.0" stroke="#475569" stroke-width="1.5"/><line x1="541.4" y1="118.0" x2="549.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="535.2" y1="141.2" x2="541.8" y2="145.0" stroke="#475569" stroke-width="1.5"/><line x1="518.2" y1="158.2" x2="522.0" y2="164.8" stroke="#475569" stroke-width="1.5"/><line x1="495.0" y1="164.4" x2="495.0" y2="172.0" stroke="#475569" stroke-width="1.5"/><line x1="471.8" y1="158.2" x2="468.0" y2="164.8" stroke="#475569" stroke-width="1.5"/><line x1="454.8" y1="141.2" x2="448.2" y2="145.0" stroke="#475569" stroke-width="1.5"/><line x1="448.6" y1="118.0" x2="441.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="454.8" y1="94.8" x2="448.2" y2="91.0" stroke="#475569" stroke-width="1.5"/><line x1="471.8" y1="77.8" x2="468.0" y2="71.2" stroke="#475569" stroke-width="1.5"/>
+        <text x="495" y="56" text-anchor="middle" class="lbl-sm">12 (0°)</text>
+        <line x1="495" y1="118" x2="495" y2="75.88" stroke="#0f4c81" stroke-width="2.6" marker-end="url(#arr-b)"/>
+        <line x1="495" y1="118" x2="495.0" y2="151.5" stroke="#c2410c" stroke-width="2.6" marker-end="url(#arr-o)"/>
+        <circle cx="495" cy="118" r="3.5" fill="#0f172a"/>
+        <text x="495" y="192" text-anchor="middle" class="lbl-b">Yy6</text>
+        <text x="495" y="208" text-anchor="middle" class="lbl-sm">Vab ngược pha 180° (6h)</text>
         
     
-        <circle cx="630" cy="118" r="56" fill="#f8fafc" stroke="#0f4c81" stroke-width="2"/>
-        <line x1="630.0" y1="69.8" x2="630.0" y2="62.0" stroke="#475569" stroke-width="1.5"/><line x1="654.1" y1="76.3" x2="658.0" y2="69.5" stroke="#475569" stroke-width="1.5"/><line x1="671.7" y1="93.9" x2="678.5" y2="90.0" stroke="#475569" stroke-width="1.5"/><line x1="678.2" y1="118.0" x2="686.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="671.7" y1="142.1" x2="678.5" y2="146.0" stroke="#475569" stroke-width="1.5"/><line x1="654.1" y1="159.7" x2="658.0" y2="166.5" stroke="#475569" stroke-width="1.5"/><line x1="630.0" y1="166.2" x2="630.0" y2="174.0" stroke="#475569" stroke-width="1.5"/><line x1="605.9" y1="159.7" x2="602.0" y2="166.5" stroke="#475569" stroke-width="1.5"/><line x1="588.3" y1="142.1" x2="581.5" y2="146.0" stroke="#475569" stroke-width="1.5"/><line x1="581.8" y1="118.0" x2="574.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="588.3" y1="93.9" x2="581.5" y2="90.0" stroke="#475569" stroke-width="1.5"/><line x1="605.9" y1="76.3" x2="602.0" y2="69.5" stroke="#475569" stroke-width="1.5"/>
-        <text x="630" y="54" text-anchor="middle" class="lbl-sm">12 (0°)</text>
-        <line x1="630" y1="118" x2="630" y2="74.32" stroke="#0f4c81" stroke-width="2.6" marker-end="url(#arr-b)"/>
-        <line x1="630" y1="118" x2="612.6" y2="87.9" stroke="#c2410c" stroke-width="2.6" marker-end="url(#arr-o)"/>
-        <circle cx="630" cy="118" r="3.5" fill="#0f172a"/>
-        <text x="630" y="194" text-anchor="middle" class="lbl-b">Dyn11</text>
-        <text x="630" y="210" text-anchor="middle" class="lbl-sm">Vab trễ 330° / sớm 30° (11 giờ)</text>
+        <circle cx="685" cy="118" r="54" fill="#f8fafc" stroke="#0f4c81" stroke-width="2"/>
+        <line x1="685.0" y1="71.6" x2="685.0" y2="64.0" stroke="#475569" stroke-width="1.5"/><line x1="708.2" y1="77.8" x2="712.0" y2="71.2" stroke="#475569" stroke-width="1.5"/><line x1="725.2" y1="94.8" x2="731.8" y2="91.0" stroke="#475569" stroke-width="1.5"/><line x1="731.4" y1="118.0" x2="739.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="725.2" y1="141.2" x2="731.8" y2="145.0" stroke="#475569" stroke-width="1.5"/><line x1="708.2" y1="158.2" x2="712.0" y2="164.8" stroke="#475569" stroke-width="1.5"/><line x1="685.0" y1="164.4" x2="685.0" y2="172.0" stroke="#475569" stroke-width="1.5"/><line x1="661.8" y1="158.2" x2="658.0" y2="164.8" stroke="#475569" stroke-width="1.5"/><line x1="644.8" y1="141.2" x2="638.2" y2="145.0" stroke="#475569" stroke-width="1.5"/><line x1="638.6" y1="118.0" x2="631.0" y2="118.0" stroke="#475569" stroke-width="1.5"/><line x1="644.8" y1="94.8" x2="638.2" y2="91.0" stroke="#475569" stroke-width="1.5"/><line x1="661.8" y1="77.8" x2="658.0" y2="71.2" stroke="#475569" stroke-width="1.5"/>
+        <text x="685" y="56" text-anchor="middle" class="lbl-sm">12 (0°)</text>
+        <line x1="685" y1="118" x2="685" y2="75.88" stroke="#0f4c81" stroke-width="2.6" marker-end="url(#arr-b)"/>
+        <line x1="685" y1="118" x2="668.3" y2="89.0" stroke="#c2410c" stroke-width="2.6" marker-end="url(#arr-o)"/>
+        <circle cx="685" cy="118" r="3.5" fill="#0f172a"/>
+        <text x="685" y="192" text-anchor="middle" class="lbl-b">Dyn11</text>
+        <text x="685" y="208" text-anchor="middle" class="lbl-sm">Vab sớm 30° (11 giờ)</text>
         
 
-    <rect x="44" y="230" width="672" height="60" rx="8" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.3"/>
-    <text x="380" y="253" text-anchor="middle" class="lbl-b">Legend: Mũi tên xanh = VAB sơ cấp (cố định chỉ 12 giờ)   ·   Mũi tên cam = Vab thứ cấp</text>
-    <text x="380" y="275" text-anchor="middle" class="lbl-sm">Đấu Sao (Y): V_L = √3·V_P , I_L = I_P      |      Đấu Tam giác (Δ): V_L = V_P , I_L = √3·I_P</text>
+    <rect x="44" y="230" width="712" height="60" rx="8" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.3"/>
+    <text x="400" y="253" text-anchor="middle" class="lbl-b">Legend: Mũi tên xanh = VAB sơ cấp (cố định chỉ 12 giờ)   ·   Mũi tên cam = Vab thứ cấp</text>
+    <text x="400" y="275" text-anchor="middle" class="lbl-sm">Đấu Sao (Y): V_L = √3·V_P , I_L = I_P      |      Đấu Tam giác (Δ): V_L = V_P , I_L = √3·I_P</text>
     
 </svg>

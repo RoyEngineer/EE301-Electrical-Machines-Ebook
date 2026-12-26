@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 282" width="780" height="282">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 302" width="820" height="302">
 
 <defs>
   <style>
@@ -46,7 +46,7 @@
   </marker>
 </defs>
 
-<rect x="0" y="0" width="780" height="282" fill="#ffffff" rx="10"/>
+<rect x="0" y="0" width="820" height="302" fill="#ffffff" rx="10"/>
 
     <text x="390" y="28" text-anchor="middle" class="title">Mạch tương đương mỗi pha động cơ KĐB 3 pha (quy đổi về stator)</text>
 
@@ -74,17 +74,18 @@
     <!-- Rotor leakage & split resistance -->
     <path d="M 405,84 A 7.0,12 0 0 1 419,84 A 7.0,12 0 0 1 433,84 A 7.0,12 0 0 1 447,84 A 7.0,12 0 0 1 461,84 " stroke="#0f766e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     <text x="433" y="66" text-anchor="middle" class="lbl-t">jX₂</text>
-    <line x1="461" y1="84" x2="545" y2="84" class="wire"/>
-    <line x1="545" y1="84" x2="545" y2="108" class="wire"/>
-    <rect x="537.0" y="108" width="16" height="40" fill="#fff" stroke="#c2410c" stroke-width="2" rx="1"/>
-    <text x="565" y="132" class="lbl-o">R₂ (tổn hao đồng rotor)</text>
-    <line x1="545" y1="148" x2="545" y2="162" class="wire"/>
-    <rect x="537.0" y="162" width="16" height="36" fill="#fff" stroke="#15803d" stroke-width="2" rx="1"/>
-    <text x="565" y="185" class="lbl-g">R₂·(1−s)/s (công suất cơ Pconv)</text>
-    <line x1="545" y1="198" x2="545" y2="210" class="wire"/>
-    <line x1="60" y1="210" x2="545" y2="210" class="wire"/>
+    <line x1="461" y1="84" x2="520" y2="84" class="wire"/>
+    <line x1="520" y1="84" x2="520" y2="108" class="wire"/>
+    <rect x="512.0" y="108" width="16" height="40" fill="#fff" stroke="#c2410c" stroke-width="2" rx="1"/>
+    <text x="542" y="132" class="lbl-o">R₂ (tổn hao đồng rotor)</text>
+    <line x1="520" y1="148" x2="520" y2="162" class="wire"/>
+    <rect x="512.0" y="162" width="16" height="36" fill="#fff" stroke="#15803d" stroke-width="2" rx="1"/>
+    <text x="542" y="185" class="lbl-g">R₂·(1−s)/s (công suất cơ Pconv)</text>
+    <line x1="520" y1="198" x2="520" y2="210" class="wire"/>
+    <line x1="60" y1="210" x2="520" y2="210" class="wire"/>
 
-    <rect x="44" y="230" width="690" height="36" rx="7" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3"/>
-    <text x="389" y="253" text-anchor="middle" class="math">Tổng trở rotor:  R₂/s  =  R₂  +  R₂·(1−s)/s    |    PAG = 3·I₂²·(R₂/s)    |    PRCL = s·PAG    |    Pconv = (1−s)·PAG</text>
+    <rect x="36" y="230" width="748" height="54" rx="7" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3"/>
+    <text x="410" y="252" text-anchor="middle" class="math">Tổng trở rotor:  R₂/s  =  R₂  +  R₂·(1−s)/s</text>
+    <text x="410" y="273" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">PAG = 3·I₂²·(R₂/s)   |   PRCL = s·PAG   |   Pconv = (1−s)·PAG</text>
     
 </svg>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 240" width="780" height="240">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 242" width="800" height="242">
 
 <defs>
   <style>
@@ -46,45 +46,45 @@
   </marker>
 </defs>
 
-<rect x="0" y="0" width="780" height="240" fill="#ffffff" rx="10"/>
+<rect x="0" y="0" width="800" height="242" fill="#ffffff" rx="10"/>
 
-    <text x="390" y="26" text-anchor="middle" class="title">Cấu tạo &amp; chức năng 4 khí cụ bảo vệ hạ áp cốt lõi</text>
+    <text x="400" y="26" text-anchor="middle" class="title">Cấu tạo &amp; chức năng 4 khí cụ bảo vệ hạ áp cốt lõi</text>
 
-    <rect x="20" y="48" width="175" height="175" rx="9" fill="#f8fafc" stroke="#b45309" stroke-width="1.8"/>
-    <text x="107" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">1. Cầu chì (Fuse)</text>
-    <rect x="52" y="96" width="110" height="36" rx="5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
-    <line x1="36" y1="114" x2="72" y2="114" class="wire"/>
-    <path d="M 72,114 Q 90,100 107,114 T 142,114" stroke="#c2410c" stroke-width="2.5" fill="none"/>
-    <line x1="142" y1="114" x2="178" y2="114" class="wire"/>
-    <text x="107" y="156" text-anchor="middle" class="lbl-sm">Dây chảy Pb–Sn + cát thạch anh</text>
-    <text x="107" y="176" text-anchor="middle" class="lbl-sm">Ngắn mạch &amp; quá tải</text>
-    <text x="107" y="198" text-anchor="middle" class="lbl-o">Ifuse = 1.25 × IFL</text>
+    <rect x="18" y="48" width="182" height="175" rx="9" fill="#f8fafc" stroke="#b45309" stroke-width="1.8"/>
+    <text x="109" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">1. Cầu chì (Fuse)</text>
+    <rect x="54" y="96" width="110" height="36" rx="5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="38" y1="114" x2="74" y2="114" class="wire"/>
+    <path d="M 74,114 Q 92,100 109,114 T 144,114" stroke="#c2410c" stroke-width="2.5" fill="none"/>
+    <line x1="144" y1="114" x2="180" y2="114" class="wire"/>
+    <text x="109" y="156" text-anchor="middle" class="lbl-sm">Dây chảy Pb–Sn + cát</text>
+    <text x="109" y="176" text-anchor="middle" class="lbl-sm">Ngắn mạch &amp; quá tải</text>
+    <text x="109" y="198" text-anchor="middle" class="lbl-o">Ifuse = 1.25 × IFL</text>
 
-    <rect x="208" y="48" width="175" height="175" rx="9" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
-    <text x="295" y="72" text-anchor="middle" class="lbl-b">2. MCB / MCCB</text>
-    <rect x="242" y="92" width="106" height="46" rx="5" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.5"/>
-    <text x="295" y="112" text-anchor="middle" class="lbl-b">Lưỡng kim (Ir)</text>
-    <text x="295" y="129" text-anchor="middle" class="lbl-o">+ Cuộn từ (Im)</text>
-    <text x="295" y="156" text-anchor="middle" class="lbl-sm">MCB ≤ 125 A (&lt; 10 kA)</text>
-    <text x="295" y="176" text-anchor="middle" class="lbl-sm">MCCB ≤ 1600 A (10–85 kA)</text>
-    <text x="295" y="198" text-anchor="middle" class="lbl-b">Tự động đóng lại được</text>
+    <rect x="212" y="48" width="182" height="175" rx="9" fill="#f8fafc" stroke="#0f4c81" stroke-width="1.8"/>
+    <text x="303" y="72" text-anchor="middle" class="lbl-b">2. MCB / MCCB</text>
+    <rect x="250" y="92" width="106" height="46" rx="5" fill="#e0f2fe" stroke="#0f4c81" stroke-width="1.5"/>
+    <text x="303" y="112" text-anchor="middle" class="lbl-b">Lưỡng kim (Ir)</text>
+    <text x="303" y="129" text-anchor="middle" class="lbl-o">+ Cuộn từ (Im)</text>
+    <text x="303" y="156" text-anchor="middle" class="lbl-sm">MCB ≤ 125 A (&lt; 10 kA)</text>
+    <text x="303" y="176" text-anchor="middle" class="lbl-sm">MCCB ≤ 1600 A (10–85 kA)</text>
+    <text x="303" y="198" text-anchor="middle" class="lbl-b">Tự động đóng lại được</text>
 
-    <rect x="396" y="48" width="175" height="175" rx="9" fill="#f8fafc" stroke="#0f766e" stroke-width="1.8"/>
-    <text x="483" y="72" text-anchor="middle" class="lbl-t">3. ELCB / RCCB</text>
-    <circle cx="483" cy="116" r="24" fill="none" stroke="#0f766e" stroke-width="4"/>
-    <line x1="468" y1="88" x2="468" y2="144" stroke="#b91c1c" stroke-width="2"/>
-    <line x1="498" y1="88" x2="498" y2="144" stroke="#0f4c81" stroke-width="2"/>
-    <text x="483" y="156" text-anchor="middle" class="lbl-sm">So sánh dòng IL và IN</text>
-    <text x="483" y="176" text-anchor="middle" class="lbl-sm">Phát hiện dòng rò đất</text>
-    <text x="483" y="198" text-anchor="middle" class="lbl-t">Chống giật (30 mA)</text>
+    <rect x="406" y="48" width="182" height="175" rx="9" fill="#f8fafc" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="497" y="72" text-anchor="middle" class="lbl-t">3. ELCB / RCCB</text>
+    <circle cx="497" cy="116" r="24" fill="none" stroke="#0f766e" stroke-width="4"/>
+    <line x1="482" y1="88" x2="482" y2="144" stroke="#b91c1c" stroke-width="2"/>
+    <line x1="512" y1="88" x2="512" y2="144" stroke="#0f4c81" stroke-width="2"/>
+    <text x="497" y="156" text-anchor="middle" class="lbl-sm">So sánh dòng IL và IN</text>
+    <text x="497" y="176" text-anchor="middle" class="lbl-sm">Phát hiện dòng rò đất</text>
+    <text x="497" y="198" text-anchor="middle" class="lbl-t">Chống giật (30 mA)</text>
 
-    <rect x="584" y="48" width="175" height="175" rx="9" fill="#f8fafc" stroke="#b91c1c" stroke-width="1.8"/>
-    <text x="671" y="72" text-anchor="middle" class="lbl-r">4. Rơ-le nhiệt (OL)</text>
-    <rect x="618" y="96" width="106" height="10" rx="2" fill="#c2410c"/>
-    <rect x="618" y="106" width="106" height="10" rx="2" fill="#0f4c81"/>
-    <text x="671" y="132" text-anchor="middle" class="lbl-sm">Phiến lưỡng kim uốn cong</text>
-    <text x="671" y="156" text-anchor="middle" class="lbl-sm">CHỈ bảo vệ quá tải</text>
-    <text x="671" y="176" text-anchor="middle" class="lbl-sm">Mở tiếp điểm phụ 95–96</text>
-    <text x="671" y="198" text-anchor="middle" class="lbl-r">KHÔNG cắt ngắn mạch</text>
+    <rect x="600" y="48" width="182" height="175" rx="9" fill="#f8fafc" stroke="#b91c1c" stroke-width="1.8"/>
+    <text x="691" y="72" text-anchor="middle" class="lbl-r">4. Rơ-le nhiệt (OL)</text>
+    <rect x="638" y="96" width="106" height="10" rx="2" fill="#c2410c"/>
+    <rect x="638" y="106" width="106" height="10" rx="2" fill="#0f4c81"/>
+    <text x="691" y="132" text-anchor="middle" class="lbl-sm">Phiến lưỡng kim uốn cong</text>
+    <text x="691" y="156" text-anchor="middle" class="lbl-sm">CHỈ bảo vệ quá tải</text>
+    <text x="691" y="176" text-anchor="middle" class="lbl-sm">Mở tiếp điểm phụ 95–96</text>
+    <text x="691" y="198" text-anchor="middle" class="lbl-r">KHÔNG cắt ngắn mạch</text>
     
 </svg>

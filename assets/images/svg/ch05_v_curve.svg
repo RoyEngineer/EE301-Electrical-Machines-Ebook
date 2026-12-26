@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" width="700" height="270">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 278" width="750" height="278">
 
 <defs>
   <style>
@@ -46,15 +46,15 @@
   </marker>
 </defs>
 
-<rect x="0" y="0" width="700" height="270" fill="#ffffff" rx="10"/>
+<rect x="0" y="0" width="750" height="278" fill="#ffffff" rx="10"/>
 
-    <text x="350" y="26" text-anchor="middle" class="title">Đường cong hình V (V-Curve) của Động cơ đồng bộ: IA = f(IF)</text>
-    <line x1="80" y1="90" x2="600" y2="90" class="grid"/>
-    <line x1="80" y1="145" x2="600" y2="145" class="grid"/>
-    <line x1="80" y1="200" x2="600" y2="200" class="grid"/>
-    <line x1="80" y1="238" x2="620" y2="238" class="axis" marker-end="url(#arr)"/>
+    <text x="375" y="26" text-anchor="middle" class="title">Đường cong hình V (V-Curve) của Động cơ đồng bộ: IA = f(IF)</text>
+    <line x1="80" y1="90" x2="620" y2="90" class="grid"/>
+    <line x1="80" y1="145" x2="620" y2="145" class="grid"/>
+    <line x1="80" y1="200" x2="620" y2="200" class="grid"/>
+    <line x1="80" y1="238" x2="640" y2="238" class="axis" marker-end="url(#arr)"/>
     <line x1="80" y1="238" x2="80" y2="48" class="axis" marker-end="url(#arr)"/>
-    <text x="626" y="242" class="lbl-b">IF (kích từ)</text>
+    <text x="612" y="258" text-anchor="middle" class="lbl-b">IF (kích từ)</text>
     <text x="72" y="48" text-anchor="end" class="lbl-b">IA</text>
 
     <!-- Unity PF locus -->
@@ -66,16 +66,16 @@
     <path d="M 195,70 Q 340,220 505,70" fill="none" stroke="#0f766e" stroke-width="2.6"/>
     <path d="M 235,70 Q 348,155 475,70" fill="none" stroke="#c2410c" stroke-width="2.6"/>
 
-    <text x="155" y="138" text-anchor="middle" class="lbl-b">Thiếu kích từ</text>
-    <text x="155" y="155" text-anchor="middle" class="lbl-sm">PF trễ (lagging)</text>
-    <text x="155" y="171" text-anchor="middle" class="lbl-sm">nhận Q (như cuộn cảm)</text>
+    <text x="150" y="138" text-anchor="middle" class="lbl-b">Thiếu kích từ</text>
+    <text x="150" y="155" text-anchor="middle" class="lbl-sm">PF trễ (lagging)</text>
+    <text x="150" y="171" text-anchor="middle" class="lbl-sm">nhận Q (như cuộn cảm)</text>
 
-    <text x="535" y="138" text-anchor="middle" class="lbl-o">Quá kích từ</text>
-    <text x="535" y="155" text-anchor="middle" class="lbl-sm">PF sớm (leading)</text>
-    <text x="535" y="171" text-anchor="middle" class="lbl-sm">phát Q (bù cos φ!)</text>
+    <text x="628" y="138" text-anchor="middle" class="lbl-o">Quá kích từ</text>
+    <text x="628" y="155" text-anchor="middle" class="lbl-sm">PF sớm (leading)</text>
+    <text x="628" y="171" text-anchor="middle" class="lbl-sm">phát Q (bù cos φ!)</text>
 
-    <text x="415" y="128" class="lbl-sm">P cao</text>
-    <text x="425" y="160" class="lbl-sm">P trung bình</text>
-    <text x="435" y="196" class="lbl-sm">P thấp</text>
+    <text x="380" y="114" class="lbl-sm">P cao</text>
+    <text x="380" y="162" class="lbl-sm">P trung bình</text>
+    <text x="380" y="192" class="lbl-sm">P thấp</text>
     
 </svg>

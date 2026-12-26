@@ -66,7 +66,7 @@
 
     <!-- Compound (medium droop) -->
     <path d="M 80,128 Q 280,165 570,198" stroke="#0f766e" stroke-width="3" fill="none"/>
-    <text x="480" y="213" class="lbl-t">Hỗn hợp (tích lũy)</text>
+    <text x="455" y="226" class="lbl-t">Hỗn hợp (tích lũy)</text>
 
     <!-- Series (hyperbolic) -->
     <path d="M 105,58 Q 145,165 255,195 T 570,226" stroke="#c2410c" stroke-width="3" fill="none"/>
