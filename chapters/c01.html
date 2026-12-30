@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 1 · Chương 1</span>
             <span class="lvl-pill lvl-basic">🟢 Cơ bản</span>
-            <span class="read-time">⏱ ~8 phút đọc · 2 hình</span>
+            <span class="read-time">⏱ ~11 phút đọc · 2 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -145,6 +145,20 @@
 
 <div class="theory-sim" data-sim="em-induction"><div class="tsim-fallback">⚡ <strong>Mô phỏng tương tác:</strong> Mở phiên bản Web/HTML Ebook để tương tác trực tiếp với mô phỏng Faraday &amp; Lorentz.</div></div>
 
+<div class="callout-box callout-ghinho">
+  <div class="callout-title">✋ QUY TẮC BÀN TAY FLEMING ĐỂ XÁC ĐỊNH CHIỀU (KHÔNG BAO GIỜ NHẦM)</div>
+  <div class="callout-body">
+    <p>Giơ ba ngón <strong>Cái – Trỏ – Giữa</strong> vuông góc đôi một với nhau (ba trục Oxyz):</p>
+    <ul>
+      <li><strong>Quy tắc bàn tay phải (Máy phát điện — <em>Generator / Right-hand rule</em>):</strong>
+        ngón <strong>Cái</strong> chỉ chiều chuyển động thanh dẫn \(\vec{v}\) → ngón <strong>Trỏ</strong> chỉ chiều từ trường \(\vec{B}\) (N → S) → ngón <strong>Giữa</strong> chỉ chiều suất điện động / dòng điện cảm ứng \(\vec{I}\).</li>
+      <li><strong>Quy tắc bàn tay trái (Động cơ điện — <em>Motor / Left-hand rule</em>):</strong>
+        ngón <strong>Trỏ</strong> chỉ chiều từ trường \(\vec{B}\) (N → S) → ngón <strong>Giữa</strong> chỉ chiều dòng điện \(\vec{I}\) đặt vào dây dẫn → ngón <strong>Cái</strong> chỉ chiều lực điện từ Lorentz \(\vec{F}\) đẩy rotor quay.</li>
+    </ul>
+    <p><em>Mẹo nhớ nhanh:</em> <strong>P</strong>hải = <strong>P</strong>hát điện (sinh điện); <strong>T</strong>rái = động cơ kéo <strong>T</strong>rục quay (sinh lực).</p>
+  </div>
+</div>
+
 <figure class="ebook-figure">
   <figcaption>Bảng 1.0. Quy đổi đơn vị cơ–điện thường gặp trong bài thi EE 301</figcaption>
   <div class="table-wrap">
@@ -183,6 +197,30 @@
 </ul>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch01_magnetic_laws.svg" loading="lazy" alt="Hình 1.2. Ba định luật điện từ nền tảng: Ampère (tạo từ trường), Faraday (máy phát) &amp; Lorentz (động cơ)" /><figcaption>Hình 1.2. Ba định luật điện từ nền tảng: Ampère (tạo từ trường), Faraday (máy phát) &amp; Lorentz (động cơ)</figcaption></figure>
+
+<figure class="ebook-figure">
+  <figcaption>Bảng 1.0B. Đối chiếu tương tự giữa Mạch từ (Hopkinson) và Mạch điện (Ohm)</figcaption>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Đại lượng Mạch từ</th><th>Ký hiệu &amp; Đơn vị</th><th>Tương đương Mạch điện</th><th>Ý nghĩa vật lý</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sức từ động (MMF)</td><td>\(\mathcal{F} = N I\) (A·vòng / At)</td><td>Sức điện động \(U\) (V)</td><td>Nguồn đẩy từ thông chạy trong mạch từ</td></tr>
+        <tr><td>Từ thông (Magnetic Flux)</td><td>\(\Phi = \mathcal{F}/\mathcal{R}\) (Wb)</td><td>Dòng điện \(I = U/R\) (A)</td><td>Lượng đường sức từ qua tiết diện lõi</td></tr>
+        <tr><td>Từ trở (Reluctance)</td><td>\(\mathcal{R} = \dfrac{l_c}{\mu A}\) (At/Wb)</td><td>Điện trở \(R = \dfrac{l}{\sigma A}\) (\(\Omega\))</td><td>Độ cản trở từ thông (khe hở khí \(\mathcal{R}\) rất lớn!)</td></tr>
+        <tr><td>Mật độ từ thông</td><td>\(B = \Phi/A\) (T — Tesla)</td><td>Mật độ dòng điện \(J = I/A\)</td><td>Độ mạnh từ trường trên 1 m² tiết diện</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<p><strong>Đường cong từ hóa \(B(H)\), Bão hòa từ &amp; Hai tổn hao sắt từ cốt lõi:</strong></p>
+<ul>
+  <li><strong>Tính phi tuyến &amp; bão hòa từ (magnetic saturation):</strong> Khác với mạch điện tuyến tính, độ từ thẩm \(\mu_r\) của thép kỹ thuật điện <em>không phải hằng số</em>. Khi tăng \(H\) ban đầu, mật độ từ thông \(B\) tăng nhanh gần tuyến tính; nhưng khi \(B\) vượt khoảng \(1.3\text{--}1.6\text{ T}\), các miền từ đã xếp gần hết cùng chiều khiến lõi <strong>bão hòa</strong> — muốn tăng thêm một chút \(B\) phải tăng vọt dòng từ hóa \(I_m\)!</li>
+  <li><strong>Tổn hao từ trễ (Hysteresis loss — \(P_h \propto f B_m^n\)):</strong> Năng lượng tiêu tốn để liên tục đảo chiều các miền từ khi từ trường xoay chiều đổi dấu, tỷ lệ với <em>diện tích vòng từ trễ</em> \(B\text{--}H\) và tần số \(f\). Giảm bằng cách dùng thép silic hợp kim có vòng trễ hẹp.</li>
+  <li><strong>Tổn hao dòng điện xoáy (Eddy-current loss — \(P_e \propto f^2 B_m^2 d^2\)):</strong> Từ thông biến thiên cảm ứng các dòng điện khép kín chạy quẩn trong khối lõi thép gây nóng máy. Vì tỷ lệ <strong>bình phương chiều dày lá thép \(d^2\)</strong>, lõi thép mọi máy điện AC đều được ghép từ nhiều lá tôn silic mỏng \(0.35\text{--}0.5\text{ mm}\) có sơn cách điện giữa các lá!</li>
+</ul>
 
 <h2 id="1-4-phan-loai-tong-the">1.4. Phân loại tổng thể máy điện và khí cụ điện</h2>
 <figure class="ebook-figure">

@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 2 · Chương 4A</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~7 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~9 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -134,6 +134,13 @@
 <h2 id="4-3-tu-truong-quay-va-he-so-truot">4.3. Từ trường quay &amp; Hệ số trượt (Slip)</h2>
 <p>Khi cấp nguồn xoay chiều 3 pha đối xứng (tần số \(f\)) vào dây quấn stator đặt lệch nhau \(120^\circ\) điện trong không gian, ta tạo ra một <strong>từ trường quay</strong> (rotating magnetic field) có biên độ không đổi quay với <strong>tốc độ đồng bộ</strong> (synchronous speed):</p>
 <div class="math-block">\[n_s = \frac{120 f}{P} \quad (\text{rpm}), \qquad \omega_s = \frac{2\pi n_s}{60} \quad (\text{rad/s})\]</div>
+<p><strong>Chứng minh nhanh sự hình thành từ trường quay (Slide Ch.4B, tr.11–13):</strong> Xét 3 cuộn dây pha <code>A, B, C</code> đặt lệch nhau \(120^\circ\) điện trong không gian, mang dòng xoay chiều 3 pha đối xứng lệch pha thời gian \(120^\circ\):</p>
+<div class="math-block">\[i_A = I_m\sin(\omega t), \qquad i_B = I_m\sin(\omega t - 120^\circ), \qquad i_C = I_m\sin(\omega t - 240^\circ)\]</div>
+<ul>
+  <li>Tại \(\omega t = 0^\circ\): \(i_A = 0,\; i_B = -\frac{\sqrt{3}}{2}I_m,\; i_C = +\frac{\sqrt{3}}{2}I_m\) → véc-tơ tổng có biên độ \(B_{\text{net}} = 1.5\,B_m\).</li>
+  <li>Tại \(\omega t = 60^\circ\): \(i_A = +\frac{\sqrt{3}}{2}I_m,\; i_B = -\frac{\sqrt{3}}{2}I_m,\; i_C = 0\) → véc-tơ tổng vẫn có biên độ <strong>không đổi \(1.5\,B_m\)</strong> nhưng đã <strong>quay đi đúng \(60^\circ\)</strong>!</li>
+  <li>Tại \(\omega t = 120^\circ\): véc-tơ tổng quay tiếp thêm \(60^\circ\) (tổng \(120^\circ\)). Quá trình lặp liên tục tạo nên một từ trường quay đều theo chiều từ pha sớm sang pha trễ (<code>A → B → C</code>). Nếu <strong>hoán đổi bất kỳ 2 pha nào</strong> (ví dụ <code>B ↔ C</code>), thứ tự pha đảo thành <code>A → C → B</code> làm từ trường quay ngược chiều lại!</li>
+</ul>
 <p>trong đó \(P\) là tổng số cực từ (ví dụ 2, 4, 6, 8 cực). <strong>Vì sao rotor không thể quay đúng bằng \(n_s\)?</strong> Nếu \(n = n_s\), vận tốc tương đối giữa thanh dẫn rotor và từ trường quay bằng 0 → không cắt đường sức từ → không có sức điện động cảm ứng → không có dòng rotor → không sinh mô-men điện từ!</p>
 <p>Do đó, động cơ KĐB luôn chạy với tốc độ \(n_m &lt; n_s\), đặc trưng bởi <strong>hệ số trượt (slip)</strong> \(s\):</p>
 <div class="math-block">\[s = \frac{n_s - n_m}{n_s} \quad \Leftrightarrow \quad n_m = (1 - s)\, n_s\]</div>
@@ -163,7 +170,19 @@
 <div class="theory-sim" data-sim="rotating-field"><div class="tsim-fallback">🌀 <strong>Mô phỏng tương tác:</strong> Mở phiên bản Web/HTML Ebook để tương tác trực tiếp với mô phỏng từ trường quay 3 pha &amp; độ trượt s.</div></div>
 
 <h2 id="4-4-mach-tuong-duong-va-gian-do-cong-suat">4.4. Mạch tương đương &amp; Giản đồ công suất (Sankey)</h2>
-<p>Tương tự máy biến áp có thứ cấp quay và nối ngắn mạch, sau khi quy đổi rotor về stator, điện trở rotor hiệu dụng chia làm hai phần: điện trở thực \(R_2\) (tạo tổn hao đồng rotor) và điện trở ảo \(R_2\frac{1-s}{s}\) (đại diện cho <strong>công suất cơ chuyển đổi \(P_{\text{conv}}\)</strong>):</p>
+<p><strong>Dẫn giải từng bước mô hình mạch Rotor khi quay &amp; nguồn gốc đại lượng \(R_2/s\) (Slide Ch.4B, tr.23–28 &amp; <code>4+5. References.docx</code>):</strong></p>
+<ol>
+  <li><strong>Khi kẹt rotor (đứng yên: \(n_m = 0, s = 1\)):</strong> máy KĐB hoạt động hệt như một máy biến áp có thứ cấp nối ngắn mạch. Tần số dòng rotor bằng tần số stator (\(f_{BR} = f\)), suất điện động cảm ứng cực đại là \(E_{BR}\) và cảm kháng tản rotor là \(X_{BR} = 2\pi f L_r\).</li>
+  <li><strong>Khi rotor đang quay ở độ trượt \(s\):</strong> vì vận tốc tương đối giảm xuống \(s\) lần nên tần số, suất điện động và cảm kháng rotor đều giảm theo \(s\):
+    \[f_r = s f, \qquad E_r = s E_{BR}, \qquad X_r = 2\pi f_r L_r = s X_{BR} \implies Z_r = R_r + j s X_{BR}\]
+  </li>
+  <li><strong>Chia cả tử và mẫu của dòng rotor cho \(s\):</strong>
+    \[I_r = \frac{s E_{BR}}{R_r + j s X_{BR}} = \frac{E_{BR}}{\dfrac{R_r}{s} + j X_{BR}}, \qquad \theta_r = \arctan\!\left(\frac{X_{BR}}{R_r/s}\right), \qquad \text{PF}_r = \cos\theta_r\]
+    <em>Ý nghĩa vật lý rất hay:</em> Lúc khởi động (\(s = 1\)), \(R_r/s = R_r\) nhỏ so với \(X_{BR}\) nên góc \(\theta_r\) lớn, \(\cos\theta_r\) rất nhỏ → dòng khởi động lớn nhưng mô-men yếu! Khi chạy định mức (\(s \approx 0.03\)), \(R_r/s\) rất lớn làm \(\cos\theta_r \approx 1\).</li>
+  <li><strong>Phương trình cân bằng Stator &amp; Quy đổi giống MBA:</strong>
+    \[\dot{U}_1 = -\dot{E}_1 + \dot{I}_1(R_1 + jX_1), \qquad E_1 = 4.44 f_1 W_1 k_{dq1}\Phi_m, \qquad \dot{I}_1 + \dot{I}'_2 = \dot{I}_0\]
+    Quy đổi rotor về stator qua tỷ số vòng dây hiệu dụng \(a\): \(I_2 = I_R/a,\; R_2 = a^2 R_R,\; X_2 = a^2 X_R\). Tách điện trở rotor hiệu dụng thành hai phần — điện trở thực \(R_2\) (tạo tổn hao đồng rotor) và điện trở ảo \(R_2\frac{1-s}{s}\) (đại diện cho <strong>công suất cơ chuyển đổi \(P_{\text{conv}}\)</strong>):</li>
+</ol>
 <div class="math-block">\[\frac{R_2}{s} = R_2 + R_2\left(\frac{1 - s}{s}\right)\]</div>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch04_im_equiv.svg" loading="lazy" alt="Hình 4.2. Mạch tương đương mỗi pha động cơ KĐB 3 pha quy đổi về stator" /><figcaption>Hình 4.2. Mạch tương đương mỗi pha động cơ KĐB 3 pha quy đổi về stator</figcaption></figure>

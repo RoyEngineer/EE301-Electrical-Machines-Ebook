@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 308" width="840" height="308">
+
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f4c81; }
+    .sub { font-size: 12px; font-weight: 600; fill: #475569; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .lbl-b { font-size: 12.5px; font-weight: 700; fill: #0f4c81; }
+    .lbl-o { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .lbl-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .lbl-r { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .lbl-g { font-size: 12px; font-weight: 700; fill: #15803d; }
+    .math { font-family: 'Cambria Math', Georgia, serif; font-style: italic; font-size: 13.5px; fill: #0f172a; }
+    .wire { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue { stroke: #0f4c81; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-teal { stroke: #0f766e; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-orange { stroke: #c2410c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #b91c1c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #15803d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dash { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 5,4; }
+    .axis { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .core { fill: #dbeafe; stroke: #0f4c81; stroke-width: 2; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+  </marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="840" height="308" fill="#ffffff" rx="10"/>
+
+    <text x="420" y="26" text-anchor="middle" class="title">Bốn đặc tính cơ bản của Máy phát Đồng bộ 3 pha</text>
+
+    <!-- Card 1: OCC & SCC -->
+    <rect x="16" y="44" width="262" height="248" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="147" y="65" text-anchor="middle" font-size="11.6" font-weight="700" fill="#0f4c81">1. Không tải (OCC) &amp; Ngắn mạch (SCC)</text>
+    <text x="147" y="80" text-anchor="middle" font-size="9.5" fill="#475569">(n = ns = const)</text>
+    <line x1="54" y1="216" x2="246" y2="216" class="axis" marker-end="url(#arr)"/>
+    <line x1="54" y1="216" x2="54" y2="90" class="axis" marker-end="url(#arr)"/>
+    <line x1="246" y1="216" x2="246" y2="90" stroke="#c2410c" stroke-width="1.6" marker-end="url(#arr-o)"/>
+    <text x="48" y="96" text-anchor="end" font-size="9.8" font-weight="700" fill="#0f4c81">E₀</text>
+    <text x="252" y="96" text-anchor="start" font-size="9.8" font-weight="700" fill="#c2410c">In</text>
+    <text x="150" y="232" text-anchor="middle" font-size="9.8" font-weight="600" fill="#0f172a">Ikt</text>
+    <!-- OCC (saturating navy) -->
+    <path d="M 54,216 L 104,154 Q 134,122 168,112 L 236,102" stroke="#0f4c81" stroke-width="2.5" fill="none"/>
+    <!-- SCC (linear orange) -->
+    <line x1="54" y1="216" x2="220" y2="98" stroke="#c2410c" stroke-width="2.3"/>
+    <!-- Vertical reference at Ikt0 -->
+    <line x1="132" y1="128" x2="132" y2="216" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <circle cx="132" cy="128" r="3.2" fill="#0f4c81"/> <circle cx="132" cy="160" r="3.2" fill="#c2410c"/>
+    <text x="132" y="226" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f766e">Ikt0</text>
+    <text x="108" y="122" text-anchor="end" font-size="8.8" font-weight="700" fill="#0f4c81">Eđm</text>
+    <text x="148" y="168" font-size="8.8" font-weight="700" fill="#c2410c">In0</text>
+    <text x="147" y="256" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0f766e">Tỷ số ngắn mạch: Kn = In0 / Iđm</text>
+    <text x="147" y="273" text-anchor="middle" font-size="9.0" fill="#475569">SCC tuyến tính vì mạch từ không bão hòa</text>
+
+    <!-- Card 2: External U(I) -->
+    <rect x="289" y="44" width="262" height="248" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="420" y="65" text-anchor="middle" font-size="11.6" font-weight="700" fill="#0f4c81">2. Đặc tính ngoài U(I)</text>
+    <text x="420" y="80" text-anchor="middle" font-size="9.5" fill="#475569">(Ikt = const, n = ns, cos φ = const)</text>
+    <line x1="325" y1="216" x2="530" y2="216" class="axis" marker-end="url(#arr)"/>
+    <line x1="325" y1="216" x2="325" y2="90" class="axis" marker-end="url(#arr)"/>
+    <text x="319" y="96" text-anchor="end" font-size="10.0" font-weight="700" fill="#0f172a">U</text>
+    <text x="530" y="232" text-anchor="end" font-size="9.8" font-weight="600" fill="#0f172a">I tải</text>
+    <text x="320" y="148" text-anchor="end" font-size="9.0" fill="#0f172a">U₀</text>
+    <!-- Capacitive (leading, rising) -->
+    <path d="M 325,146 Q 408,120 498,104" stroke="#15803d" stroke-width="2.4" fill="none"/>
+    <!-- Resistive (unity, slight droop) -->
+    <path d="M 325,146 Q 412,150 498,162" stroke="#0f4c81" stroke-width="2.3" fill="none"/>
+    <!-- Inductive (lagging, steep droop) -->
+    <path d="M 325,146 Q 412,172 498,202" stroke="#b91c1c" stroke-width="2.4" fill="none"/>
+    <!-- Legend -->
+    <text x="308" y="253" font-size="9.1" font-weight="600" fill="#15803d">— Tải dung (trợ từ, VR &lt; 0)</text>
+    <text x="308" y="271" font-size="9.1" font-weight="600" fill="#0f4c81">— Tải trở</text>
+    <text x="380" y="271" font-size="9.1" font-weight="600" fill="#b91c1c">— Tải cảm (khử từ, VR &gt; 0)</text>
+
+    <!-- Card 3: Regulation Ikt(I) -->
+    <rect x="562" y="44" width="262" height="248" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="693" y="65" text-anchor="middle" font-size="11.6" font-weight="700" fill="#0f4c81">3. Đặc tính điều chỉnh Ikt(I)</text>
+    <text x="693" y="80" text-anchor="middle" font-size="9.5" fill="#475569">(giữ U = Uđm, n = ns, cos φ = const)</text>
+    <line x1="598" y1="216" x2="802" y2="216" class="axis" marker-end="url(#arr)"/>
+    <line x1="598" y1="216" x2="598" y2="90" class="axis" marker-end="url(#arr)"/>
+    <text x="592" y="96" text-anchor="end" font-size="9.8" font-weight="700" fill="#0f172a">Ikt</text>
+    <text x="802" y="232" text-anchor="end" font-size="9.8" font-weight="600" fill="#0f172a">I tải</text>
+    <text x="593" y="160" text-anchor="end" font-size="8.6" fill="#0f172a">Ikt0</text>
+    <!-- Inductive (red steep) -->
+    <path d="M 598,158 Q 686,132 770,98" stroke="#b91c1c" stroke-width="2.4" fill="none"/>
+    <!-- Resistive (navy mild) -->
+    <path d="M 598,158 Q 686,152 770,136" stroke="#0f4c81" stroke-width="2.3" fill="none"/>
+    <!-- Capacitive (green falling) -->
+    <path d="M 598,158 Q 686,178 770,198" stroke="#15803d" stroke-width="2.4" fill="none"/>
+    <!-- Legend -->
+    <text x="580" y="253" font-size="9.1" font-weight="600" fill="#b91c1c">— Tải cảm (tăng 1.7–2.2× Ikt0)</text>
+    <text x="580" y="271" font-size="9.1" font-weight="600" fill="#0f4c81">— Tải trở (tăng nhẹ)</text>
+    <text x="706" y="271" font-size="9.1" font-weight="600" fill="#15803d">— Tải dung (giảm)</text>
+    
+</svg>

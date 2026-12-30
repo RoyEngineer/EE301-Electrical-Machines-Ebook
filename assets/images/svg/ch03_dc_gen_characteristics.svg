@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 308" width="840" height="308">
+
+<defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f4c81; }
+    .sub { font-size: 12px; font-weight: 600; fill: #475569; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .lbl-b { font-size: 12.5px; font-weight: 700; fill: #0f4c81; }
+    .lbl-o { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .lbl-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .lbl-r { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .lbl-g { font-size: 12px; font-weight: 700; fill: #15803d; }
+    .math { font-family: 'Cambria Math', Georgia, serif; font-style: italic; font-size: 13.5px; fill: #0f172a; }
+    .wire { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue { stroke: #0f4c81; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-teal { stroke: #0f766e; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-orange { stroke: #c2410c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #b91c1c; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #15803d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dash { stroke: #475569; stroke-width: 1.5; fill: none; stroke-dasharray: 5,4; }
+    .axis { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .core { fill: #dbeafe; stroke: #0f4c81; stroke-width: 2; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+  </marker>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+  </marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="840" height="308" fill="#ffffff" rx="10"/>
+
+    <text x="420" y="26" text-anchor="middle" class="title">Ba đặc tính cơ bản của Máy phát điện Một chiều (DC Generator)</text>
+
+    <!-- Card 1: OCC E0(Ikt) -->
+    <rect x="16" y="44" width="262" height="248" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="147" y="65" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f4c81">1. Đặc tính không tải E₀(Ikt)</text>
+    <text x="147" y="80" text-anchor="middle" font-size="9.6" fill="#475569">(I = 0, n = const)</text>
+    <!-- Optimal band -->
+    <rect x="104" y="92" width="58" height="128" fill="#ccfbf1" opacity="0.5"/>
+    <line x1="52" y1="220" x2="256" y2="220" class="axis" marker-end="url(#arr)"/>
+    <line x1="52" y1="220" x2="52" y2="88" class="axis" marker-end="url(#arr)"/>
+    <text x="256" y="235" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">Ikt</text>
+    <text x="44" y="94" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">E₀</text>
+    <text x="47" y="206" text-anchor="end" font-size="9.2" fill="#c2410c">Edư</text>
+    <!-- Curve: Edư -> A -> B -> C -->
+    <path d="M 52,202 L 104,142 Q 134,116 162,108 L 242,98" stroke="#0f4c81" stroke-width="2.6" fill="none"/>
+    <circle cx="52" cy="202" r="3.2" fill="#c2410c"/> <circle cx="104" cy="142" r="3.2" fill="#0f766e"/> <circle cx="162" cy="108" r="3.2" fill="#0f766e"/> <circle cx="242" cy="98" r="3.2" fill="#0f4c81"/>
+    <text x="95" y="136" font-size="9.8" font-weight="700" fill="#0f4c81">A</text>
+    <text x="161" y="101" font-size="9.8" font-weight="700" fill="#0f4c81">B</text>
+    <text x="242" y="114" font-size="9.8" font-weight="700" fill="#0f4c81">C</text>
+    <text x="133" y="213" text-anchor="middle" font-size="8.9" font-weight="700" fill="#0f766e">Vùng tối ưu</text>
+    <text x="206" y="128" text-anchor="middle" font-size="8.9" fill="#475569">Bão hòa</text>
+    <text x="147" y="258" text-anchor="middle" font-size="9.6" fill="#0f172a">Đoạn Edư–A tuyến tính · dễ dao động áp</text>
+    <text x="147" y="274" text-anchor="middle" font-size="9.6" fill="#475569">Đoạn A–B: làm việc ổn định, ít tốn Ikt</text>
+
+    <!-- Card 2: External U(I) -->
+    <rect x="289" y="44" width="262" height="248" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="420" y="65" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f4c81">2. Đặc tính ngoài U(I)</text>
+    <text x="420" y="80" text-anchor="middle" font-size="9.6" fill="#475569">(n = const, Ikt hoặc Rmkt = const)</text>
+    <line x1="325" y1="220" x2="530" y2="220" class="axis" marker-end="url(#arr)"/>
+    <line x1="325" y1="220" x2="325" y2="88" class="axis" marker-end="url(#arr)"/>
+    <text x="530" y="235" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">I tải</text>
+    <text x="319" y="94" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">U</text>
+    <text x="320" y="126" text-anchor="end" font-size="9.2" fill="#0f172a">U₀</text>
+    <!-- Over-compounded (green) -->
+    <path d="M 325,124 Q 405,108 492,102" stroke="#15803d" stroke-width="2.2" fill="none"/>
+    <!-- Flat-compounded (teal dashed) -->
+    <line x1="325" y1="124" x2="492" y2="124" stroke="#0f766e" stroke-width="1.9" stroke-dasharray="5,3"/>
+    <!-- Separately excited (navy) -->
+    <path d="M 325,124 Q 410,132 496,148" stroke="#0f4c81" stroke-width="2.3" fill="none"/>
+    <!-- Shunt self-excited curving back at Ith -->
+    <path d="M 325,124 Q 446,138 452,168 Q 454,194 352,212" stroke="#c2410c" stroke-width="2.3" fill="none"/>
+    <text x="462" y="174" font-size="9" font-weight="700" fill="#c2410c">Ith</text>
+    <!-- Differentially compounded (red) -->
+    <path d="M 325,124 Q 372,144 396,216" stroke="#b91c1c" stroke-width="2.1" fill="none"/>
+    <!-- Legend -->
+    <text x="310" y="252" font-size="9.0" font-weight="600" fill="#15803d">— Bù thừa</text>
+    <text x="386" y="252" font-size="9.0" font-weight="600" fill="#0f766e">-- Bù đủ</text>
+    <text x="454" y="252" font-size="9.0" font-weight="600" fill="#0f4c81">— Độc lập</text>
+    <text x="310" y="270" font-size="9.0" font-weight="600" fill="#c2410c">— Song song (tự cắt ngắn mạch)</text>
+    <text x="466" y="270" font-size="9.0" font-weight="600" fill="#b91c1c">— Mắc ngược</text>
+
+    <!-- Card 3: Regulation Ikt(I) -->
+    <rect x="562" y="44" width="262" height="248" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="693" y="65" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f4c81">3. Đặc tính điều chỉnh Ikt(I)</text>
+    <text x="693" y="80" text-anchor="middle" font-size="9.6" fill="#475569">(giữ U = const, n = const)</text>
+    <line x1="598" y1="220" x2="802" y2="220" class="axis" marker-end="url(#arr)"/>
+    <line x1="598" y1="220" x2="598" y2="88" class="axis" marker-end="url(#arr)"/>
+    <text x="802" y="235" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">I tải</text>
+    <text x="593" y="94" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">Ikt</text>
+    <text x="593" y="162" text-anchor="end" font-size="8.8" fill="#0f172a">Ikt0</text>
+    <!-- Shunt / Differential (red steep) -->
+    <path d="M 598,158 Q 690,142 770,102" stroke="#c2410c" stroke-width="2.3" fill="none"/>
+    <!-- Separately excited (navy gentle) -->
+    <path d="M 598,158 Q 690,150 770,130" stroke="#0f4c81" stroke-width="2.3" fill="none"/>
+    <!-- Flat compounded -->
+    <line x1="598" y1="158" x2="770" y2="158" stroke="#0f766e" stroke-width="1.9" stroke-dasharray="5,3"/>
+    <!-- Over compounded -->
+    <path d="M 598,158 Q 695,174 770,198" stroke="#15803d" stroke-width="2.2" fill="none"/>
+    <!-- Legend -->
+    <text x="580" y="252" font-size="9.0" font-weight="600" fill="#c2410c">— Song song / Mắc ngược</text>
+    <text x="720" y="252" font-size="9.0" font-weight="600" fill="#0f4c81">— Độc lập</text>
+    <text x="580" y="270" font-size="9.0" font-weight="600" fill="#0f766e">-- Bù đủ (Ikt ≈ const)</text>
+    <text x="712" y="270" font-size="9.0" font-weight="600" fill="#15803d">— Bù thừa</text>
+    
+</svg>

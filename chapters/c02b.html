@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 1 · Chương 2B</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~14 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~18 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -123,7 +123,17 @@
 
 <p><strong>Hiệu suất MBA</strong> (efficiency):</p>
 <div class="math-block">\[\eta = \frac{P_{\text{out}}}{P_{\text{in}}} \times 100\% = \frac{P_{\text{out}}}{P_{\text{out}} + P_{\text{core}} + P_{\text{cu}}} \times 100\%\]</div>
-<p>Trong đó \(P_{\text{out}} = V_2 I_2 \cos\varphi\), tổn hao lõi thép \(P_{\text{core}}\) gần như không đổi theo tải, còn tổn hao đồng \(P_{\text{cu}} = I_2^2 R_{eq2}\) tỷ lệ bình phương dòng tải. Hiệu suất đạt cực đại khi \(P_{\text{cu}} = P_{\text{core}}\).</p>
+<p>Trong đó \(P_{\text{out}} = V_2 I_2 \cos\varphi\), tổn hao lõi thép \(P_{\text{core}}\) gần như không đổi theo tải, còn tổn hao đồng \(P_{\text{cu}} = I_2^2 R_{eq2}\) tỷ lệ bình phương dòng tải. Hiệu suất đạt cực đại khi \(P_{\text{cu}} = P_{\text{core}}\), tương ứng với <strong>hệ số tải tối ưu \(\beta_{\max}\)</strong>:</p>
+<div class="math-block">\[\beta = \frac{I_2}{I_{2,\text{đm}}} = \frac{S}{S_{\text{đm}}}, \qquad \eta(\beta) = \frac{\beta S_{\text{đm}}\cos\varphi}{\beta S_{\text{đm}}\cos\varphi + P_{\text{core}} + \beta^2 P_{\text{cu,fl}}}, \qquad \beta_{\max} = \sqrt{\frac{P_{\text{core}}}{P_{\text{cu,fl}}}}\]</div>
+
+<p><strong>Hệ đơn vị tương đối (Per-Unit System) &amp; Điện áp ngắn mạch phần trăm \(u_n\%\) (Slide Ch.2, tr.33 &amp; tr.36):</strong></p>
+<p>Trong hệ thống điện lực, người ta quy đổi mọi đại lượng về dạng không thứ nguyên (<code>pu</code>) để loại bỏ bước nhân/chia tỷ số vòng dây \(a\) khi giải mạch nhiều cấp điện áp:</p>
+<div class="math-block">\[I_{\text{base}} = \frac{S_{\text{base}}}{V_{\text{base}}}, \qquad Z_{\text{base}} = \frac{V_{\text{base}}^2}{S_{\text{base}}}, \qquad Z_{pu} = \frac{Z_{\Omega}}{Z_{\text{base}}} = R_{pu} + jX_{pu}\]</div>
+<p>Từ thí nghiệm ngắn mạch, <strong>điện áp ngắn mạch phần trăm</strong> được tách thành thành phần điện trở và điện kháng:</p>
+<div class="math-block">\[u_n\% = \frac{V_{sc}}{V_{1,\text{đm}}}\times 100\% = \sqrt{(u_{nr}\%)^2 + (u_{nx}\%)^2}, \qquad u_{nr}\% = \frac{I_{\text{đm}} R_{eq}}{V_{\text{đm}}}\times 100\%, \qquad u_{nx}\% = \frac{I_{\text{đm}} X_{eq}}{V_{\text{đm}}}\times 100\%\]</div>
+<p><strong>Công thức tính nhanh độ điều chỉnh điện áp gần đúng:</strong></p>
+<div class="math-block">\[\text{VR}\% \approx \beta\left(u_{nr}\%\cos\varphi \pm u_{nx}\%\sin\varphi\right)\]</div>
+<p><em>(Dấu <strong>\(+\)</strong> cho tải cảm kháng / trễ pha; dấu <strong>\(-\)</strong> cho tải dung kháng / sớm pha — từ đây thấy ngay vì sao khi tải dung đủ lớn, số hạng \(u_{nx}\%\sin\varphi &gt; u_{nr}\%\cos\varphi\) khiến \(\text{VR}\% &lt; 0\), tức điện áp thứ cấp lúc mang tải lại cao hơn lúc không tải!).</em></p>
 
 
 
@@ -178,7 +188,11 @@
 <ul>
   <li><strong>Ưu điểm:</strong> Tiết kiệm dây đồng, kích thước nhỏ gọn, hiệu suất cao hơn, dòng không tải và sụt áp nhỏ hơn so với MBA 2 dây quấn cùng công suất biểu kiến.</li>
   <li><strong>Nhược điểm:</strong> Không có cách ly điện (no electrical isolation) giữa sơ cấp và thứ cấp → nguy hiểm nếu dùng trực tiếp cho chênh lệch điện áp quá lớn.</li>
-  <li><strong>Ứng dụng:</strong> Liên kết các cấp điện áp gần nhau trong truyền tải, bộ khởi động giảm áp cho động cơ KĐB 3 pha, biến áp chỉnh áp trong phòng thí nghiệm (Variac).</li>
+  <li><strong>Phân tích định lượng công suất truyền tải &amp; lượng đồng tiết kiệm (Slide Ch.2, tr.44–48):</strong>
+    Gọi \(N_{SE}\) là số vòng cuộn nối tiếp, \(N_C\) là số vòng cuộn chung, \(V_H = V_{SE} + V_C\), \(V_L = V_C\) và tỷ số biến áp tự ngẫu \(a_{\text{auto}} = V_H / V_L &gt; 1\). Công suất biểu kiến ở chế độ tự ngẫu \(S_{IO}\) lớn hơn công suất chế độ 2 dây quấn \(S_W\):
+    \[\frac{S_{IO}}{S_W} = \frac{N_{SE} + N_C}{N_{SE}} = \frac{a_{\text{auto}}}{a_{\text{auto}} - 1}, \qquad P_{\text{dẫn điện}} = \frac{S_{IO}}{a_{\text{auto}}}, \qquad P_{\text{cảm ứng}} = S_{IO}\left(1 - \frac{1}{a_{\text{auto}}}\right)\]
+    Khi \(V_H\) và \(V_L\) gần nhau (ví dụ \(a_{\text{auto}} = 1.25\)), đa số công suất truyền trực tiếp qua dây dẫn nên MBA tự ngẫu có thể tăng công suất định mức lên <strong>5 lần</strong> với cùng khối lượng đồng và lõi thép! (Tỷ lệ lượng đồng tiết kiệm xấp xỉ \(1/a_{\text{auto}}\)).</li>
+  <li><strong>Bốn nhóm ứng dụng thực tế (Slide Ch.2, tr.49):</strong> (1) <em>Truyền tải &amp; phân phối:</em> liên kết các lưới cao áp gần nhau (ví dụ 220/110 kV hoặc 500/220 kV); (2) <em>Đường dây phân phối nông thôn dài:</em> ổn áp tự động theo nấc (tap-changing voltage regulator); (3) <em>Âm thanh / điện tử:</em> phối hợp trở kháng loa; (4) <em>Biến áp điều chỉnh vô cấp (Variac):</em> cung cấp nguồn xoay chiều chỉnh liên tục từ 0 đến \(110\%\,U_{\text{đm}}\) trong phòng thí nghiệm.</li>
 </ul>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch02_autotransformer.svg" loading="lazy" alt="Hình 2.6. Máy biến áp tự ngẫu (Autotransformer) — phân bố dòng điện trong cuộn nối tiếp &amp; cuộn chung" /><figcaption>Hình 2.6. Máy biến áp tự ngẫu (Autotransformer) — phân bố dòng điện trong cuộn nối tiếp &amp; cuộn chung</figcaption></figure>
@@ -207,6 +221,26 @@
 <p><strong>Quy ước kim đồng hồ:</strong> Véc-tơ điện áp dây sơ cấp \(V_{AB}\) luôn đặt chỉ <strong>12 giờ</strong> (kim phút). Véc-tơ điện áp dây thứ cấp \(V_{ab}\) (kim giờ) chỉ số mấy thì đó là chỉ số tổ đấu dây (ví dụ <strong>Dyn11</strong> có \(V_{ab}\) trễ 330°, tức sớm 30° so với \(V_{AB}\); <strong>Yy0</strong> cùng pha 0°; <strong>Yd5</strong> lệch 150°).</p>
 
 <p><strong>Tổ đấu dây Zig-Zag (<code>Y–Z</code> / <code>Y/Z-11</code>, <code>D–Z</code> — Slide Ch.2, tr.54 &amp; tr.59):</strong> Ngoài 4 kiểu nối cơ bản, phía thứ cấp có thể đấu kiểu <strong>Zig-Zag (Z)</strong>, trong đó mỗi pha thứ cấp gồm <strong>hai nửa cuộn dây</strong> quấn trên <strong>hai trụ lõi thép khác nhau</strong> mắc nối tiếp ngược cực tính. Ví dụ trong <code>Y/Z-11</code> (<code>Yz11</code>), điện áp dây thứ cấp \(E_{ab}\) sớm \(30^\circ\) so với \(E_{AB}\) (chỉ 11 giờ). Nhờ từ thông do dòng không cân bằng triệt tiêu lẫn nhau trên mỗi trụ, tổ đấu dây <code>Yz</code> giữ <strong>ổn định điểm trung tính rất tốt</strong> khi mang tải 1 pha lệch pha (được khảo sát trực tiếp trong <a href="lab01_mba.html">Bài TN 1</a>).</p>
+
+<figure class="ebook-figure">
+  <figcaption>Bảng 2.4. So sánh ưu–nhược điểm và ứng dụng của 5 kiểu đấu dây MBA 3 pha thông dụng</figcaption>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Kiểu đấu</th><th>Tỷ số áp dây / pha</th><th>Sóng hài bậc 3 &amp; Ổn định trung tính</th><th>Ứng dụng / Lưu ý đặc biệt</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Y–Y</strong> (<code>Yy0, YNy0</code>)</td><td>\(V_L = \sqrt{3} V_P\) cả hai phía</td><td>Không có cuộn Δ khép kín → dễ méo hài bậc 3; <strong>cần nối trung tính <code>N</code></strong> để tránh lệch áp pha khi tải không cân bằng</td><td>Tiết kiệm cách điện ở cấp cao áp; cần tải khá cân bằng</td></tr>
+        <tr><td><strong>Y–Δ</strong> (<code>Yd5, Yd11</code>)</td><td>HV: \(\sqrt{3}V_{P1}\); LV: \(V_{P2}\)</td><td>Cuộn Δ phía hạ áp triệt tiêu hài bậc 3 (chạy khép vòng trong Δ)</td><td>MBA hạ áp tại nhà máy / trạm nguồn lớn</td></tr>
+        <tr><td><strong>Δ–Y</strong> (<code>Dy5, Dyn11</code>)</td><td>HV: \(V_{P1}\); LV: \(\sqrt{3}V_{P2}\)</td><td><strong>Tốt nhất cho lưới phân phối 3 pha 4 dây:</strong> triệt hài bậc 3, trung tính <code>n</code> rất ổn định</td><td>Tiêu chuẩn trạm phân phối 22/0.4 kV cấp cho khu dân cư &amp; công nghiệp</td></tr>
+        <tr><td><strong>Δ–Δ</strong> (<code>Dd0</code>)</td><td>\(V_L = V_P\) cả hai phía</td><td>Không có trung tính; triệt hài bậc 3 tốt</td><td><strong>Chạy sự cố chữ V (Open-Delta / V–V):</strong> hỏng 1 pha vẫn cấp được <strong>\(1/\sqrt{3} \approx 57.7\%\)</strong> công suất!</td></tr>
+        <tr><td><strong>Y–Z</strong> (<code>Yz11</code>)</td><td>HV: \(\sqrt{3}V_{P1}\); LV: \(V_L = \sqrt{3} V_P\)</td><td><strong>Chống lệch trung tính cực tốt</strong> khi tải 1 pha mất đối xứng nặng</td><td>Tốn thêm ~15% dây đồng thứ cấp; dùng cho trạm nhỏ lệch pha (Lab 1)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<p><strong>Quy ước ký hiệu MBA 3 dây quấn (<code>1. Transformer-References.docx</code>):</strong> Ngoài sơ cấp (<code>A, B, C / X, Y, Z / O</code>) và thứ cấp (<code>a, b, c / x, y, z / o</code>), cuộn dây điện áp trung bình được ký hiệu đầu đầu <code>A<sub>m</sub>, B<sub>m</sub>, C<sub>m</sub></code>, đầu cuối <code>X<sub>m</sub>, Y<sub>m</sub>, Z<sub>m</sub></code> và trung tính <code>O<sub>m</sub></code>.</p>
 
 <div class="callout-box callout-vidu">
   <div class="callout-title">📌 VÍ DỤ 1.5 &amp; 1.6 (SLIDE CH.2, TR.62–65): MBA 3 PHA Δ–Y</div>
