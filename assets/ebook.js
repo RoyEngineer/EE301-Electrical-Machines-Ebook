@@ -8,9 +8,45 @@
   const DONE_UNITS_KEY = "ee301_ebook_done_units";
   const BOOKMARKS_KEY = "ee301_ebook_bookmarks";
   const HIGHLIGHTS_KEY = "ee301_ebook_highlights";
+  const SPLIT_OPEN_KEY = "ee301_ebook_split_open";
+  const SPLIT_W_KEY = "ee301_ebook_split_w";
+  const SPLIT_TAB_KEY = "ee301_ebook_split_tab";
+  const NOTES_KEY = "ee301_ebook_notes";
+  const IS_EMBED = new URLSearchParams(window.location.search).get("embed") === "1";
 
   const UTIL_IDS = ["__home__", "theory_room", "lab_room", "search", "glossary", "roadmap", "quiz", "vlab"];
   const themes = ["light", "sepia", "dark"];
+
+  function isSplitActive() {
+    return document.body.classList.contains("split-open") && window.innerWidth >= 1180;
+  }
+  function getMainScrollEl() {
+    return isSplitActive() ? document.querySelector(".layout-main") : null;
+  }
+  function getMainScrollY() {
+    const el = getMainScrollEl();
+    return el ? el.scrollTop : window.scrollY;
+  }
+  function scrollMainTo(y, behavior) {
+    const el = getMainScrollEl();
+    if (el) el.scrollTo({ top: y, behavior: behavior || "smooth" });
+    else window.scrollTo({ top: y, behavior: behavior || "smooth" });
+  }
+  function syncChildIframes(kind, val) {
+    document.querySelectorAll("#spIframe, #spAllFormulasIframe").forEach((fr) => {
+      try {
+        const doc = fr.contentDocument;
+        if (!doc || !doc.body) return;
+        if (kind === "theme") {
+          doc.body.classList.remove("theme-sepia", "theme-dark");
+          if (val === "sepia") doc.body.classList.add("theme-sepia");
+          if (val === "dark") doc.body.classList.add("theme-dark");
+        } else if (kind === "font") {
+          doc.documentElement.style.setProperty("--font-size", val + "px");
+        }
+      } catch {}
+    });
+  }
 
   // Vietnamese diacritic folding for accent-insensitive search
   function normalizeVi(s) {
@@ -54,12 +90,14 @@
     const btn = document.getElementById("btnTheme");
     if (btn) btn.textContent = t === "light" ? "☀ Sáng" : t === "sepia" ? "📜 Sepia" : "🌙 Tối";
     try { localStorage.setItem(THEME_KEY, t); } catch {}
+    if (!IS_EMBED) syncChildIframes("theme", t);
   }
 
   function applyFont(px) {
     const clamped = Math.max(13, Math.min(24, px));
     document.documentElement.style.setProperty("--font-size", clamped + "px");
     try { localStorage.setItem(FONT_KEY, String(clamped)); } catch {}
+    if (!IS_EMBED) syncChildIframes("font", clamped);
   }
 
   function applyKw(on) {
@@ -109,11 +147,10 @@
   }
 
   function getNearestAnchor() {
-    const threshold = window.scrollY + 130;
     let nearestHeading = { id: "", text: "" };
     document.querySelectorAll(".reader-content h2[id], .reader-content h3[id]").forEach((h) => {
-      const top = h.getBoundingClientRect().top + window.scrollY;
-      if (top <= threshold) {
+      const top = h.getBoundingClientRect().top;
+      if (top <= 145) {
         nearestHeading = { id: h.id, text: h.textContent.trim().slice(0, 70) };
       }
     });
@@ -143,11 +180,11 @@
     const params = new URLSearchParams(window.location.search);
     if (params.get("scroll")) {
       const y = parseInt(params.get("scroll"), 10);
-      if (!isNaN(y) && y > 0) setTimeout(() => window.scrollTo({ top: y, behavior: "smooth" }), 220);
+      if (!isNaN(y) && y > 0) setTimeout(() => scrollMainTo(y, "smooth"), 260);
     } else if (params.get("resume") === "1") {
       const last = loadJson(LAST_READ_KEY, null);
       if (last && last.uid === uid && last.scrollY > 0) {
-        setTimeout(() => window.scrollTo({ top: last.scrollY, behavior: "smooth" }), 250);
+        setTimeout(() => scrollMainTo(last.scrollY, "smooth"), 280);
       }
     }
 
@@ -158,16 +195,18 @@
         uid,
         file,
         title,
-        scrollY: Math.round(window.scrollY),
+        scrollY: Math.round(getMainScrollY()),
         section: info.heading.text,
         anchor: info.heading.id,
         ts: Date.now(),
       });
     }
-    window.addEventListener("scroll", () => {
+    const onScroll = () => {
       if (timer) return;
       timer = setTimeout(() => { timer = null; savePos(); }, 700);
-    }, { passive: true });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.querySelector(".layout-main")?.addEventListener("scroll", onScroll, { passive: true });
     savePos();
   }
 
@@ -339,7 +378,7 @@
         uid,
         file,
         title,
-        scrollY: Math.round(window.scrollY),
+        scrollY: Math.round(getMainScrollY()),
         section: info.heading.text,
         anchor: info.heading.id,
         note: note.trim(),
@@ -357,6 +396,7 @@
         doneUnits: loadJson(DONE_UNITS_KEY, []),
         bookmarks: loadJson(BOOKMARKS_KEY, []),
         highlights: loadJson(HIGHLIGHTS_KEY, []),
+        notes: loadJson(NOTES_KEY, {}),
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -380,9 +420,11 @@
           if (Array.isArray(data.doneUnits)) saveJson(DONE_UNITS_KEY, data.doneUnits);
           if (Array.isArray(data.bookmarks)) saveJson(BOOKMARKS_KEY, data.bookmarks);
           if (Array.isArray(data.highlights)) saveJson(HIGHLIGHTS_KEY, data.highlights);
+          if (data.notes && typeof data.notes === "object") saveJson(NOTES_KEY, data.notes);
           renderBookmarks();
           if (typeof window.EE301_refreshDoneUI === "function") window.EE301_refreshDoneUI();
           if (typeof window.EE301_refreshHighlights === "function") window.EE301_refreshHighlights();
+          if (typeof window.EE301_refreshSplitNotes === "function") window.EE301_refreshSplitNotes();
           alert("Đã nhập dữ liệu tiến độ học tập thành công!");
         } catch {
           alert("File JSON không hợp lệ.");
@@ -554,7 +596,10 @@
       const arr = loadJson(HIGHLIGHTS_KEY, []);
       return Array.isArray(arr) ? arr : [];
     }
-    function saveAll(arr) { saveJson(HIGHLIGHTS_KEY, arr); }
+    function saveAll(arr) {
+      saveJson(HIGHLIGHTS_KEY, arr);
+      if (typeof window.EE301_refreshSplitNotes === "function") window.EE301_refreshSplitNotes();
+    }
 
     function getEligibleTextNodes(root) {
       const nodes = [];
@@ -907,6 +952,7 @@
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePopover(); });
     window.addEventListener("scroll", () => { if (pop.classList.contains("open")) closePopover(); }, { passive: true });
+    document.querySelector(".layout-main")?.addEventListener("scroll", () => { if (pop.classList.contains("open")) closePopover(); }, { passive: true });
 
     btnOpen?.addEventListener("click", () => {
       drawer?.classList.add("open");
@@ -944,7 +990,371 @@
     renderList();
   }
 
+  function initSplitPane() {
+    if (IS_EMBED) return;
+    const pane = document.getElementById("splitPane");
+    const resizer = document.getElementById("splitResizer");
+    const btnToggle = document.getElementById("btnSplitPane");
+    const btnClose = document.getElementById("btnCloseSplit");
+    if (!pane || !btnToggle) return;
+
+    const uid = document.body.dataset.unitId || "";
+    const contentEl = document.querySelector(".reader-content");
+    const LAB_IDS = new Set(["lab00", "lab01", "lab02", "lab03", "lab04", "lab05", "lab06", "lab07"]);
+    const COMPANION_MAP = {
+      c01: "plA_congthuc.html#a-0-ky-hieu",
+      c02a: "lab01_mba.html",
+      c02b: "lab01_mba.html",
+      c03a: "lab02_dc.html",
+      c03b: "lab02_dc.html",
+      c04a: "lab04_kdb1.html",
+      c04b: "lab05_kdb2.html",
+      c05: "lab06_db.html",
+      c06: "lab03_1pha.html",
+      c07: "lab07_khicu.html",
+      lab00: "mo_dau.html",
+      lab01: "c02a.html",
+      lab02: "c03a.html",
+      lab03: "c06.html",
+      lab04: "c04a.html",
+      lab05: "c04b.html",
+      lab06: "c05.html",
+      lab07: "c07.html",
+    };
+
+    function clampSplitW(w) {
+      const maxW = Math.max(360, Math.floor(window.innerWidth * 0.58));
+      return Math.max(320, Math.min(maxW, Math.round(w)));
+    }
+
+    function applySplitWidth(w) {
+      const cw = clampSplitW(w);
+      document.documentElement.style.setProperty("--split-w", cw + "px");
+      return cw;
+    }
+
+    const savedW = parseInt((() => { try { return localStorage.getItem(SPLIT_W_KEY) || ""; } catch { return ""; } })(), 10);
+    if (!isNaN(savedW) && savedW >= 320) applySplitWidth(savedW);
+
+    function setOpen(open) {
+      document.body.classList.toggle("split-open", !!open);
+      btnToggle.classList.toggle("active", !!open);
+      try { localStorage.setItem(SPLIT_OPEN_KEY, open ? "1" : "0"); } catch {}
+    }
+
+    const savedOpen = (() => { try { return localStorage.getItem(SPLIT_OPEN_KEY); } catch { return null; } })();
+    if (savedOpen === null) {
+      setOpen(window.innerWidth >= 1360);
+    } else {
+      setOpen(savedOpen === "1");
+    }
+
+    btnToggle.addEventListener("click", () => setOpen(!document.body.classList.contains("split-open")));
+    btnClose?.addEventListener("click", () => setOpen(false));
+
+    // Drag resize
+    if (resizer) {
+      let dragging = false;
+      resizer.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        dragging = true;
+        document.body.classList.add("split-dragging");
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!dragging) return;
+        applySplitWidth(window.innerWidth - e.clientX);
+      });
+      window.addEventListener("mouseup", () => {
+        if (!dragging) return;
+        dragging = false;
+        document.body.classList.remove("split-dragging");
+        const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--split-w"), 10);
+        if (!isNaN(cur)) {
+          try { localStorage.setItem(SPLIT_W_KEY, String(clampSplitW(cur))); } catch {}
+        }
+      });
+    }
+
+    // Helper: nearest preceding heading text for any element in .reader-content
+    function headingBefore(el) {
+      if (!contentEl) return "";
+      const headings = Array.from(contentEl.querySelectorAll("h2, h3"));
+      let best = "";
+      for (const h of headings) {
+        if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          best = h.textContent.trim();
+        }
+      }
+      return best;
+    }
+
+    // ---- TAB 1: Formulas & Symbol Legends ----
+    const formulaList = document.getElementById("spFormulaList");
+    const formulaFilter = document.getElementById("spFormulaFilter");
+    const btnModePage = document.getElementById("spFormulaModePage");
+    const btnModeAll = document.getElementById("spFormulaModeAll");
+    const allWrap = document.getElementById("spAllFormulasWrap");
+    const allIframe = document.getElementById("spAllFormulasIframe");
+    let formulaBuilt = false;
+    let allFormulasLoaded = false;
+
+    function buildFormulas() {
+      if (formulaBuilt || !formulaList || !contentEl) return;
+      formulaBuilt = true;
+      const items = Array.from(contentEl.querySelectorAll(".math-block, .symbol-legend"));
+      if (!items.length) {
+        formulaList.innerHTML = '<div class="sp-empty">Trang này không có công thức riêng.<br/>Chuyển sang tab <strong>Toàn môn (56 ký hiệu)</strong> để tra cứu!</div>';
+        return;
+      }
+      formulaList.innerHTML = "";
+      items.forEach((origEl) => {
+        const isLegend = origEl.classList.contains("symbol-legend");
+        const sec = headingBefore(origEl) || (isLegend ? "Giải thích ký hiệu" : "Công thức");
+        const card = document.createElement("div");
+        card.className = "sp-card";
+        card.dataset.search = normalizeVi(sec + " " + origEl.textContent);
+
+        const head = document.createElement("div");
+        head.className = "sp-card-head";
+        const lbl = document.createElement("span");
+        lbl.textContent = (isLegend ? "📖 " : "∑ ") + sec;
+        lbl.title = sec;
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = "sp-jump";
+        jump.textContent = "↗ Tới vị trí";
+        jump.addEventListener("click", () => {
+          origEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          origEl.classList.add("hl-flash");
+          setTimeout(() => origEl.classList.remove("hl-flash"), 1400);
+        });
+        head.append(lbl, jump);
+
+        const body = document.createElement("div");
+        body.className = "sp-card-body";
+        body.appendChild(origEl.cloneNode(true));
+        card.append(head, body);
+        formulaList.appendChild(card);
+      });
+    }
+
+    function setFormulaMode(mode) {
+      const isAll = mode === "all";
+      btnModePage?.classList.toggle("active", !isAll);
+      btnModeAll?.classList.toggle("active", isAll);
+      if (formulaList) formulaList.style.display = isAll ? "none" : "";
+      if (formulaFilter) formulaFilter.style.display = isAll ? "none" : "";
+      allWrap?.classList.toggle("active", isAll);
+      if (isAll && !allFormulasLoaded && allIframe) {
+        allFormulasLoaded = true;
+        allIframe.src = "plA_congthuc.html?embed=1#a-0-ky-hieu";
+      }
+    }
+    btnModePage?.addEventListener("click", () => setFormulaMode("page"));
+    btnModeAll?.addEventListener("click", () => setFormulaMode("all"));
+    formulaFilter?.addEventListener("input", () => {
+      const q = normalizeVi(formulaFilter.value.trim());
+      if (!formulaList) return;
+      formulaList.querySelectorAll(".sp-card").forEach((c) => {
+        c.style.display = !q || (c.dataset.search || "").includes(q) ? "" : "none";
+      });
+    });
+
+    // ---- TAB 2: Visuals (Figures, Tables & Simulations) ----
+    const visualList = document.getElementById("spVisualList");
+    let visualBuilt = false;
+    function buildVisuals() {
+      if (visualBuilt || !visualList || !contentEl) return;
+      visualBuilt = true;
+      const figs = Array.from(contentEl.querySelectorAll("figure.ebook-figure"));
+      const sims = Array.from(contentEl.querySelectorAll(".theory-sim"));
+      if (!figs.length && !sims.length) {
+        visualList.innerHTML = '<div class="sp-empty">Trang này chưa có hình vẽ hoặc mô phỏng tương tác.</div>';
+        return;
+      }
+      visualList.innerHTML = "";
+      sims.forEach((simEl, idx) => {
+        const title = headingBefore(simEl) || `Mô phỏng tương tác #${idx + 1}`;
+        const card = document.createElement("div");
+        card.className = "sp-card";
+        const head = document.createElement("div");
+        head.className = "sp-card-head";
+        const lbl = document.createElement("span");
+        lbl.textContent = "🚀 Mô phỏng · " + title;
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = "sp-jump";
+        jump.textContent = "↗ Mở mô phỏng";
+        jump.addEventListener("click", () => simEl.scrollIntoView({ behavior: "smooth", block: "center" }));
+        head.append(lbl, jump);
+        const body = document.createElement("div");
+        body.className = "sp-card-body";
+        body.style.fontSize = "0.82rem";
+        body.style.color = "var(--text-muted)";
+        body.textContent = "Bấm nút phía trên để cuộn khung trái tới mô phỏng Canvas tương tác của bài học này.";
+        card.append(head, body);
+        visualList.appendChild(card);
+      });
+      figs.forEach((fig) => {
+        const cap = fig.querySelector("figcaption")?.textContent.trim() || headingBefore(fig) || "Hình / Bảng";
+        const isImg = !!fig.querySelector("img");
+        const card = document.createElement("div");
+        card.className = "sp-card";
+        const head = document.createElement("div");
+        head.className = "sp-card-head";
+        const lbl = document.createElement("span");
+        lbl.textContent = (isImg ? "🖼 " : "📊 ") + cap;
+        lbl.title = cap;
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.className = "sp-jump";
+        jump.textContent = "↗ Xem trong bài";
+        jump.addEventListener("click", () => fig.scrollIntoView({ behavior: "smooth", block: "center" }));
+        head.append(lbl, jump);
+        const body = document.createElement("div");
+        body.className = "sp-card-body";
+        const clone = fig.cloneNode(true);
+        body.appendChild(clone);
+        card.append(head, body);
+        visualList.appendChild(card);
+      });
+    }
+
+    // ---- TAB 3: Parallel Document Iframe ----
+    const pageSelect = document.getElementById("spPageSelect");
+    const openFull = document.getElementById("spOpenFull");
+    const spIframe = document.getElementById("spIframe");
+    let parallelLoaded = false;
+
+    function toEmbedUrl(rawTarget) {
+      const parts = String(rawTarget || "plA_congthuc.html").split("#");
+      const base = parts[0];
+      const hash = parts[1] ? "#" + parts[1] : "";
+      const sep = base.includes("?") ? "&" : "?";
+      return `${base}${sep}embed=1${hash}`;
+    }
+
+    function loadParallel(rawTarget) {
+      const target = rawTarget || COMPANION_MAP[uid] || "plA_congthuc.html#a-0-ky-hieu";
+      if (spIframe) spIframe.src = toEmbedUrl(target);
+      if (openFull) openFull.href = target;
+      if (pageSelect) {
+        const match = Array.from(pageSelect.options).find((o) => o.value === target)
+          || Array.from(pageSelect.options).find((o) => o.value.split("#")[0] === target.split("#")[0]);
+        if (match) pageSelect.value = match.value;
+      }
+      parallelLoaded = true;
+    }
+
+    pageSelect?.addEventListener("change", () => loadParallel(pageSelect.value));
+    pane.querySelectorAll(".sp-pill[data-sp-src]").forEach((btn) => {
+      btn.addEventListener("click", () => loadParallel(btn.dataset.spSrc));
+    });
+
+    // ---- TAB 4: Per-unit Lecture Notes & Page Highlights ----
+    const noteArea = document.getElementById("spNoteArea");
+    const noteStatus = document.getElementById("spNoteStatus");
+    const btnCopyNote = document.getElementById("spCopyNote");
+    const pageHlList = document.getElementById("spPageHlList");
+
+    function renderSplitNotes() {
+      if (noteArea) {
+        const notes = loadJson(NOTES_KEY, {});
+        const entry = notes && notes[uid];
+        const nextVal = entry && typeof entry.text === "string" ? entry.text : "";
+        if (document.activeElement !== noteArea) noteArea.value = nextVal;
+      }
+      if (pageHlList) {
+        const allHl = loadJson(HIGHLIGHTS_KEY, []);
+        const mine = (Array.isArray(allHl) ? allHl : []).filter((h) => h.uid === uid);
+        if (!mine.length) {
+          pageHlList.innerHTML = '<li style="font-size:0.82rem;color:var(--text-muted);list-style:none;">Chưa có highlight nào trên trang này. Bôi đen đoạn chữ bên trái để đánh dấu!</li>';
+        } else {
+          pageHlList.innerHTML = mine
+            .slice()
+            .reverse()
+            .map((h) => {
+              const snippet = h.text.length > 90 ? h.text.slice(0, 90) + "…" : h.text;
+              const noteHtml = h.note ? `<div class="hl-meta">📝 ${escapeHtml(h.note)}</div>` : "";
+              return (
+                `<li class="hl-item c-${h.color}" data-hl-jump="${escapeHtml(h.id)}" style="cursor:pointer;">` +
+                `  <div style="flex:1;min-width:0;">` +
+                `    <div class="hl-quote">“${escapeHtml(snippet)}”</div>${noteHtml}` +
+                `  </div>` +
+                `</li>`
+              );
+            })
+            .join("");
+          pageHlList.querySelectorAll("[data-hl-jump]").forEach((li) => {
+            li.addEventListener("click", () => {
+              const target = document.querySelector(`mark.user-hl[data-hl-id="${CSS.escape(li.dataset.hlJump)}"]`);
+              if (target) {
+                target.scrollIntoView({ behavior: "smooth", block: "center" });
+                target.classList.add("hl-flash");
+                setTimeout(() => target.classList.remove("hl-flash"), 1400);
+              }
+            });
+          });
+        }
+      }
+    }
+    window.EE301_refreshSplitNotes = renderSplitNotes;
+
+    if (noteArea) {
+      let noteTimer = null;
+      noteArea.addEventListener("input", () => {
+        if (noteStatus) noteStatus.textContent = "Đang lưu...";
+        if (noteTimer) clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => {
+          const notes = loadJson(NOTES_KEY, {});
+          notes[uid] = { text: noteArea.value, updatedAt: new Date().toISOString() };
+          saveJson(NOTES_KEY, notes);
+          if (noteStatus) noteStatus.textContent = "✓ Đã lưu tự động";
+        }, 250);
+      });
+    }
+    btnCopyNote?.addEventListener("click", async () => {
+      if (!noteArea) return;
+      try {
+        await navigator.clipboard.writeText(noteArea.value);
+        if (noteStatus) noteStatus.textContent = "✓ Đã copy";
+      } catch {
+        noteArea.select();
+        document.execCommand("copy");
+        if (noteStatus) noteStatus.textContent = "✓ Đã copy";
+      }
+    });
+
+    // ---- Tab Switching ----
+    const tabBtns = Array.from(pane.querySelectorAll(".split-tab[data-sp-tab]"));
+    function activateTab(tabId) {
+      tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.spTab === tabId));
+      pane.querySelectorAll(".split-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === "spPanel-" + tabId);
+      });
+      try { localStorage.setItem(SPLIT_TAB_KEY, tabId); } catch {}
+      if (tabId === "formulas") buildFormulas();
+      if (tabId === "visuals") buildVisuals();
+      if (tabId === "parallel" && !parallelLoaded) loadParallel(COMPANION_MAP[uid]);
+      if (tabId === "notes") renderSplitNotes();
+    }
+
+    tabBtns.forEach((b) => b.addEventListener("click", () => activateTab(b.dataset.spTab)));
+
+    const savedTab = (() => { try { return localStorage.getItem(SPLIT_TAB_KEY); } catch { return null; } })();
+    const defaultTab = LAB_IDS.has(uid) || uid.startsWith("pl") || uid === "mo_dau" ? "parallel" : "formulas";
+    const validTabs = new Set(["formulas", "visuals", "parallel", "notes"]);
+    activateTab(validTabs.has(savedTab) ? savedTab : defaultTab);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    if (IS_EMBED) {
+      document.body.classList.add("embed-mode");
+      window.addEventListener("storage", (e) => {
+        if (e.key === THEME_KEY && e.newValue) applyTheme(e.newValue);
+        if (e.key === FONT_KEY && e.newValue) applyFont(parseFloat(e.newValue));
+      });
+    }
     const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY) || "light"; } catch { return "light"; } })();
     applyTheme(savedTheme);
     const savedFont = parseFloat((() => { try { return localStorage.getItem(FONT_KEY) || "16.5"; } catch { return "16.5"; } })());
@@ -989,6 +1399,7 @@
 
     initReadingTracker();
     initHighlighter();
+    initSplitPane();
 
     // Auto-open collapsible <details> sections when jumping via hash links
     function openHashTarget() {

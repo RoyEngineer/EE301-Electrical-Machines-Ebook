@@ -26,6 +26,7 @@
         <a class="topbar-room-seg" href="../chapters/ly_thuyet.html" title="Phòng Lý thuyết (7 chương + 4 phụ lục)">📚 Lý thuyết</a>
         <a class="topbar-room-seg lab-seg active" href="../chapters/phong_lab.html" title="Phòng Lab (7 bài thực hành + Lab ảo)">🔬 Phòng Lab</a>
       </div>
+      <button class="btn" id="btnSplitPane" type="button" title="Bật/tắt 2 khung cuộn độc lập (Trợ lý học tập bên phải)">◫ 2 cột</button>
       <button class="btn" id="btnHighlights" type="button" title="Highlight &amp; Ghi chú đã lưu">🖍 <span class="bm-badge" id="hlBadge">0</span></button>
       <button class="btn" id="btnBookmarks" type="button" title="Bookmark &amp; Tiến độ học tập">🔖 <span class="bm-badge" id="bmBadge">0</span></button>
       <button class="btn active" id="btnKw" type="button" title="Bật/tắt tô màu từ khóa tiếng Anh">EN</button>
@@ -155,5 +156,82 @@
       <div class="chapter-credit"><img class="credit-logo" src="../assets/images/eiu_logo.png" alt="EIU" /><img class="credit-logo-roy" src="../assets/images/roy_logo.png" alt="RoyEngineering" /><span><strong>EIU</strong> — Tài liệu hỗ trợ học qua môn <strong>EE 301</strong>, tổng hợp từ tài liệu biên soạn của <strong>thầy Cao Thanh Việt</strong> (GV tại Eastern International University) · Thực hiện bởi <strong>RoyEngineering</strong>.</span></div>
     </article>
   </main>
+  <div class="split-resizer" id="splitResizer" title="Kéo để chỉnh độ rộng cột phải"></div>
+  <aside class="split-pane" id="splitPane" aria-label="Bảng trợ lý học tập cuộn độc lập">
+    <div class="split-header">
+      <div class="split-tabs" role="tablist">
+        <button class="split-tab active" type="button" data-sp-tab="formulas" role="tab">📐 Công thức</button>
+        <button class="split-tab" type="button" data-sp-tab="visuals" role="tab">🖼 Hình vẽ</button>
+        <button class="split-tab" type="button" data-sp-tab="parallel" role="tab">📄 Song song</button>
+        <button class="split-tab" type="button" data-sp-tab="notes" role="tab">📝 Ghi chú</button>
+      </div>
+      <button class="btn split-close" id="btnCloseSplit" type="button" title="Thu gọn cột phải">✕</button>
+    </div>
+
+    <div class="split-panel active" id="spPanel-formulas" role="tabpanel">
+      <div class="sp-toolbar">
+        <div class="sp-seg">
+          <button type="button" class="active" id="spFormulaModePage">Bài này</button>
+          <button type="button" id="spFormulaModeAll">Toàn môn (56 ký hiệu)</button>
+        </div>
+        <input class="sp-filter" id="spFormulaFilter" type="search" placeholder="Lọc công thức / ký hiệu trong bài..." />
+      </div>
+      <div id="spFormulaList"></div>
+      <div class="sp-all-formulas" id="spAllFormulasWrap">
+        <iframe id="spAllFormulasIframe" title="Bảng tra cứu toàn môn — Phụ lục A"></iframe>
+      </div>
+    </div>
+
+    <div class="split-panel" id="spPanel-visuals" role="tabpanel">
+      <div id="spVisualList"></div>
+    </div>
+
+    <div class="split-panel split-panel-iframe" id="spPanel-parallel" role="tabpanel">
+      <div class="split-iframe-bar">
+        <div class="split-select-row">
+          <select id="spPageSelect" aria-label="Chọn tài liệu mở song song">
+            <optgroup label="Phụ lục &amp; Công cụ tra cứu">
+              <option value="plA_congthuc.html#a-0-ky-hieu">Bảng 56 ký hiệu &amp; Công thức (Phụ lục A)</option>
+              <option value="plB_baitap.html">18 bài tập ôn thi có lời giải (Phụ lục B)</option>
+              <option value="plC_sosanh.html">Bảng so sánh nhanh (Phụ lục C)</option>
+              <option value="plD_thuatngu.html">Thuật ngữ cốt lõi (Phụ lục D)</option>
+              <option value="glossary.html">Từ điển Anh–Việt (177 thuật ngữ)</option>
+              <option value="roadmap.html">Lộ trình &amp; Công thức</option>
+              <option value="quiz.html">Trắc nghiệm 120 câu</option>
+              <option value="vlab.html">Phòng Lab ảo (7 bài mô phỏng)</option>
+            </optgroup>
+            <optgroup label="Phòng Lý thuyết (15 bài)">
+              <option value="mo_dau.html">Tổng quan môn học &amp; Rubric đánh giá</option><option value="c01.html">Chương 1. Nhập môn Máy điện &amp; Khí cụ điện</option><option value="c02a.html">Chương 2 (Phần 1). Máy biến áp 1 pha &amp; Mạch tương đương</option><option value="c02b.html">Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu &amp; MBA 3 pha</option><option value="c03a.html">Chương 3 (Phần 1). Cấu tạo &amp; Động cơ Một chiều (DC)</option><option value="c03b.html">Chương 3 (Phần 2). Máy phát DC, Tổn hao &amp; Hiệu suất</option><option value="c04a.html">Chương 4 (Phần 1). Nhập môn AC &amp; Nguyên lý KĐB 3 pha</option><option value="c04b.html">Chương 4 (Phần 2). Mô-men, Khởi động &amp; Điều chỉnh tốc độ KĐB</option><option value="c05.html">Chương 5. Máy điện Đồng bộ (Synchronous Machines)</option><option value="c06.html">Chương 6. Động cơ Cảm ứng 1 pha &amp; Động cơ Vạn năng</option><option value="c07.html">Chương 7. Khí cụ điện Đóng cắt, Bảo vệ &amp; Mạch khởi động</option><option value="plA_congthuc.html">Phụ lục A. Hệ thống Công thức EE 301</option><option value="plB_baitap.html">Phụ lục B. Tuyển tập Bài tập &amp; Đề ôn thi có Lời giải</option><option value="plC_sosanh.html">Phụ lục C. Bảng So sánh Nhanh &amp; Chẩn đoán lỗi Lab</option><option value="plD_thuatngu.html">Phụ lục D. Thuật ngữ Anh–Việt Chuyên ngành</option>
+            </optgroup>
+            <optgroup label="Phòng Lab (8 bài)">
+              <option value="lab00_thiet_bi.html">Thiết bị phòng Lab 0.3 kW &amp; ActiveServo</option><option value="lab01_mba.html">Bài TN 1. Máy biến áp 1 pha &amp; 3 pha</option><option value="lab02_dc.html">Bài TN 2. Máy điện Một chiều (DC)</option><option value="lab03_1pha.html">Bài TN 3. Động cơ Xoay chiều 1 pha</option><option value="lab04_kdb1.html">Bài TN 4. Động cơ KĐB 3 pha (Phần 1)</option><option value="lab05_kdb2.html">Bài TN 5. Động cơ KĐB 3 pha (Phần 2)</option><option value="lab06_db.html">Bài TN 6. Máy điện Đồng bộ 3 pha</option><option value="lab07_khicu.html">Bài TN 7. Khí cụ điện Bảo vệ Động cơ</option>
+            </optgroup>
+          </select>
+          <a class="btn" id="spOpenFull" href="plA_congthuc.html" target="_blank" rel="noopener" title="Mở toàn màn hình ở tab mới">↗ Mở tab</a>
+        </div>
+        <div class="sp-quick-pills">
+          <button class="sp-pill" type="button" data-sp-src="plA_congthuc.html#a-0-ky-hieu">📐 Công thức</button>
+          <button class="sp-pill" type="button" data-sp-src="plB_baitap.html">✏️ Bài tập</button>
+          <button class="sp-pill" type="button" data-sp-src="glossary.html">📖 Từ điển</button>
+          <button class="sp-pill" type="button" data-sp-src="vlab.html">⚡ Lab ảo</button>
+        </div>
+      </div>
+      <iframe class="split-iframe" id="spIframe" title="Tài liệu đọc song song"></iframe>
+    </div>
+
+    <div class="split-panel" id="spPanel-notes" role="tabpanel">
+      <div class="sp-note-head">
+        <h4>📝 Ghi chú bài giảng</h4>
+        <span class="sp-note-status" id="spNoteStatus"></span>
+      </div>
+      <textarea class="sp-note-area" id="spNoteArea" placeholder="Ghi nhanh ý thầy giảng, mẹo giải bài hoặc chỗ cần hỏi lại trên lớp... (tự động lưu theo từng bài)"></textarea>
+      <div class="sp-note-actions">
+        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ trong trình duyệt</span>
+        <button class="btn" id="spCopyNote" type="button">📋 Copy ghi chú</button>
+      </div>
+      <div class="sp-hl-heading">🖍 Highlight của trang này</div>
+      <ul class="hl-list" id="spPageHlList"></ul>
+    </div>
+  </aside>
 </body>
 </html>
