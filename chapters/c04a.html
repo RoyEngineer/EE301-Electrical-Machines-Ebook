@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 2 · Chương 4A</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~9 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~11 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -151,6 +151,19 @@
     \[f_r = s\, f, \qquad E_r = s\, E_{r0}, \qquad X_r = s\, X_{r0}\]
   </li>
 </ul>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Từ trường quay &amp; Độ trượt)</div>
+  <ul>
+    <li>\(n_s,\, \omega_s\): Tốc độ đồng bộ (\(\text{rpm}\)) &amp; tốc độ góc đồng bộ (\(\text{rad/s}\))</li>
+    <li>\(f,\, P\): Tần số nguồn stator (\(\text{Hz}\)) &amp; tổng số cực từ (2, 4, 6, 8...)</li>
+    <li>\(i_A, i_B, i_C\): Dòng tức thời 3 pha (\(\text{A}\)); \(I_m\): biên độ dòng (\(\text{A}\))</li>
+    <li>\(B_m,\, B_{\text{net}}\): Biên độ từ cảm pha &amp; từ cảm tổng hợp quay (\(\text{T}\))</li>
+    <li>\(s\): Hệ số trượt — <em>slip</em> (không thứ nguyên hoặc \(\%\))</li>
+    <li>\(n_m,\, n_{\text{slip}}\): Tốc độ rotor &amp; tốc độ trượt \(n_s - n_m\) (\(\text{rpm}\))</li>
+    <li>\(f_r\): Tần số dòng điện cảm ứng trên rotor (\(\text{Hz}\))</li>
+    <li>\(E_{r0}/E_{BR},\, X_{r0}/X_{BR}\): Sđđ (\(\text{V}\)) &amp; cảm kháng rotor lúc kẹt (\(s=1\))</li>
+  </ul>
+</div>
 
 
 
@@ -193,6 +206,25 @@
 <div class="math-block">\[P_{AG} = P_{\text{in}} - P_{SCL} - P_{\text{core}} = 3 I_2^2 \frac{R_2}{s}\]</div>
 <div class="math-block">\[P_{RCL} = s\, P_{AG}, \qquad P_{\text{conv}} = (1 - s)\, P_{AG}, \qquad P_{\text{out}} = P_{\text{conv}} - P_{\text{mech}} - P_{\text{misc}}\]</div>
 <div class="math-block">\[\tau_{\text{ind}} = \frac{P_{\text{conv}}}{\omega_m} = \frac{P_{AG}}{\omega_s}, \qquad \tau_{\text{load}} = \frac{P_{\text{out}}}{\omega_m}\]</div>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Mạch tương đương &amp; Công suất KĐB 3 pha)</div>
+  <ul>
+    <li>\(R_r,\, L_r,\, Z_r,\, I_r\): Điện trở (\(\Omega\)), tự cảm (\(\text{H}\)), tổng trở (\(\Omega\)), dòng rotor (\(\text{A}\))</li>
+    <li>\(\theta_r,\, \text{PF}_r\): Góc pha &amp; hệ số công suất mạch rotor</li>
+    <li>\(W_1,\, k_{dq1}\): Số vòng dây pha &amp; hệ số dây quấn stator</li>
+    <li>\(R_1,\, X_1\): Điện trở &amp; điện kháng tản stator (\(\Omega\))</li>
+    <li>\(R_2,\, X_2\): Điện trở &amp; điện kháng rotor quy đổi stator (\(\Omega\))</li>
+    <li>\(R_C,\, X_M\): Điện trở tổn hao lõi &amp; điện kháng từ hóa khe hở (\(\Omega\))</li>
+    <li>\(V_L,\, I_L,\, V_\phi\): Áp dây (\(\text{V}\)), dòng dây (\(\text{A}\)) &amp; áp pha (\(\text{V}\))</li>
+    <li>\(I_1,\, I_2\): Dòng stator &amp; dòng rotor quy đổi stator (\(\text{A}\))</li>
+    <li>\(P_{\text{in}},\, P_{SCL}\): Công suất điện vào &amp; tổn hao đồng stator (\(\text{W}\))</li>
+    <li>\(P_{\text{core}},\, P_{AG}\): Tổn hao lõi &amp; công suất khe hở không khí (\(\text{W}\))</li>
+    <li>\(P_{RCL},\, P_{\text{conv}}\): Tổn hao đồng rotor &amp; công suất cơ chuyển đổi (\(\text{W}\))</li>
+    <li>\(P_{\text{mech}},\, P_{\text{misc}}\): Tổn hao cơ ma sát/gió &amp; tổn hao phụ (\(\text{W}\))</li>
+    <li>\(P_{\text{out}},\, \omega_m\): Công suất hữu ích trục (\(\text{W}\)) &amp; tốc độ góc rotor (\(\text{rad/s}\))</li>
+    <li>\(\tau_{\text{ind}},\, \tau_{\text{load}}\): Mô-men điện từ &amp; mô-men tải đầu trục (\(\text{N·m}\))</li>
+  </ul>
+</div>
 
 <div class="callout-box callout-ghinho">
   <div class="callout-title">💡 TỶ LỆ VÀNG TRONG ĐỘNG CƠ KĐB 3 PHA</div>

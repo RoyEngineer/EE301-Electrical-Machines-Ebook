@@ -3045,3 +3045,38 @@ body.theme-dark .vgb-stage { color: #2dd4bf; }
 @media print {
   .tsim-controls { display: none !important; }
 }
+
+/* Physical Symbol & SI-Unit Legend Blocks */
+.symbol-legend {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0 18px;
+  font-size: 0.88rem;
+}
+.symbol-legend-title {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+.symbol-legend ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 18px;
+  margin: 0;
+  padding-left: 18px;
+}
+.symbol-legend li {
+  line-height: 1.5;
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .symbol-legend ul {
+    grid-template-columns: 1fr;
+  }
+}

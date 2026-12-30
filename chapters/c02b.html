@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 1 · Chương 2B</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~18 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~19 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -134,6 +134,21 @@
 <p><strong>Công thức tính nhanh độ điều chỉnh điện áp gần đúng:</strong></p>
 <div class="math-block">\[\text{VR}\% \approx \beta\left(u_{nr}\%\cos\varphi \pm u_{nx}\%\sin\varphi\right)\]</div>
 <p><em>(Dấu <strong>\(+\)</strong> cho tải cảm kháng / trễ pha; dấu <strong>\(-\)</strong> cho tải dung kháng / sớm pha — từ đây thấy ngay vì sao khi tải dung đủ lớn, số hạng \(u_{nx}\%\sin\varphi &gt; u_{nr}\%\cos\varphi\) khiến \(\text{VR}\% &lt; 0\), tức điện áp thứ cấp lúc mang tải lại cao hơn lúc không tải!).</em></p>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (VR%, Hiệu suất &amp; Hệ Per-Unit)</div>
+  <ul>
+    <li>Chỉ số \(\text{nl}\) / \(\text{fl}\): Không tải (<em>no-load</em>) / Đầy tải (<em>full-load</em>)</li>
+    <li>\(\text{VR}\%\): Độ điều chỉnh điện áp (\(\%\))</li>
+    <li>\(\eta\): Hiệu suất năng lượng (\(\%\))</li>
+    <li>\(\varphi,\, \cos\varphi\): Góc lệch pha áp–dòng tải (\({}^\circ\)/rad) &amp; hệ số công suất (PF)</li>
+    <li>\(\beta = S/S_{\text{đm}}\): Hệ số mang tải (không thứ nguyên)</li>
+    <li>\(\beta_{\max}\): Hệ số tải tại hiệu suất cực đại</li>
+    <li>\(P_{\text{core}},\, P_{\text{cu,fl}}\): Tổn hao lõi thép &amp; tổn hao đồng đầy tải (\(\text{W}\))</li>
+    <li>Chỉ số \(\text{base}\) / \(\text{pu}\): Giá trị cơ bản / Hệ đơn vị tương đối (<em>per-unit</em>)</li>
+    <li>\(u_n\%\): Điện áp ngắn mạch phần trăm tổng (\(\%\))</li>
+    <li>\(u_{nr}\%,\, u_{nx}\%\): Thành phần tác dụng &amp; phản kháng của \(u_n\%\) (\(\%\))</li>
+  </ul>
+</div>
 
 
 
@@ -180,6 +195,15 @@
 
 <div class="math-block">\[\text{OC Test:}\quad \cos\varphi_{oc} = \frac{P_{oc}}{V_{oc} I_{oc}},\quad I_c = I_{oc}\cos\varphi_{oc},\quad I_m = I_{oc}\sin\varphi_{oc},\quad R_c = \frac{V_{oc}}{I_c},\quad X_m = \frac{V_{oc}}{I_m}\]</div>
 <div class="math-block">\[\text{SC Test:}\quad |Z_{eq}| = \frac{V_{sc}}{I_{sc}},\quad R_{eq} = \frac{P_{sc}}{I_{sc}^2},\quad X_{eq} = \sqrt{Z_{eq}^2 - R_{eq}^2}\]</div>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Thí nghiệm OC &amp; SC)</div>
+  <ul>
+    <li>\(V_{oc},\, I_{oc},\, P_{oc}\): Điện áp (\(\text{V}\)), dòng (\(\text{A}\)), công suất (\(\text{W}\)) đo hở mạch (OC)</li>
+    <li>\(\cos\varphi_{oc}\): Hệ số công suất không tải (không thứ nguyên)</li>
+    <li>\(V_{sc},\, I_{sc},\, P_{sc}\): Điện áp (\(\text{V}\)), dòng (\(\text{A}\)), công suất (\(\text{W}\)) đo ngắn mạch (SC)</li>
+    <li>\(|Z_{eq}|,\, R_{eq},\, X_{eq}\): Tổng trở, điện trở &amp; điện kháng tương đương (\(\Omega\))</li>
+  </ul>
+</div>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch02_oc_sc_tests.svg" loading="lazy" alt="Hình 2.5. Sơ đồ thí nghiệm không tải (OC Test phía LV) và ngắn mạch (SC Test phía HV)" /><figcaption>Hình 2.5. Sơ đồ thí nghiệm không tải (OC Test phía LV) và ngắn mạch (SC Test phía HV)</figcaption></figure>
 
@@ -191,7 +215,19 @@
   <li><strong>Phân tích định lượng công suất truyền tải &amp; lượng đồng tiết kiệm (Slide Ch.2, tr.44–48):</strong>
     Gọi \(N_{SE}\) là số vòng cuộn nối tiếp, \(N_C\) là số vòng cuộn chung, \(V_H = V_{SE} + V_C\), \(V_L = V_C\) và tỷ số biến áp tự ngẫu \(a_{\text{auto}} = V_H / V_L &gt; 1\). Công suất biểu kiến ở chế độ tự ngẫu \(S_{IO}\) lớn hơn công suất chế độ 2 dây quấn \(S_W\):
     \[\frac{S_{IO}}{S_W} = \frac{N_{SE} + N_C}{N_{SE}} = \frac{a_{\text{auto}}}{a_{\text{auto}} - 1}, \qquad P_{\text{dẫn điện}} = \frac{S_{IO}}{a_{\text{auto}}}, \qquad P_{\text{cảm ứng}} = S_{IO}\left(1 - \frac{1}{a_{\text{auto}}}\right)\]
-    Khi \(V_H\) và \(V_L\) gần nhau (ví dụ \(a_{\text{auto}} = 1.25\)), đa số công suất truyền trực tiếp qua dây dẫn nên MBA tự ngẫu có thể tăng công suất định mức lên <strong>5 lần</strong> với cùng khối lượng đồng và lõi thép! (Tỷ lệ lượng đồng tiết kiệm xấp xỉ \(1/a_{\text{auto}}\)).</li>
+    Khi \(V_H\) và \(V_L\) gần nhau (ví dụ \(a_{\text{auto}} = 1.25\)), đa số công suất truyền trực tiếp qua dây dẫn nên MBA tự ngẫu có thể tăng công suất định mức lên <strong>5 lần</strong> với cùng khối lượng đồng và lõi thép! (Tỷ lệ lượng đồng tiết kiệm xấp xỉ \(1/a_{\text{auto}}\)).
+    <div class="symbol-legend">
+      <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (MBA Tự ngẫu)</div>
+      <ul>
+        <li>\(N_{SE},\, V_{SE},\, I_{SE}\): Số vòng, áp (\(\text{V}\)), dòng (\(\text{A}\)) cuộn nối tiếp (<em>Series</em>)</li>
+        <li>\(N_C,\, V_C,\, I_C\): Số vòng, áp (\(\text{V}\)), dòng (\(\text{A}\)) cuộn chung (<em>Common</em>)</li>
+        <li>\(V_H,\, V_L\): Điện áp phía cao áp &amp; hạ áp (\(\text{V}\))</li>
+        <li>\(a_{\text{auto}} = V_H/V_L\): Tỷ số biến áp tự ngẫu (&gt; 1)</li>
+        <li>\(S_{IO},\, S_W\): Công suất định mức tự ngẫu vs 2 dây quấn (\(\text{VA}\))</li>
+        <li>\(P_{\text{dẫn điện}},\, P_{\text{cảm ứng}}\): Phần công suất truyền dẫn điện vs cảm ứng từ (\(\text{VA}\))</li>
+      </ul>
+    </div>
+  </li>
   <li><strong>Bốn nhóm ứng dụng thực tế (Slide Ch.2, tr.49):</strong> (1) <em>Truyền tải &amp; phân phối:</em> liên kết các lưới cao áp gần nhau (ví dụ 220/110 kV hoặc 500/220 kV); (2) <em>Đường dây phân phối nông thôn dài:</em> ổn áp tự động theo nấc (tap-changing voltage regulator); (3) <em>Âm thanh / điện tử:</em> phối hợp trở kháng loa; (4) <em>Biến áp điều chỉnh vô cấp (Variac):</em> cung cấp nguồn xoay chiều chỉnh liên tục từ 0 đến \(110\%\,U_{\text{đm}}\) trong phòng thí nghiệm.</li>
 </ul>
 
@@ -216,6 +252,13 @@
   <li>Đấu <strong>Sao (Y):</strong> \(V_L = \sqrt{3}\, V_P\), \(I_L = I_P\).</li>
   <li>Đấu <strong>Tam giác (Δ):</strong> \(V_L = V_P\), \(I_L = \sqrt{3}\, I_P\).</li>
 </ul>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Hệ thống 3 pha)</div>
+  <ul>
+    <li>\(V_L,\, I_L\): Điện áp dây (\(\text{V}\)) &amp; dòng điện dây (<em>Line</em>, \(\text{A}\))</li>
+    <li>\(V_P,\, I_P\): Điện áp pha (\(\text{V}\)) &amp; dòng điện pha (<em>Phase</em>, \(\text{A}\))</li>
+  </ul>
+</div>
 <figure class="ebook-figure"><img src="../assets/images/svg/ch02_3phase_vector.svg" loading="lazy" alt="Hình 2.7. Xác định tổ đấu dây MBA 3 pha theo phương pháp kim đồng hồ (Yy0, Yd5, Yy6, Dyn11)" /><figcaption>Hình 2.7. Xác định tổ đấu dây MBA 3 pha theo phương pháp kim đồng hồ (Yy0, Yd5, Yy6, Dyn11)</figcaption></figure>
 
 <p><strong>Quy ước kim đồng hồ:</strong> Véc-tơ điện áp dây sơ cấp \(V_{AB}\) luôn đặt chỉ <strong>12 giờ</strong> (kim phút). Véc-tơ điện áp dây thứ cấp \(V_{ab}\) (kim giờ) chỉ số mấy thì đó là chỉ số tổ đấu dây (ví dụ <strong>Dyn11</strong> có \(V_{ab}\) trễ 330°, tức sớm 30° so với \(V_{AB}\); <strong>Yy0</strong> cùng pha 0°; <strong>Yd5</strong> lệch 150°).</p>

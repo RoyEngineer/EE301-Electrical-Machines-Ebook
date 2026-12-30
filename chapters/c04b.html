@@ -132,6 +132,17 @@
 
 <p><strong>Phương pháp tính trực tiếp (Direct Method — Slide Ch.4B, tr.33–36):</strong> Khi không dùng Thevenin, ta gộp nhánh song song từ hóa với rotor thành tổng trở tương đương \(R_{eq} + jX_{eq}\):</p>
 <div class="math-block">\[R_{eq} + jX_{eq} = \left(\frac{R'_2}{s} + jX'_2\right) \parallel jX_M, \qquad I_1 = \frac{U_{1p}}{Z_T}, \qquad I_2 = I_1 \frac{Z_{eq}}{Z_2}, \qquad s_{\tau\max} \approx \frac{R_2}{X_2}\; (\text{khi } R_{eq}, X_{eq}\text{ nhỏ})\]</div>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Thevenin, Kloss &amp; Direct Method)</div>
+  <ul>
+    <li>\(V_{TH},\, R_{TH},\, X_{TH}\): Nguồn áp (\(\text{V}\)), điện trở &amp; điện kháng Thevenin (\(\Omega\))</li>
+    <li>\(s_{\max},\, s_{\tau\max}\): Hệ số trượt tới hạn tại điểm \(T_{\max}\)</li>
+    <li>\(\tau_{\max},\, \tau_{\text{st}},\, \tau_{\text{đm}}\): Mô-men cực đại, khởi động (\(s=1\)) &amp; định mức (\(\text{N·m}\))</li>
+    <li>\(k_m\): Hệ số quá tải mô-men (không thứ nguyên)</li>
+    <li>\(R_{eq},\, X_{eq}\): Tổng trở song song nhánh từ hóa &amp; rotor (\(\Omega\))</li>
+    <li>\(Z_T,\, U_{1p}\): Tổng trở tổng đầu vào (\(\Omega\)) &amp; áp pha stator (\(\text{V}\))</li>
+  </ul>
+</div>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch04_torque_speed_r2.svg" loading="lazy" alt="Hình 4.4. Đặc tính cơ T(n) của động cơ KĐB 3 pha và ảnh hưởng khi tăng điện trở phụ rotor R₂" /><figcaption>Hình 4.4. Đặc tính cơ T(n) của động cơ KĐB 3 pha và ảnh hưởng khi tăng điện trở phụ rotor R₂</figcaption></figure>
 
@@ -255,6 +266,15 @@
 </figure>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch04_starters.svg" loading="lazy" alt="Hình 4.5. So sánh nhanh 4 phương pháp khởi động động cơ KĐB 3 pha (DOL, Cuộn kháng, Tự ngẫu, Y–Δ)" /><figcaption>Hình 4.5. So sánh nhanh 4 phương pháp khởi động động cơ KĐB 3 pha (DOL, Cuộn kháng, Tự ngẫu, Y–Δ)</figcaption></figure>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Khởi động &amp; Tải cơ)</div>
+  <ul>
+    <li>\(I_{\text{st}},\, \tau_{\text{st}}\): Dòng (\(\text{A}\)) &amp; mô-men (\(\text{N·m}\)) khởi động trực tiếp (DOL)</li>
+    <li>\(I'_{\text{st}},\, \tau'_{\text{st}}\): Dòng lưới &amp; mô-men sau khi giảm áp khởi động</li>
+    <li>\(k\): Tỷ số giảm điện áp khởi động (\(0 &lt; k &lt; 1\), không thứ nguyên)</li>
+    <li>\(M_c\): Mô-men cản của tải cơ trên trục (\(\text{N·m}\))</li>
+  </ul>
+</div>
 
 <p><strong>Vì sao Tự ngẫu giảm dòng lưới là \(k^2\) còn Cuộn kháng chỉ là \(k\)?</strong> Với cuộn kháng giảm áp xuống \(k U_1\), dòng động cơ giảm còn \(k I_{\text{st}}\) và <em>chính dòng này chạy thẳng từ lưới</em> (\(I'_{\text{st}} = k I_{\text{st}}\)). Ngược lại, với <strong>máy biến áp tự ngẫu</strong> tỷ số \(k &lt; 1\), dòng phía động cơ cũng là \(k I_{\text{st}}\) nhưng nhờ biến đổi dòng qua tỷ số biến áp \(I_{\text{lưới}} = k \cdot I_{\text{động cơ}}\), dòng hút từ lưới chỉ còn <strong>\(I'_{\text{st}} = k^2 I_{\text{st}}\)</strong>! Trong suốt quá trình tăng tốc (Slide Ch.4B, tr.56), dòng điện giữ ở mức cao (5–8 lần \(I_{\text{đm}}\)) và chỉ rơi nhanh về \(I_{\text{đm}}\) khi tốc độ tiệm cận \(n_{\text{đm}}\). Riêng với động cơ <strong>rotor dây quấn</strong>, có thể mắc thêm <strong>biến trở phụ nhiều cấp</strong> vào 3 vành trượt để vừa giảm dòng khởi động vừa tăng mô-men khởi động.</p>
 

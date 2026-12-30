@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 1 · Chương 1</span>
             <span class="lvl-pill lvl-basic">🟢 Cơ bản</span>
-            <span class="read-time">⏱ ~11 phút đọc · 2 hình</span>
+            <span class="read-time">⏱ ~12 phút đọc · 2 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -143,6 +143,22 @@
     Trong máy điện quay, tổng hợp các lực này trên chu vi rotor tạo ra <strong>mô-men điện từ</strong> (induced torque \(T\)).</li>
 </ol>
 
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Faraday &amp; Lorentz)</div>
+  <ul>
+    <li>\(\mathcal{E},\, e\): Suất điện động cảm ứng (\(\text{V}\))</li>
+    <li>\(N\): Số vòng dây quấn (vòng, không thứ nguyên)</li>
+    <li>\(\Phi\): Từ thông qua lõi / mặt cắt (\(\text{Wb}\) — Weber)</li>
+    <li>\(t\): Thời gian (\(\text{s}\))</li>
+    <li>\(\vec{v}\): Vận tốc chuyển động thanh dẫn (\(\text{m/s}\))</li>
+    <li>\(\vec{B}\): Mật độ từ thông / cảm ứng từ (\(\text{T}\) — Tesla)</li>
+    <li>\(\vec{l},\, d\vec{l}\): Chiều dài / phần tử thanh dẫn (\(\text{m}\))</li>
+    <li>\(I\): Cường độ dòng điện chạy trong dây dẫn (\(\text{A}\))</li>
+    <li>\(d\vec{F},\, \vec{F}\): Lực điện từ Lorentz (\(\text{N}\) — Newton)</li>
+    <li>\(T\): Mô-men điện từ trên trục quay (\(\text{N·m}\))</li>
+  </ul>
+</div>
+
 <div class="theory-sim" data-sim="em-induction"><div class="tsim-fallback">⚡ <strong>Mô phỏng tương tác:</strong> Mở phiên bản Web/HTML Ebook để tương tác trực tiếp với mô phỏng Faraday &amp; Lorentz.</div></div>
 
 <div class="callout-box callout-ghinho">
@@ -188,6 +204,23 @@
 <h2 id="1-3-dinh-luat-ampere">1.3. Định luật Ampère &amp; Sức từ động (MMF)</h2>
 <p><strong>Định luật Ampère</strong> (Ampère's Law) mô tả cách dòng điện tạo ra từ trường trong máy điện. Tích phân đường của cường độ từ trường \(\vec{H}\) dọc theo một đường cong kín bằng tổng dòng điện xuyên qua diện tích bao bởi đường cong đó:</p>
 <div class="math-block">\[\oint \vec{H} \cdot d\vec{l} = I_{\text{enclosed}} = N I = \mathcal{F} \quad (\text{MMF})\]</div>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Mạch từ &amp; Tổn hao sắt)</div>
+  <ul>
+    <li>\(\vec{H}\): Cường độ từ trường (\(\text{A/m}\))</li>
+    <li>\(I_{\text{enclosed}}\): Tổng dòng điện xuyên qua đường cong kín (\(\text{A}\))</li>
+    <li>\(\mathcal{F}\): Sức từ động — MMF (\(\text{At}\) hoặc \(\text{A·vòng}\))</li>
+    <li>\(\mathcal{R}\): Từ trở mạch từ (\(\text{At/Wb}\))</li>
+    <li>\(l_c\): Chiều dài đường sức trung bình trong lõi (\(\text{m}\))</li>
+    <li>\(A\): Tiết diện ngang lõi thép (\(\text{m}^2\))</li>
+    <li>\(\mu = \mu_r \mu_0\): Độ từ thẩm tuyệt đối (\(\text{H/m}\); \(\mu_0 = 4\pi\times 10^{-7}\text{ H/m}\), \(\mu_r\) tương đối không thứ nguyên)</li>
+    <li>\(\sigma\): Độ dẫn điện vật liệu dây dẫn (\(\text{S/m}\))</li>
+    <li>\(P_h,\, P_e\): Tổn hao từ trễ &amp; dòng điện xoáy (\(\text{W}\))</li>
+    <li>\(B_m\): Biên độ mật độ từ thông cực đại (\(\text{T}\))</li>
+    <li>\(n\): Hệ số Steinmetz (\(\approx 1.6\text{--}2.0\), không thứ nguyên)</li>
+    <li>\(d\): Chiều dày mỗi lá thép kỹ thuật điện (\(\text{m}\))</li>
+  </ul>
+</div>
 <ul>
   <li>Trong máy điện, luôn phải có <em>ít nhất một hệ thống cuộn dây mang dòng điện</em> (không thể chế tạo động cơ điện chỉ dùng toàn nam châm vĩnh cửu).</li>
   <li>Đại lượng \(\mathcal{F} = N I\) (đơn vị <strong>A·vòng</strong> hoặc <strong>At</strong>) gọi là <strong>sức từ động</strong> (magnetomotive force — MMF).</li>

@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 1 · Chương 2A</span>
             <span class="lvl-pill lvl-basic">🟢 Cơ bản</span>
-            <span class="read-time">⏱ ~12 phút đọc · 4 hình</span>
+            <span class="read-time">⏱ ~14 phút đọc · 4 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -154,6 +154,23 @@
 <h3 id="2-3b-phuong-trinh-can-bang">2.3B. Hệ phương trình cân bằng điện áp &amp; sức từ động (MMF) của MBA thực</h3>
 <p>Theo tài liệu tham khảo gốc của môn học (<code>1. Transformer-References.docx</code>), khi MBA làm việc có tải với tổng trở phức dây quấn sơ cấp \(Z_1 = r_1 + jx_1\) và thứ cấp \(Z_2 = r_2 + jx_2\):</p>
 <div class="math-block">\[\dot{U}_1 = -\dot{E}_1 + \dot{I}_1(r_1 + jx_1) = -\dot{E}_1 + \dot{I}_1 Z_1, \qquad \dot{U}_2 = \dot{E}_2 - \dot{I}_2(r_2 + jx_2) = \dot{E}_2 - \dot{I}_2 Z_2\]</div>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Suất điện động &amp; Cân bằng MBA)</div>
+  <ul>
+    <li>\(e_1,\, e_2\): Sđđ cảm ứng tức thời sơ / thứ cấp (\(\text{V}\))</li>
+    <li>\(E_1,\, E_2\): Trị hiệu dụng (RMS) của sđđ (\(\text{V}\))</li>
+    <li>\(\phi(t),\, \Phi_{\max}\): Từ thông tức thời &amp; biên độ cực đại (\(\text{Wb}\))</li>
+    <li>\(f\): Tần số điện áp nguồn xoay chiều (\(\text{Hz}\))</li>
+    <li>\(N_1,\, N_2\): Số vòng dây cuộn sơ cấp &amp; thứ cấp (vòng)</li>
+    <li>\(\dot{U},\, \dot{E},\, \dot{I}\): Ký hiệu dấu chấm = đại lượng phức (<em>phasor</em>)</li>
+    <li>\(j = \sqrt{-1}\): Đơn vị ảo (lệch pha \(+90^\circ\))</li>
+    <li>\(r_1,\, r_2\): Điện trở thuần dây quấn sơ / thứ cấp (\(\Omega\))</li>
+    <li>\(x_1,\, x_2\): Điện kháng tản sơ / thứ cấp (\(\Omega\))</li>
+    <li>\(Z_1,\, Z_2\): Tổng trở phức dây quấn (\(\Omega\))</li>
+    <li>\(\dot{I}_0\): Dòng điện không tải (\(\text{A}\))</li>
+    <li>\(\dot{I}'_2\): Dòng thứ cấp quy đổi về sơ cấp (\(\text{A}\))</li>
+  </ul>
+</div>
 <p><strong>Chứng minh phương trình cân bằng sức từ động (MMF):</strong></p>
 <ol>
   <li>Lúc <strong>không tải</strong> (\(I_2 = 0\)), từ thông chính \(\Phi_m\) trong lõi thép chỉ do sức từ động \(\dot{I}_0 N_1\) của dòng không tải tạo ra.</li>
@@ -184,6 +201,15 @@
 <div class="math-block">\[a = \frac{N_p}{N_s} = \frac{V_p}{V_s} = \frac{I_s}{I_p}\]</div>
 <p><strong>Quan hệ công suất:</strong> Công suất tác dụng, phản kháng và biểu kiến vào/ra hoàn toàn bằng nhau: \(P_{\text{in}} = P_{\text{out}}\), \(Q_{\text{in}} = Q_{\text{out}}\), \(S_{\text{in}} = S_{\text{out}}\). Tổng trở tải \(Z_L\) nhìn từ phía sơ cấp sẽ được nhân lên \(a^2\) lần:</p>
 <div class="math-block">\[Z'_L = \frac{V_p}{I_p} = \frac{a V_s}{I_s / a} = a^2 \frac{V_s}{I_s} = a^2 Z_L\]</div>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (MBA lý tưởng)</div>
+  <ul>
+    <li>Chỉ số \(p\) / \(s\): Phía sơ cấp (<em>primary</em>) / thứ cấp (<em>secondary</em>)</li>
+    <li>\(a = N_p/N_s\): Tỷ số biến áp (<em>turns ratio</em>, không thứ nguyên)</li>
+    <li>\(Z_L,\, Z'_L\): Tổng trở tải &amp; tổng trở tải quy đổi về sơ cấp (\(\Omega\))</li>
+    <li>\(P,\, Q,\, S\): Công suất tác dụng (\(\text{W}\)), phản kháng (\(\text{var}\)), biểu kiến (\(\text{VA}\))</li>
+  </ul>
+</div>
 
 <p><strong>Quy ước dấu chấm</strong> (dot convention): dùng để xác định cực tính tức thời giữa hai đầu dây quấn:</p>
 <ul>
@@ -219,6 +245,18 @@
 </ol>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch02_real_equiv.svg" loading="lazy" alt="Hình 2.3. Mạch tương đương chính xác của máy biến áp thực (R₁, X₁, Rc, Xm, X₂, R₂)" /><figcaption>Hình 2.3. Mạch tương đương chính xác của máy biến áp thực (R₁, X₁, Rc, Xm, X₂, R₂)</figcaption></figure>
+
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Mạch tương đương MBA thực)</div>
+  <ul>
+    <li>\(R_c\): Điện trở đặc trưng tổn hao lõi thép (\(\Omega\))</li>
+    <li>\(X_m\): Điện kháng từ hóa tạo từ thông chính (\(\Omega\))</li>
+    <li>\(I_c\): Thành phần dòng tác dụng tổn hao sắt từ (\(\text{A}\))</li>
+    <li>\(I_m\): Thành phần dòng phản kháng từ hóa lõi (\(\text{A}\))</li>
+    <li>\(R_{eq},\, X_{eq}\): Điện trở &amp; điện kháng tương đương gộp (\(\Omega\))</li>
+    <li>Chỉ số \(1\) / \(2\): Đại lượng quy về phía sơ cấp / thứ cấp</li>
+  </ul>
+</div>
 
 <p>Để loại bỏ khâu ghép nối từ, ta <strong>quy đổi</strong> (refer) các đại lượng sang một phía duy nhất (với \(a = N_1/N_2\)):</p>
 <figure class="ebook-figure">

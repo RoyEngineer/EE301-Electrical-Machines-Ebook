@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 3 · Chương 5</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~14 phút đọc · 4 hình</span>
+            <span class="read-time">⏱ ~15 phút đọc · 4 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             
@@ -145,6 +145,20 @@
 <div class="math-block">\[\text{Máy phát: } \vec{E}_0 = \vec{V}_\phi + \vec{I}_A R_A + j\vec{I}_d X_d + j\vec{I}_q X_q \qquad | \qquad \text{Động cơ: } \vec{V}_\phi = \vec{E}_0 + \vec{I}_A R_A + j\vec{I}_d X_d + j\vec{I}_q X_q\]</div>
 <p>Công suất tác dụng của máy đồng bộ cực lồi có thêm <strong>thành phần mô-men từ trở (reluctance torque)</strong> tỷ lệ \(\sin(2\delta)\) (tồn tại ngay cả khi \(E_A = 0\)!):</p>
 <div class="math-block">\[P_{\text{cực lồi}} = \frac{3 V_\phi E_A}{X_d}\sin\delta + \frac{3 V_\phi^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin(2\delta)\]</div>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Máy đồng bộ cực ẩn &amp; cực lồi)</div>
+  <ul>
+    <li>\(\vec{E}_A / \vec{E}_0\): Sđđ nội kích thích mỗi pha (\(\text{V}\))</li>
+    <li>\(\vec{V}_\phi / \vec{U}\): Điện áp pha đầu cực (\(\text{V}\))</li>
+    <li>\(\vec{I}_A\): Dòng điện phần ứng stator (\(\text{A}\))</li>
+    <li>\(R_A\): Điện trở tác dụng dây quấn stator (\(\Omega\))</li>
+    <li>\(X_S = X_{\text{ư}} + X_{\text{ưt}}\): Điện kháng đồng bộ (\(\Omega\))</li>
+    <li>\(Z_S = R_A + jX_S\): Tổng trở đồng bộ (\(\Omega\))</li>
+    <li>\(\vec{I}_d,\, \vec{I}_q\): Dòng dọc trục cực từ &amp; ngang trục (\(\text{A}\))</li>
+    <li>\(X_d,\, X_q\): Điện kháng dọc trục &amp; ngang trục cực lồi (\(\Omega\), \(X_d &gt; X_q\))</li>
+    <li>\(\delta\): Góc tải / góc công suất giữa \(\vec{E}_A\) và \(\vec{V}_\phi\) (\({}^\circ\)/rad)</li>
+  </ul>
+</div>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch05_sync_equiv_phasor.svg" loading="lazy" alt="Giản đồ pha máy phát đồng bộ" /><figcaption>Hình 5.2. Giản đồ pha máy phát đồng bộ với tải cảm (PF trễ), thuần trở (PF = 1) và tải dung (PF sớm)</figcaption></figure>
 
@@ -169,6 +183,19 @@
   <li><strong>Đặc tính ngoài \(U = f(I)\)</strong> (\(I_{kt} = \text{const}, n = n_s, \cos\varphi = \text{const}\)): với <em>tải cảm</em>, phản ứng phần ứng khử từ khiến \(U\) giảm mạnh (\(\text{VR} &gt; 0\)); với <em>tải trở</em>, \(U\) giảm nhẹ; với <em>tải dung</em>, phản ứng phần ứng <strong>trợ từ</strong> khiến \(U\) tăng lên (\(\text{VR} &lt; 0\)).</li>
   <li><strong>Đặc tính điều chỉnh \(I_{kt} = f(I)\)</strong> (giữ \(U = U_{\text{đm}}\)): muốn ổn định áp khi tăng tải, tải cảm phải tăng \(I_{kt}\) mạnh (gấp <strong>\(1.7\text{--}2.2\,I_{kt0}\)</strong>), tải trở tăng nhẹ, còn tải dung phải <em>giảm</em> \(I_{kt}\). (Trên thực tế nhiệm vụ này do bộ tự động điều chỉnh kích từ <strong>AVR</strong> đảm nhiệm).</li>
 </ol>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Công suất, Từ trường &amp; Đặc tính đồng bộ)</div>
+  <ul>
+    <li>\(\tau_{\text{app}},\, \tau_{\text{ind}}\): Mô-men cơ đặt vào &amp; mô-men điện từ (\(\text{N·m}\))</li>
+    <li>\(\gamma\): Góc lệch pha giữa \(\vec{E}_A\) và \(\vec{I}_A\) (\({}^\circ\)/rad)</li>
+    <li>\(\theta\): Góc lệch pha giữa \(\vec{V}_\phi\) và \(\vec{I}_A\) (\({}^\circ\)/rad)</li>
+    <li>\(P_{\text{out}},\, Q_{\text{out}}\): Công suất tác dụng (\(\text{W}\)) &amp; phản kháng (\(\text{var}\))</li>
+    <li>\(\vec{B}_R,\, \vec{B}_S,\, \vec{B}_{\text{net}}\): Cảm ứng từ rotor, stator &amp; khe hở tổng (\(\text{T}\))</li>
+    <li>\(\text{SR}\): Độ điều chỉnh tốc độ — <em>Speed Regulation</em> (\(\%\))</li>
+    <li>\(\psi\): Góc pha nội giữa \(\vec{E}_0\) và \(\vec{I}\) (\({}^\circ\)/rad)</li>
+    <li>\(I_n,\, I_{n0},\, I_{kt0},\, K_n\): Dòng ngắn mạch, dòng NM tại \(I_{kt0}\), dòng kích từ không tải định mức &amp; tỷ số ngắn mạch SCR</li>
+  </ul>
+</div>
 
 <h2 id="5-3-hoa-dong-bo">5.3. Bốn điều kiện Hòa đồng bộ (Parallel Operation)</h2>
 <p>Trước khi đóng máy cắt hòa một máy phát đồng bộ vào lưới điện lớn (hoặc chạy song song với máy phát khác), bắt buộc thỏa mãn <strong>4 điều kiện</strong>:</p>

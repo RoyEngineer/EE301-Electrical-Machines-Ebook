@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 2 · Chương 3A</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~12 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~13 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             
@@ -164,6 +164,21 @@
 </ol>
 <div class="math-block">\[E_A = \frac{P Z}{2\pi a}\,\Phi\,\omega = k_A \Phi \omega = \frac{P Z}{60 a}\,\Phi\, n\]</div>
 <div class="math-block">\[T_{\text{ind}} = k_A \Phi I_A = \frac{E_A I_A}{\omega}\]</div>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Máy điện DC)</div>
+  <ul>
+    <li>\(E_A\): Sức phản điện động phần ứng (\(\text{V}\))</li>
+    <li>\(V_T,\, U\): Điện áp đầu cực — <em>Terminal voltage</em> (\(\text{V}\))</li>
+    <li>\(I_A,\, I_L\): Dòng phần ứng &amp; dòng nguồn tổng (\(\text{A}\))</li>
+    <li>\(I_F,\, I_S\): Dòng kích từ song song/độc lập &amp; nối tiếp (\(\text{A}\))</li>
+    <li>\(R_A,\, R_F,\, R_S\): Điện trở phần ứng, kích từ song song &amp; nối tiếp (\(\Omega\))</li>
+    <li>\(P,\, Z,\, a\): Số cực từ, tổng số thanh dẫn rotor &amp; số nhánh song song</li>
+    <li>\(k_A = \frac{PZ}{2\pi a}\): Hằng số kết cấu hình học máy (không thứ nguyên)</li>
+    <li>\(k_f\): Hệ số tỷ lệ mạch từ \(\Phi = k_f I_F\) (\(\text{Wb/A}\))</li>
+    <li>\(n,\, \omega\): Tốc độ quay (\(\text{rpm}\)) &amp; tốc độ góc \(\frac{2\pi n}{60}\) (\(\text{rad/s}\))</li>
+    <li>\(T_{\text{ind}}\): Mô-men điện từ cảm ứng (\(\text{N·m}\))</li>
+  </ul>
+</div>
 <p>Từ \(V_T = E_A + I_A R_A\), ta suy ra <strong>phương trình tốc độ</strong>:</p>
 <ul>
   <li><strong>Động cơ song song / độc lập</strong> (thường \(\Phi = k_f I_F \approx \text{const}\)):
@@ -194,6 +209,18 @@
     Đặc tính cơ có dạng <strong>hypebol mềm</strong> — mô-men khởi động cực lớn khi \(\omega \to 0\), tốc độ giảm mạnh khi tăng tải nặng và vọt lên rất cao khi giảm tải.</li>
   <li><strong>Động cơ kích từ hỗn hợp:</strong> Gồm cả cuộn song song (\(R_s\)) và cuộn nối tiếp (\(R_n\)). Phân biệt <strong>mắc thuận (cumulative compound: \(\Phi = \Phi_s + \Phi_n\))</strong> — vừa có mô-men khởi động lớn vừa có tốc độ không tải hữu hạn an toàn; và <strong>mắc ngược (differential compound: \(\Phi = \Phi_s - \Phi_n\))</strong> — khi tải tăng mạnh, \(\Phi\) giảm nhanh có thể gây mất ổn định hoặc đảo chiều dòng.</li>
 </ul>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Đặc tính cơ &amp; Khởi động DC)</div>
+  <ul>
+    <li>\(M\): Mô-men điện từ trên trục (\(\text{N·m}\), đồng nghĩa \(T_{\text{ind}}\))</li>
+    <li>\(\omega_0 = U/(k_A\Phi)\): Tốc độ góc không tải lý tưởng (\(\text{rad/s}\))</li>
+    <li>\(\Delta\omega\): Độ sụt tốc độ góc khi mang tải (\(\text{rad/s}\))</li>
+    <li>\(\beta = |\Delta M/\Delta\omega|\): Độ cứng đặc tính cơ (\(\text{N·m·s/rad}\))</li>
+    <li>\(R_f,\, R_{\text{st}}\): Điện trở phụ phần ứng &amp; biến trở khởi động (\(\Omega\))</li>
+    <li>\(C\): Hệ số tỷ lệ từ thông động cơ nối tiếp \(\Phi = C I_A\) (\(\text{Wb/A}\))</li>
+    <li>\(\Phi_s,\, \Phi_n\): Từ thông cuộn kích từ song song &amp; nối tiếp (\(\text{Wb}\))</li>
+  </ul>
+</div>
 
 <p><strong>Khởi động động cơ DC:</strong> Lúc khởi động (\(n = 0\)), sức phản điện động \(E_A = 0\) nên dòng khởi động trực tiếp là \(I_{\text{st}} = U / R_A\) (vì \(R_A\) chỉ khoảng \(0.1\text{--}1\,\Omega\), \(I_{\text{st}}\) có thể gấp <strong>10–20 lần dòng định mức</strong>, gây cháy cổ góp và sụt áp nguồn!). Do đó phải mắc <strong>biến trở khởi động \(R_{\text{st}}\)</strong> nối tiếp phần ứng (đặt ở giá trị lớn nhất lúc bật nguồn, rồi giảm dần về 0 theo các cấp khi tốc độ tăng) và <strong>luôn giữ dòng kích từ ở mức định mức cực đại</strong> khi khởi động để tối đa mô-men và tránh lồng tốc.</p>
 

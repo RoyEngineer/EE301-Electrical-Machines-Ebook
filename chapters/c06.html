@@ -90,7 +90,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 3 · Chương 6</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~9 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~10 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -132,6 +132,19 @@
 <figure class="ebook-figure"><img src="../assets/images/svg/ch06_1ph_equiv_circuit.svg" loading="lazy" alt="Hình 6.1B. Mạch tương đương động cơ KĐB 1 pha ở chế độ chạy gồm hai vòng thuận–ngược nối tiếp" /><figcaption>Hình 6.1B. Mạch tương đương động cơ KĐB 1 pha ở chế độ chạy (Slide Ch.6, Fig. 44)</figcaption></figure>
 
 <div class="math-block">\[S_{\text{in}} = \vec{V}_{\text{sta}}\vec{I}_{\text{sta}}^*, \qquad P_{\text{dev}} = |I_{\text{pos}}|^2\frac{R_{\text{rot}}}{2}\frac{1 - s_{\text{pos}}}{s_{\text{pos}}} + |I_{\text{neg}}|^2\frac{R_{\text{rot}}}{2}\frac{1 - s_{\text{neg}}}{s_{\text{neg}}}\]</div>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Động cơ KĐB 1 pha)</div>
+  <ul>
+    <li>\(T_f,\, T_b,\, T_{\text{net}},\, T_{\text{st}}\): Mô-men thuận, ngược, tổng &amp; khởi động (\(\text{N·m}\))</li>
+    <li>\(s_f / s_{\text{pos}},\, s_b / s_{\text{neg}}\): Hệ số trượt thuận (\(s\)) &amp; ngược (\(2-s\))</li>
+    <li>\(B_m,\, \theta,\, \omega\): Biên độ từ cảm (\(\text{T}\)), góc không gian (\(\text{rad}\)), tần số góc \(2\pi f\) (\(\text{rad/s}\))</li>
+    <li>\(\vec{V}_{\text{sta}},\, \vec{I}_{\text{sta}},\, \vec{I}_{\text{sta}}^*\): Áp (\(\text{V}\)), dòng (\(\text{A}\)) &amp; liên hợp phức dòng stator</li>
+    <li>\(I_{\text{pos}},\, I_{\text{neg}}\): Dòng rotor nhánh thuận &amp; nhánh ngược (\(\text{A}\))</li>
+    <li>\(R_{\text{sta}}, X_{\text{sta}}, R_{\text{rot}}, X_{\text{rot}}\): Điện trở &amp; điện kháng tản stator/rotor (\(\Omega\))</li>
+    <li>\(S_{\text{in}},\, P_{\text{dev}}\): Công suất phức vào (\(\text{VA}\)) &amp; công suất cơ phát triển (\(\text{W}\))</li>
+    <li>\(I_{\text{main}},\, I_{\text{aux}},\, X_C,\, X_L\): Dòng cuộn chính/phụ (\(\text{A}\)); dung kháng \(\frac{1}{2\pi fC}\) &amp; cảm kháng \(2\pi fL\) (\(\Omega\))</li>
+  </ul>
+</div>
 <p><em>Nhận xét quan trọng:</em> Khi máy chạy ổn định ở tốc độ gần đồng bộ (\(s_{\text{pos}} \approx 0.05\)), số hạng \(s_{\text{neg}} \approx 1.95\) khiến \((1 - s_{\text{neg}}) &lt; 0\) → sinh <strong>công suất hãm âm</strong>, làm tăng tổn hao đồng rotor, giảm hiệu suất so với động cơ 3 pha và gây <strong>rung đập mô-men ở tần số \(2f\)</strong> (100 Hz với lưới 50 Hz)!</p>
 
 <p>Vì mô-men khởi động bằng 0, nếu ta xoay nhẹ rotor bằng tay theo chiều nào thì \(T_f &gt; |T_b|\) và động cơ sẽ tự tăng tốc theo đúng chiều đó. Trong thực tế, người ta tạo <strong>lệch pha từ trường</strong> ngay từ lúc khởi động bằng một <strong>cuộn phụ (auxiliary winding)</strong> hoặc <strong>vòng ngắn mạch (shading ring)</strong>.</p>
