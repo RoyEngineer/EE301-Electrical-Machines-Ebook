@@ -429,7 +429,6 @@
         '<div class="vlab-rep-header">' +
           '<div class="vlab-rep-logos">' +
             '<img src="../assets/images/eiu_logo.png" alt="EIU" style="height:52px;width:auto;" />' +
-            '<img src="../assets/images/roy_logo.png" alt="RoyEngineering" style="height:36px;width:auto;" />' +
           '</div>' +
           '<div style="text-align:right;">' +
             '<div style="font-size:0.78rem;font-weight:700;color:#0f4c81;">EASTERN INTERNATIONAL UNIVERSITY (EIU)</div>' +
@@ -455,7 +454,7 @@
         tableHtml +
         '<h3>III. Nhận xét &amp; Đánh giá kết quả</h3>' +
         '<textarea id="vrComment" rows="5" class="vlab-rep-textarea" placeholder="Nhập nhận xét, giải thích hình dạng đồ thị và trả lời câu hỏi trong báo cáo...">' + esc(rep.comment) + '</textarea>' +
-        '<div class="vlab-rep-footer">EIU — Tài liệu hỗ trợ học qua môn EE 301, tổng hợp từ tài liệu biên soạn của thầy Cao Thanh Việt · Thực hiện bởi RoyEngineering</div>' +
+        '<div class="vlab-rep-footer">EIU — Tài liệu hỗ trợ học qua môn EE 301, tổng hợp từ tài liệu biên soạn của thầy Cao Thanh Việt · Thực hiện bởi <a class="gh-author-link" href="https://github.com/RoyEngineer" target="_blank" rel="noopener">@RoyEngineer</a></div>' +
       '</section>';
 
     function persist() {

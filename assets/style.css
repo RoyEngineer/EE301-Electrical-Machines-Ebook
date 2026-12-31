@@ -1678,6 +1678,15 @@ body.theme-dark .eiu-info-card {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
 }
+.gh-author-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.gh-author-link:hover {
+  text-decoration: underline;
+}
+
 .credit-logo-roy {
   height: 28px;
   width: auto;
