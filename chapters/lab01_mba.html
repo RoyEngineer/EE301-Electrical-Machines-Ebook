@@ -33,8 +33,24 @@
       <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
       <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
       <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+      <button class="btn topbar-more-btn" id="btnTopMore" type="button" aria-label="Thêm tùy chọn" aria-expanded="false" aria-controls="topMoreMenu">⋮</button>
     </div>
   </header>
+  <div class="topbar-more-menu no-print" id="topMoreMenu" aria-label="Tùy chọn hiển thị &amp; chuyển phòng">
+    <div class="tmm-section-lbl">Hiển thị</div>
+    <div class="tmm-row">
+      <button class="btn active" type="button" data-mobile-act="kw" title="Bật/tắt từ khóa EN">EN</button>
+      <button class="btn" type="button" data-mobile-act="font-down" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" type="button" data-mobile-act="font-up" title="Tăng cỡ chữ">A+</button>
+    </div>
+    <button class="btn" type="button" data-mobile-act="theme" style="justify-content:center;">☀ Sáng</button>
+    <div class="tmm-links">
+      <a class="btn" href="../chapters/ly_thuyet.html">📚 Phòng Lý thuyết</a>
+      <a class="btn" href="../chapters/phong_lab.html">🔬 Phòng Lab</a>
+      <a class="btn" href="../chapters/vlab.html">⚡ Phòng Lab ảo</a>
+      <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+    </div>
+  </div>
   <aside class="sidebar"><a class="sidebar-brand" href="../index.html" title="Về trang chủ EE 301 · EIU"><span class="sidebar-brand-logo"><img src="../assets/images/eiu_logo.png" alt="Logo Eastern International University (EIU)" /><span class="brand-sep" style="height:32px;"></span><img class="roy-logo" src="../assets/images/roy_logo.png" alt="Logo RoyEngineering" /></span></a><div class="sidebar-room-switch" role="navigation" aria-label="Chuyển phòng học"><a class="room-sw-btn" href="../chapters/ly_thuyet.html">📚 Lý thuyết</a><a class="room-sw-btn lab active" href="../chapters/phong_lab.html">🔬 Phòng Lab</a></div><div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Lọc chương / mục..." /></div><nav class="toc-scroll"><ul class="toc-list"><li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ</span></a></li><li class="toc-unit"><a href="../chapters/vlab.html"><span>⚡ Phòng Lab ảo (7 bài)</span></a></li></ul><div class="sidebar-room-label lab">🔬 Phòng Lab (8 bài)</div><details class="toc-group" open><summary class="toc-group-summary">🧰 Chuẩn bị &amp; Thiết bị Lab 0</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="lab00"><a href="../chapters/lab00_thiet_bi.html"><span>Thiết bị phòng Lab 0.3 kW &amp; ActiveServo</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group" open><summary class="toc-group-summary">🔬 7 Bài Thí nghiệm Thực hành</summary><ul class="toc-list"><li class="toc-unit active" data-unit-id="lab01"><a href="../chapters/lab01_mba.html"><span>Bài TN 1. Máy biến áp 1 pha &amp; 3 pha</span><span class="toc-badge todo">○</span></a><ul class="toc-sub"><li class=""><a href="#l1-thiet-bi">1. Thiết bị thí nghiệm chính</a></li><li class=""><a href="#l1-thi-nghiem-1-pha">2. Nội dung thí nghiệm MBA 1 pha</a></li><li class="lvl-3"><a href="#l1-khong-tai">2.1. Khảo sát điện áp không tải &amp; Tỷ số biến áp</a></li><li class="lvl-3"><a href="#l1-dac-tinh-khong-tai">2.2. Đặc tính không tải \(I_0 = f(U_0)\) &amp; Tải R–L–C</a></li><li class="lvl-3"><a href="#l1-ton-hao-ngan-mach">2.3. Tổn hao sắt từ &amp; Thí nghiệm ngắn mạch 1 pha</a></li><li class=""><a href="#l1-3-pha">3. Thí nghiệm MBA 3 pha &amp; Tổ đấu dây</a></li></ul></li><li class="toc-unit" data-unit-id="lab02"><a href="../chapters/lab02_dc.html"><span>Bài TN 2. Máy điện Một chiều (DC)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab03"><a href="../chapters/lab03_1pha.html"><span>Bài TN 3. Động cơ Xoay chiều 1 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab04"><a href="../chapters/lab04_kdb1.html"><span>Bài TN 4. Động cơ KĐB 3 pha (Phần 1)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab05"><a href="../chapters/lab05_kdb2.html"><span>Bài TN 5. Động cơ KĐB 3 pha (Phần 2)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab06"><a href="../chapters/lab06_db.html"><span>Bài TN 6. Máy điện Đồng bộ 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab07"><a href="../chapters/lab07_khicu.html"><span>Bài TN 7. Khí cụ điện Bảo vệ Động cơ</span><span class="toc-badge todo">○</span></a></li></ul></details></nav><div class="sidebar-footer"><strong>EIU</strong> · Thầy Cao Thanh Việt · <strong>RoyEngineering</strong></div></aside>
   <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
@@ -67,6 +83,13 @@
         </div>
       </div>
       <div class="drawer-section" style="border-bottom:none;">
+        <h4>⌨ Phím tắt nhanh (Desktop)</h4>
+        <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.65;">
+          <code>/</code> Tìm kiếm · <code>Alt+S</code> Bật/tắt 2 cột<br/>
+          <code>Alt+1–4</code> Đổi tab cột phải · <code>[</code> / <code>]</code> Chương trước/sau
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
         <h4>Phòng học &amp; Công cụ tra cứu</h4>
         <div style="display:flex;flex-direction:column;gap:6px;">
           <a class="btn" href="../chapters/ly_thuyet.html">📚 Phòng Lý thuyết (15 bài)</a>
@@ -90,7 +113,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 4 · Lab 1</span>
             <span class="lvl-pill lvl-lab">🔵 Thực hành Lab</span>
-            <span class="read-time">⏱ ~6 phút đọc · 6 hình</span>
+            <span class="read-time">⏱ ~7 phút đọc · 6 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <a class="btn btn-primary" href="vlab.html#lab1">🔬 Mở phòng Lab ảo</a>
@@ -174,6 +197,20 @@
   </div>
 </div>
 
+
+<div class="callout-box callout-lienhe">
+  <div class="callout-title">🔗 CẦU NỐI LÝ THUYẾT ↔ THỰC HÀNH &amp; VẤN ĐÁP LAB 1</div>
+  <div class="callout-body">
+    <p><strong>Đối chiếu lý thuyết:</strong> <a href="c02a.html">Chương 2A (Nguyên lý MBA &amp; Mạch tương đương)</a> · <a href="c02b.html">Chương 2B (OC/SC, VR%, Hiệu suất &amp; Tổ đấu dây 3 pha)</a>.</p>
+    <div class="qa-bridge">
+      <p><strong>Câu hỏi vấn đáp 1: Tại sao khi đo ngắn mạch (SC), công suất đo được \(P_{\text{sc}}\) gần như toàn bộ là tổn hao đồng \(P_{cu}\) mà không phải tổn hao lõi?</strong><br/>
+        → Vì \(V_{\text{sc}}\) chỉ bằng 5–10% \(V_{\text{đm}}\) nên từ thông \(\Phi\) rất nhỏ, kéo theo \(P_{\text{core}} \propto V^2\) giảm 100–400 lần (bỏ qua được), trong khi dòng \(I_{\text{sc}}\) đúng bằng định mức nên \(P_{cu} = I^2 R_{eq}\) thể hiện trọn vẹn.</p>
+      <p><strong>Câu hỏi vấn đáp 2: Khi thay đổi từ tải cảm (L) sang tải dung (C) trong bảng số liệu Lab 1, vì sao \(U_2\) có thể cao hơn \(U_{20}\)?</strong><br/>
+        → Sụt áp điện kháng \(jI_2 X\) quay ngược về hướng làm tăng độ lớn điện áp thứ cấp khi dòng sớm pha (leading PF) → gây <strong>\(\text{VR}\% &lt; 0\)</strong> (hiệu ứng tăng áp tải dung / Ferranti).</p>
+    </div>
+  </div>
+</div>
+
       </div>
       <div class="chapter-nav"><a class="btn" href="lab00_thiet_bi.html">← Thiết bị phòng Lab 0.3 kW &amp; ActiveServo</a><a class="btn" href="lab02_dc.html">Bài TN 2. Máy điện Một chiều (DC) →</a></div>
       <div class="chapter-credit"><img class="credit-logo" src="../assets/images/eiu_logo.png" alt="EIU" /><img class="credit-logo-roy" src="../assets/images/roy_logo.png" alt="RoyEngineering" /><span><strong>EIU</strong> — Tài liệu hỗ trợ học qua môn <strong>EE 301</strong>, tổng hợp từ tài liệu biên soạn của <strong>thầy Cao Thanh Việt</strong> (GV tại Eastern International University) · Thực hiện bởi <strong>RoyEngineering</strong>.</span></div>
@@ -249,8 +286,11 @@
       </div>
       <textarea class="sp-note-area" id="spNoteArea" placeholder="Ghi nhanh ý thầy giảng, mẹo giải bài hoặc chỗ cần hỏi lại trên lớp... (tự động lưu theo từng bài)"></textarea>
       <div class="sp-note-actions">
-        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ trong trình duyệt</span>
-        <button class="btn" id="spCopyNote" type="button">📋 Copy ghi chú</button>
+        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn" id="spExportAllNotes" type="button" title="Tải toàn bộ ghi chú &amp; highlight các chương ra file .md">⬇ Xuất (.md)</button>
+          <button class="btn" id="spCopyNote" type="button">📋 Copy</button>
+        </div>
       </div>
       <div class="sp-hl-heading">🖍 Highlight của trang này</div>
       <ul class="hl-list" id="spPageHlList"></ul>

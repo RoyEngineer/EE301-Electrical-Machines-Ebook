@@ -33,8 +33,24 @@
       <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
       <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
       <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+      <button class="btn topbar-more-btn" id="btnTopMore" type="button" aria-label="Thêm tùy chọn" aria-expanded="false" aria-controls="topMoreMenu">⋮</button>
     </div>
   </header>
+  <div class="topbar-more-menu no-print" id="topMoreMenu" aria-label="Tùy chọn hiển thị &amp; chuyển phòng">
+    <div class="tmm-section-lbl">Hiển thị</div>
+    <div class="tmm-row">
+      <button class="btn active" type="button" data-mobile-act="kw" title="Bật/tắt từ khóa EN">EN</button>
+      <button class="btn" type="button" data-mobile-act="font-down" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" type="button" data-mobile-act="font-up" title="Tăng cỡ chữ">A+</button>
+    </div>
+    <button class="btn" type="button" data-mobile-act="theme" style="justify-content:center;">☀ Sáng</button>
+    <div class="tmm-links">
+      <a class="btn" href="../chapters/ly_thuyet.html">📚 Phòng Lý thuyết</a>
+      <a class="btn" href="../chapters/phong_lab.html">🔬 Phòng Lab</a>
+      <a class="btn" href="../chapters/vlab.html">⚡ Phòng Lab ảo</a>
+      <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+    </div>
+  </div>
   <aside class="sidebar"><a class="sidebar-brand" href="../index.html" title="Về trang chủ EE 301 · EIU"><span class="sidebar-brand-logo"><img src="../assets/images/eiu_logo.png" alt="Logo Eastern International University (EIU)" /><span class="brand-sep" style="height:32px;"></span><img class="roy-logo" src="../assets/images/roy_logo.png" alt="Logo RoyEngineering" /></span></a><div class="sidebar-room-switch" role="navigation" aria-label="Chuyển phòng học"><a class="room-sw-btn" href="../chapters/ly_thuyet.html">📚 Lý thuyết</a><a class="room-sw-btn lab active" href="../chapters/phong_lab.html">🔬 Phòng Lab</a></div><div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Lọc chương / mục..." /></div><nav class="toc-scroll"><ul class="toc-list"><li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ</span></a></li><li class="toc-unit"><a href="../chapters/vlab.html"><span>⚡ Phòng Lab ảo (7 bài)</span></a></li></ul><div class="sidebar-room-label lab">🔬 Phòng Lab (8 bài)</div><details class="toc-group" open><summary class="toc-group-summary">🧰 Chuẩn bị &amp; Thiết bị Lab 0</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="lab00"><a href="../chapters/lab00_thiet_bi.html"><span>Thiết bị phòng Lab 0.3 kW &amp; ActiveServo</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group" open><summary class="toc-group-summary">🔬 7 Bài Thí nghiệm Thực hành</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="lab01"><a href="../chapters/lab01_mba.html"><span>Bài TN 1. Máy biến áp 1 pha &amp; 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab02"><a href="../chapters/lab02_dc.html"><span>Bài TN 2. Máy điện Một chiều (DC)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab03"><a href="../chapters/lab03_1pha.html"><span>Bài TN 3. Động cơ Xoay chiều 1 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab04"><a href="../chapters/lab04_kdb1.html"><span>Bài TN 4. Động cơ KĐB 3 pha (Phần 1)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab05"><a href="../chapters/lab05_kdb2.html"><span>Bài TN 5. Động cơ KĐB 3 pha (Phần 2)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="lab06"><a href="../chapters/lab06_db.html"><span>Bài TN 6. Máy điện Đồng bộ 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit active" data-unit-id="lab07"><a href="../chapters/lab07_khicu.html"><span>Bài TN 7. Khí cụ điện Bảo vệ Động cơ</span><span class="toc-badge todo">○</span></a><ul class="toc-sub"><li class=""><a href="#l7-thiet-bi">1. Thiết bị sử dụng</a></li><li class=""><a href="#l7-cb">2. Thí nghiệm 1: Bảo vệ động cơ bằng CB (20đ)</a></li><li class=""><a href="#l7-relay">3. Thí nghiệm 2: Bảo vệ quá tải bằng Rơ-le nhiệt (15đ)</a></li><li class=""><a href="#l7-thermistor">4. Thí nghiệm 3: Bảo vệ động cơ bằng Thermistor PTC (15đ)</a></li></ul></li></ul></details></nav><div class="sidebar-footer"><strong>EIU</strong> · Thầy Cao Thanh Việt · <strong>RoyEngineering</strong></div></aside>
   <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
@@ -67,6 +83,13 @@
         </div>
       </div>
       <div class="drawer-section" style="border-bottom:none;">
+        <h4>⌨ Phím tắt nhanh (Desktop)</h4>
+        <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.65;">
+          <code>/</code> Tìm kiếm · <code>Alt+S</code> Bật/tắt 2 cột<br/>
+          <code>Alt+1–4</code> Đổi tab cột phải · <code>[</code> / <code>]</code> Chương trước/sau
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
         <h4>Phòng học &amp; Công cụ tra cứu</h4>
         <div style="display:flex;flex-direction:column;gap:6px;">
           <a class="btn" href="../chapters/ly_thuyet.html">📚 Phòng Lý thuyết (15 bài)</a>
@@ -90,7 +113,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 4 · Lab 7</span>
             <span class="lvl-pill lvl-lab">🔵 Thực hành Lab</span>
-            <span class="read-time">⏱ ~4 phút đọc · 5 hình</span>
+            <span class="read-time">⏱ ~5 phút đọc · 5 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <a class="btn btn-primary" href="vlab.html#lab7">🔬 Mở phòng Lab ảo</a>
@@ -157,6 +180,20 @@
       <li><strong>Rơ-le nhiệt (OL):</strong> mô phỏng nhiệt bên ngoài theo dòng \(I^2 t\), chuyên trị quá tải kéo dài nhưng <em>không đo trực tiếp</em> nhiệt độ lõi cuộn dây (và không cắt được ngắn mạch).</li>
       <li><strong>Thermistor (PTC):</strong> đo <em>trực tiếp</em> nhiệt độ bên trong cuộn dây stator → bảo vệ tối ưu ngay cả khi mất thông gió/làm mát hoặc khởi động lặp lại liên tục dù dòng không quá cao!</li>
     </ul>
+  </div>
+</div>
+
+
+<div class="callout-box callout-lienhe">
+  <div class="callout-title">🔗 CẦU NỐI LÝ THUYẾT ↔ THỰC HÀNH &amp; VẤN ĐÁP LAB 7</div>
+  <div class="callout-body">
+    <p><strong>Đối chiếu lý thuyết:</strong> <a href="c07.html">Chương 7 (Cầu chì, CB L/S/I, Rơ-le nhiệt &amp; Phối hợp 3 tầng bảo vệ)</a>.</p>
+    <div class="qa-bridge">
+      <p><strong>Câu hỏi vấn đáp 1: Vì sao cảm biến nhiệt Thermistor (PTC) vẫn cắt bảo vệ động cơ ngay cả khi dòng điện chạy ở mức định mức?</strong><br/>
+        → Khi cánh quạt làm mát bị kẹt, lỗ thông gió bị bít hoặc nhiệt độ môi trường quá cao, dòng điện có thể không vượt \(I_{\text{đm}}\) (nên Rơ-le nhiệt không nhảy!) nhưng nhiệt độ cuộn dây vẫn tăng quá cấp cách điện → điện trở \(R_{\text{PTC}}\) tăng vọt theo hàm mũ và bộ điều khiển cắt mạch kịp thời.</p>
+      <p><strong>Câu hỏi vấn đáp 2: Tại sao Rơ-le nhiệt cần giữ nguyên đường cong cắt trễ vài giây–chục giây khi quá tải nhẹ?</strong><br/>
+        → Để chịu được dòng khởi động gấp 5–7 lần trong vài giây đầu của động cơ mà không gây tác động giả (nuisance tripping), nhưng vẫn cắt kịp trước khi cách điện bị quá nhiệt tích lũy (\(I^2 t\)).</p>
+    </div>
   </div>
 </div>
 
@@ -235,8 +272,11 @@
       </div>
       <textarea class="sp-note-area" id="spNoteArea" placeholder="Ghi nhanh ý thầy giảng, mẹo giải bài hoặc chỗ cần hỏi lại trên lớp... (tự động lưu theo từng bài)"></textarea>
       <div class="sp-note-actions">
-        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ trong trình duyệt</span>
-        <button class="btn" id="spCopyNote" type="button">📋 Copy ghi chú</button>
+        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn" id="spExportAllNotes" type="button" title="Tải toàn bộ ghi chú &amp; highlight các chương ra file .md">⬇ Xuất (.md)</button>
+          <button class="btn" id="spCopyNote" type="button">📋 Copy</button>
+        </div>
       </div>
       <div class="sp-hl-heading">🖍 Highlight của trang này</div>
       <ul class="hl-list" id="spPageHlList"></ul>

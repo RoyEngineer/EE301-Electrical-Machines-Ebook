@@ -165,7 +165,7 @@
             '</div>' +
           '</div>' +
           '<div class="vlab-status ' + esc(msg.cls) + '" style="margin-bottom:8px;">' + esc(msg.text) + '</div>' +
-          '<div class="vlab-inspect-hint no-print">🖱 Chuột trái: nối/gỡ dây · Di chuột: xem mã SP · Chuột phải vào thiết bị/chốt: giải thích chi tiết (Mobile: nhấn giữ)</div>' +
+          '<div class="vlab-inspect-hint no-print">🔌 Chạm/nhấn chốt để nối hoặc gỡ dây · Bấm ⓘ / nhấn giữ (hoặc di chuột / chuột phải) để xem giải thích thiết bị</div>' +
           '<div class="vlab-wiring-wrap">' +
             '<svg class="vlab-wiring-svg" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">' +
               defsSvg + railsSvg + boxesSvg + cordsSvg + nodesSvg +

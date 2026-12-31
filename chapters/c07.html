@@ -34,8 +34,24 @@
       <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
       <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
       <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+      <button class="btn topbar-more-btn" id="btnTopMore" type="button" aria-label="Thêm tùy chọn" aria-expanded="false" aria-controls="topMoreMenu">⋮</button>
     </div>
   </header>
+  <div class="topbar-more-menu no-print" id="topMoreMenu" aria-label="Tùy chọn hiển thị &amp; chuyển phòng">
+    <div class="tmm-section-lbl">Hiển thị</div>
+    <div class="tmm-row">
+      <button class="btn active" type="button" data-mobile-act="kw" title="Bật/tắt từ khóa EN">EN</button>
+      <button class="btn" type="button" data-mobile-act="font-down" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" type="button" data-mobile-act="font-up" title="Tăng cỡ chữ">A+</button>
+    </div>
+    <button class="btn" type="button" data-mobile-act="theme" style="justify-content:center;">☀ Sáng</button>
+    <div class="tmm-links">
+      <a class="btn" href="../chapters/ly_thuyet.html">📚 Phòng Lý thuyết</a>
+      <a class="btn" href="../chapters/phong_lab.html">🔬 Phòng Lab</a>
+      <a class="btn" href="../chapters/vlab.html">⚡ Phòng Lab ảo</a>
+      <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+    </div>
+  </div>
   <aside class="sidebar"><a class="sidebar-brand" href="../index.html" title="Về trang chủ EE 301 · EIU"><span class="sidebar-brand-logo"><img src="../assets/images/eiu_logo.png" alt="Logo Eastern International University (EIU)" /><span class="brand-sep" style="height:32px;"></span><img class="roy-logo" src="../assets/images/roy_logo.png" alt="Logo RoyEngineering" /></span></a><div class="sidebar-room-switch" role="navigation" aria-label="Chuyển phòng học"><a class="room-sw-btn active" href="../chapters/ly_thuyet.html">📚 Lý thuyết</a><a class="room-sw-btn lab" href="../chapters/phong_lab.html">🔬 Phòng Lab</a></div><div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Lọc chương / mục..." /></div><nav class="toc-scroll"><ul class="toc-list"><li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ</span></a></li><li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Công thức</span></a></li><li class="toc-unit"><a href="../chapters/quiz.html"><span>📝 Quiz (120 câu)</span></a></li><li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển Anh–Việt</span></a></li></ul><div class="sidebar-room-label">📚 Phòng Lý thuyết (15 bài)</div><details class="toc-group"><summary class="toc-group-summary">🌱 Mở đầu &amp; Tổng quan</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="mo_dau"><a href="../chapters/mo_dau.html"><span>Tổng quan môn học &amp; Rubric đánh giá</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">⚡ Chặng 1 · Nền tảng Điện từ &amp; Máy biến áp</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c01"><a href="../chapters/c01.html"><span>Chương 1. Nhập môn Máy điện &amp; Khí cụ điện</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c02a"><a href="../chapters/c02a.html"><span>Chương 2 (Phần 1). Máy biến áp 1 pha &amp; Mạch tương đương</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c02b"><a href="../chapters/c02b.html"><span>Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu &amp; MBA 3 pha</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">⚙️ Chặng 2 · Máy điện Một chiều &amp; Không đồng bộ Ba pha</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c03a"><a href="../chapters/c03a.html"><span>Chương 3 (Phần 1). Cấu tạo &amp; Động cơ Một chiều (DC)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c03b"><a href="../chapters/c03b.html"><span>Chương 3 (Phần 2). Máy phát DC, Tổn hao &amp; Hiệu suất</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c04a"><a href="../chapters/c04a.html"><span>Chương 4 (Phần 1). Nhập môn AC &amp; Nguyên lý KĐB 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c04b"><a href="../chapters/c04b.html"><span>Chương 4 (Phần 2). Mô-men, Khởi động &amp; Điều chỉnh tốc độ KĐB</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group" open><summary class="toc-group-summary">🔄 Chặng 3 · Máy điện Đồng bộ, Động cơ 1 pha &amp; Khí cụ điện</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c05"><a href="../chapters/c05.html"><span>Chương 5. Máy điện Đồng bộ (Synchronous Machines)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c06"><a href="../chapters/c06.html"><span>Chương 6. Động cơ Cảm ứng 1 pha &amp; Động cơ Vạn năng</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit active" data-unit-id="c07"><a href="../chapters/c07.html"><span>Chương 7. Khí cụ điện Đóng cắt, Bảo vệ &amp; Mạch khởi động</span><span class="toc-badge todo">○</span></a><ul class="toc-sub"><li class=""><a href="#7-1-tong-quan-khi-cu-dien">7.1. Khí cụ điện hạ áp &amp; Thiết bị bảo vệ</a></li><li class=""><a href="#7-2-cau-chi">7.2. Cầu chì (Fuse) &amp; Cách tính chọn cho động cơ</a></li><li class=""><a href="#7-3-circuit-breakers">7.3. Aptomat / Máy cắt hạ áp: MCB, MCCB, ACB, ELCB</a></li><li class=""><a href="#7-4-relay-nhiet-va-contactor">7.4. Rơ-le nhiệt (Overload Relay) &amp; Contactor</a></li><li class="lvl-3"><a href="#7-4b-thermistor-ptc">7.4B. Bảo vệ quá nhiệt cuộn dây bằng Thermistor (PTC vs NTC)</a></li><li class=""><a href="#7-5-phoi-hop-bao-ve-va-sao-tam-giac">7.5. Phối hợp bảo vệ &amp; Mạch khởi động Sao–Tam giác</a></li><li class=""><a href="#7-6-bai-tap-tu-luyen">7.6. Bài tập tự luyện &amp; Lời giải chi tiết (Chương 7)</a></li></ul></li></ul></details><details class="toc-group"><summary class="toc-group-summary">📚 Chặng 5 · Kho tra cứu nhanh, Bài tập Ôn thi &amp; Phụ lục</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="plA"><a href="../chapters/plA_congthuc.html"><span>Phụ lục A. Hệ thống Công thức EE 301</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plB"><a href="../chapters/plB_baitap.html"><span>Phụ lục B. Tuyển tập Bài tập &amp; Đề ôn thi có Lời giải</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plC"><a href="../chapters/plC_sosanh.html"><span>Phụ lục C. Bảng So sánh Nhanh &amp; Chẩn đoán lỗi Lab</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plD"><a href="../chapters/plD_thuatngu.html"><span>Phụ lục D. Thuật ngữ Anh–Việt Chuyên ngành</span><span class="toc-badge todo">○</span></a></li></ul></details></nav><div class="sidebar-footer"><strong>EIU</strong> · Thầy Cao Thanh Việt · <strong>RoyEngineering</strong></div></aside>
   <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
@@ -68,6 +84,13 @@
         </div>
       </div>
       <div class="drawer-section" style="border-bottom:none;">
+        <h4>⌨ Phím tắt nhanh (Desktop)</h4>
+        <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.65;">
+          <code>/</code> Tìm kiếm · <code>Alt+S</code> Bật/tắt 2 cột<br/>
+          <code>Alt+1–4</code> Đổi tab cột phải · <code>[</code> / <code>]</code> Chương trước/sau
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
         <h4>Phòng học &amp; Công cụ tra cứu</h4>
         <div style="display:flex;flex-direction:column;gap:6px;">
           <a class="btn" href="../chapters/ly_thuyet.html">📚 Phòng Lý thuyết (15 bài)</a>
@@ -91,7 +114,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 3 · Chương 7</span>
             <span class="lvl-pill lvl-basic">🟢 Cơ bản</span>
-            <span class="read-time">⏱ ~14 phút đọc · 2 hình</span>
+            <span class="read-time">⏱ ~16 phút đọc · 2 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -117,7 +140,7 @@
 <h2 id="7-1-tong-quan-khi-cu-dien">7.1. Khí cụ điện hạ áp &amp; Thiết bị bảo vệ</h2>
 <p><strong>Khí cụ điện</strong> (electrical apparatus) là các thiết bị dùng để đóng cắt, điều khiển, đo lường và bảo vệ mạch điện (điện áp hạ áp \(\le 1000\text{ V}\)). Thiết bị bảo vệ đảm bảo khi có sự cố (quá tải, ngắn mạch, chạm đất/rò điện), dòng sự cố bị cắt nhanh nhằm bảo vệ <strong>con người</strong> và <strong>tài sản</strong>.</p>
 
-<figure class="ebook-figure"><img src="../assets/images/svg/ch07_protection_devices.svg" loading="lazy" alt="4 khí cụ bảo vệ hạ áp cốt lõi" /><figcaption>Hình 7.1. Cấu tạo &amp; chức năng cốt lõi của Cầu chì, MCB/MCCB, ELCB/RCCB và Rơ-le nhiệt</figcaption></figure>
+<figure class="ebook-figure"><img src="../assets/images/svg/ch07_protection_devices.svg" loading="lazy" alt="4 khí cụ bảo vệ hạ áp cốt lõi" width="800" height="242" /><figcaption>Hình 7.1. Cấu tạo &amp; chức năng cốt lõi của Cầu chì, MCB/MCCB, ELCB/RCCB và Rơ-le nhiệt</figcaption></figure>
 
 <h2 id="7-2-cau-chi">7.2. Cầu chì (Fuse) &amp; Cách tính chọn cho động cơ</h2>
 <p><strong>Cầu chì</strong> gồm ống cách điện, <strong>dây chảy</strong> (fuse-link) thường làm bằng hợp kim chì–thiếc (Pb–Sn) có điểm nóng chảy thấp, và chất độn dập hồ quang (cát thạch anh, canxi cacbonat...). Khi quá tải kéo dài hoặc ngắn mạch, dây chảy nóng chảy làm hở mạch (chỉ dùng 1 lần rồi thay mới). Đặc tuyến tác động của cầu chì là <strong>đặc tuyến thời gian–dòng điện ngược (inverse time characteristic)</strong>: dòng sự cố (<em>prospective short-circuit current</em>) càng lớn so với dòng định mức \(I_n\) và dòng nóng chảy (<em>fusing current</em>) thì thời gian chảy đứt càng ngắn.</p>
@@ -224,7 +247,7 @@
 <p><strong>4 ưu điểm thực tế của tổ hợp CB + Contactor + OL (Slide Ch.7, tr.15–16):</strong> (1) giảm bảo trì vì không phải thay cầu chì cháy; (2) khôi phục cấp điện nhanh sau khi xử lý sự cố; (3) cắt đồng thời cả 3 pha (tránh hiện tượng <em>mất pha / single-phasing</em> gây cháy động cơ); (4) bảo vệ trọn vẹn cả quá tải, ngắn mạch tổng trở cao lẫn ngắn mạch trực tiếp. Trên đồ thị phối hợp bảo vệ (Slide tr.16), đặc tuyến dòng cắt của <strong>OL</strong> nằm dưới đường <strong>giới hạn chịu nhiệt của cáp</strong> nhưng nằm trên <strong>đường dòng khởi động động cơ</strong> (1–10 s), còn móc từ của CB cắt tức thời (20–30 ms) tại vùng dòng lớn hơn dòng khởi động.</p>
 <p><strong>Trình tự tiếp điểm trong mạch DOL &amp; Sao–Tam giác Y–Δ (Slide Ch.7, tr.16–17):</strong> Trong mạch <em>DOL</em>, nhấn <code>Start</code> cấp điện cho cuộn <code>KM1</code> và tiếp điểm phụ NO của <code>KM1</code> song song nút <code>Start</code> thực hiện <em>tự giữ</em>. Trong mạch <em>Y–Δ</em>, nhấn <code>Start</code> kích đồng thời <code>K1T</code> (timer ON-delay), <code>KM1</code> (chính) và <code>KM3</code> (nối Sao); hết thời gian đặt trước, tiếp điểm NC định thời của <code>K1T</code> mở cuộn <code>KM3</code> và tiếp điểm NO định thời đóng cuộn <code>KM2</code> (nối Tam giác) — luôn đi qua cặp tiếp điểm <strong>khóa chéo NC</strong> giữa <code>KM2</code> và <code>KM3</code>!</p>
 
-<figure class="ebook-figure"><img src="../assets/images/svg/ch07_dol_stardelta.svg" loading="lazy" alt="Mạch phối hợp bảo vệ và Sao Tam giác" /><figcaption>Hình 7.2. Chuỗi phối hợp bảo vệ cơ bản (CB + Contactor + OL) và trình tự điều khiển khóa chéo Sao–Tam giác (Y–Δ)</figcaption></figure>
+<figure class="ebook-figure"><img src="../assets/images/svg/ch07_dol_stardelta.svg" loading="lazy" alt="Mạch phối hợp bảo vệ và Sao Tam giác" width="830" height="294" /><figcaption>Hình 7.2. Chuỗi phối hợp bảo vệ cơ bản (CB + Contactor + OL) và trình tự điều khiển khóa chéo Sao–Tam giác (Y–Δ)</figcaption></figure>
 
 <div class="callout-box callout-canhbao">
   <div class="callout-title">⚠️ BA NGUYÊN TẮC VÀNG KHI ĐẤU MẠCH ĐIỀU KHIỂN ĐỘNG CƠ</div>
@@ -256,6 +279,22 @@
   • Chọn cầu chì tiêu chuẩn kế trên: <strong>40 A</strong>.<br/>
   <strong>Bài 2:</strong> Bắt buộc chọn <strong>MCCB</strong> vì dòng định mức MCB chỉ \(\le 125\text{ A}\) và khả năng cắt ngắn mạch MCB \(I_{cu} &lt; 10\text{ kA}\) (sẽ không cắt nổi sự cố 25 kA, có thể nổ aptomat!). MCCB hỗ trợ tới \(1600\text{ A}\) và \(I_{cu} = 10\text{--}85\text{ kA}\).<br/>
   <strong>Bài 3:</strong> Khi cả \(K_Y\) và \(K_\Delta\) đóng đồng thời, điểm chập trung tính của \(K_Y\) sẽ nối tắt trực tiếp 3 dây pha nguồn L1–L2–L3 thông qua các tiếp điểm chính của \(K_\Delta\) → gây <strong>ngắn mạch 3 pha nguồn ngay lập tức</strong>, làm nổ hồ quang hoặc nhảy CB tổng!
+</div>
+
+
+<div class="callout-box callout-lienhe">
+  <div class="callout-title">🔗 LIÊN HỆ KIẾN THỨC NỀN &amp; CÂU HỎI THẦY HAY HỎI THÊM</div>
+  <div class="callout-body">
+    <p><strong>Cầu nối An toàn điện (IEC 60364) &amp; Tự động hóa tủ điện:</strong> Hệ thống bảo vệ động cơ chuẩn công nghiệp phối hợp <strong>3 tầng bổ trợ lẫn nhau</strong>: (1) <em>MCB/MCCB hoặc Cầu chì</em> cắt ngắn mạch tính bằng ms; (2) <em>Rơ-le nhiệt</em> cắt quá tải theo đặc tính \(I^2 t\) nhưng cho phép qua dòng khởi động; (3) <em>Thermistor PTC</em> đo thẳng nhiệt độ cuộn dây để cứu máy khi kẹt quạt/môi trường nóng.</p>
+    <div class="qa-bridge">
+      <p><strong>Hỏi nhanh 1: Tại sao ELCB/RCCB 30 mA cứu được người bị giật điện còn MCB 16 A thì không?</strong><br/>
+        → Dòng điện qua tim người chỉ 50–100 mA đã có thể gây rung thất tử vong — quá nhỏ để MCB 16 A nhận ra là quá tải. ELCB dùng biến dòng ZCT so sánh \(I_{\text{vào}} - I_{\text{ra}}\), phát hiện rò đất \(\ge 30\text{ mA}\) là cắt ngay trong &lt;30 ms.</p>
+      <p><strong>Hỏi nhanh 2: Vì sao mạch Y–Δ bắt buộc có khóa chéo điện + cơ và trễ chuyển mạch ~30–50 ms?</strong><br/>
+        → Để hồ quang trên tiếp điểm \(K_Y\) tắt hẳn trước khi \(K_\Delta\) đóng, tránh ngắn mạch 3 pha trực tiếp tại thanh đồng chập trung tính của \(K_Y\) (liên hệ <a href="c04b.html">Chương 4B</a>).</p>
+      <p><strong>Hỏi nhanh 3: Nếu lắp rơ-le nhiệt bên trong nhánh pha của mạch tam giác (Δ), phải chỉnh dòng bao nhiêu?</strong><br/>
+        → Dòng qua cuộn dây pha nhỏ hơn dòng dây \(\sqrt{3}\) lần, nên đặt \(I_{\text{chỉnh}} = I_{\text{đm}}/\sqrt{3} \approx 0.58\, I_{\text{đm}}\) (thực hành kiểm chứng 3 tầng bảo vệ tại <a href="lab07_khicu.html">Lab 7</a>).</p>
+    </div>
+  </div>
 </div>
 
       </div>
@@ -333,8 +372,11 @@
       </div>
       <textarea class="sp-note-area" id="spNoteArea" placeholder="Ghi nhanh ý thầy giảng, mẹo giải bài hoặc chỗ cần hỏi lại trên lớp... (tự động lưu theo từng bài)"></textarea>
       <div class="sp-note-actions">
-        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ trong trình duyệt</span>
-        <button class="btn" id="spCopyNote" type="button">📋 Copy ghi chú</button>
+        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn" id="spExportAllNotes" type="button" title="Tải toàn bộ ghi chú &amp; highlight các chương ra file .md">⬇ Xuất (.md)</button>
+          <button class="btn" id="spCopyNote" type="button">📋 Copy</button>
+        </div>
       </div>
       <div class="sp-hl-heading">🖍 Highlight của trang này</div>
       <ul class="hl-list" id="spPageHlList"></ul>

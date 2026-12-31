@@ -12,10 +12,10 @@
     const cls = document.body.classList;
     if (cls.contains("theme-dark")) {
       return {
-        bg: "#0f172a", panel: "#111827", grid: "#243045", axis: "#94a3b8",
-        text: "#e2e8f0", muted: "#94a3b8", blue: "#38bdf8", deepBlue: "#0284c7",
+        bg: "#0f172a", panel: "#111827", grid: "#2c3b55", axis: "#cbd5e1",
+        text: "#f1f5f9", muted: "#cbd5e1", blue: "#38bdf8", deepBlue: "#0284c7",
         teal: "#2dd4bf", amber: "#fbbf24", red: "#f87171", green: "#4ade80",
-        purple: "#a78bfa", steel: "#64748b", core: "#334155", copper: "#fb923c",
+        purple: "#a78bfa", steel: "#94a3b8", core: "#475569", copper: "#fb923c",
         magN: "#ef4444", magS: "#3b82f6",
       };
     }
@@ -100,11 +100,11 @@
     }
     ctx.strokeStyle = p.axis; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y0 + ph); ctx.lineTo(x0 + pw, y0 + ph); ctx.stroke();
-    ctx.fillStyle = p.muted; ctx.font = "10px 'Segoe UI', sans-serif";
+    ctx.fillStyle = p.text; ctx.font = "600 11px 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(xLbl, x0 + pw / 2, y0 + ph + 16);
     ctx.textAlign = "left";
-    ctx.fillText(yLbl, x0 + 4, y0 - 5);
+    ctx.fillText(yLbl, x0 + 4, y0 - 6);
     ctx.restore();
     return { xMap, yMap };
   }
@@ -570,8 +570,9 @@
         ctx.beginPath(); ctx.moveTo(xMap(curX), gy); ctx.lineTo(xMap(curX), gy + gh); ctx.stroke();
 
         // Right: Stator + summed rotating magnetic vector Bs + lagging rotor
-        const cx = w * 0.74, cy = h * 0.5, r = Math.min(w * 0.15, h * 0.31);
-        ctx.strokeStyle = p.steel; ctx.lineWidth = 12;
+        const isNarrow = w < 480;
+        const cx = w * 0.74, cy = h * 0.5, r = isNarrow ? Math.min(w * 0.135, h * 0.26) : Math.min(w * 0.15, h * 0.31);
+        ctx.strokeStyle = p.steel; ctx.lineWidth = isNarrow ? 9 : 12;
         ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
 
         const coils = [
@@ -579,11 +580,12 @@
           [s.rev ? 4 * Math.PI / 3 : 2 * Math.PI / 3, p.green, "B"],
           [s.rev ? 2 * Math.PI / 3 : 4 * Math.PI / 3, p.blue, "C"],
         ];
+        const lblDist = r + (isNarrow ? 22 : 24);
         coils.forEach(([ang, col, lbl]) => {
-          const sx = cx + (r + 12) * Math.cos(ang), sy = cy + (r + 12) * Math.sin(ang);
-          ctx.fillStyle = col; ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = p.text; ctx.font = "bold 10px 'Segoe UI', sans-serif"; ctx.textAlign = "center";
-          ctx.fillText(lbl, cx + (r + 24) * Math.cos(ang), cy + (r + 24) * Math.sin(ang) + 4);
+          const sx = cx + (r + 10) * Math.cos(ang), sy = cy + (r + 10) * Math.sin(ang);
+          ctx.fillStyle = col; ctx.beginPath(); ctx.arc(sx, sy, isNarrow ? 5 : 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = p.text; ctx.font = "bold 11px 'Segoe UI', sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(lbl, cx + lblDist * Math.cos(ang), cy + lblDist * Math.sin(ang) + 4);
         });
 
         // Rotor inner circle rotating slower by slip s
@@ -595,8 +597,19 @@
           ctx.strokeStyle = i === 0 ? p.amber : p.teal; ctx.lineWidth = 2.4;
           ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + r * 0.45 * Math.cos(ra), cy + r * 0.45 * Math.sin(ra)); ctx.stroke();
         }
-        // Rotating Bs arrow
-        arrow(ctx, cx, cy, cx + r * 0.85 * Math.cos(th), cy + r * 0.85 * Math.sin(th), p.blue, 3.2, "Bs");
+        // Rotating Bs arrow with inner offset label to avoid colliding with outer A/B/C markers
+        arrow(ctx, cx, cy, cx + r * 0.82 * Math.cos(th), cy + r * 0.82 * Math.sin(th), p.blue, 3.2);
+        const bsx = cx + r * 0.62 * Math.cos(th + 0.34);
+        const bsy = cy + r * 0.62 * Math.sin(th + 0.34);
+        ctx.save();
+        ctx.font = "bold 11px 'Segoe UI', sans-serif";
+        ctx.textAlign = "center";
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = p.bg;
+        ctx.strokeText("Bs", bsx, bsy + 4);
+        ctx.fillStyle = p.blue;
+        ctx.fillText("Bs", bsx, bsy + 4);
+        ctx.restore();
 
         return {
           readouts: [["Tốc độ từ trường n₁", Math.round(ns) + " rpm"], ["Tốc độ rotor n", Math.round(n) + " rpm"], ["Tần số rotor f_r", fmt((s.slipPct / 100) * 50, 1) + " Hz"], ["Chiều quay", s.rev ? "Ngược" : "Thuận"]],

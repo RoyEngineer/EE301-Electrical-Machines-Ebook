@@ -33,8 +33,24 @@
       <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
       <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
       <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+      <button class="btn topbar-more-btn" id="btnTopMore" type="button" aria-label="Thêm tùy chọn" aria-expanded="false" aria-controls="topMoreMenu">⋮</button>
     </div>
   </header>
+  <div class="topbar-more-menu no-print" id="topMoreMenu" aria-label="Tùy chọn hiển thị &amp; chuyển phòng">
+    <div class="tmm-section-lbl">Hiển thị</div>
+    <div class="tmm-row">
+      <button class="btn active" type="button" data-mobile-act="kw" title="Bật/tắt từ khóa EN">EN</button>
+      <button class="btn" type="button" data-mobile-act="font-down" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" type="button" data-mobile-act="font-up" title="Tăng cỡ chữ">A+</button>
+    </div>
+    <button class="btn" type="button" data-mobile-act="theme" style="justify-content:center;">☀ Sáng</button>
+    <div class="tmm-links">
+      <a class="btn" href="../chapters/ly_thuyet.html">📚 Phòng Lý thuyết</a>
+      <a class="btn" href="../chapters/phong_lab.html">🔬 Phòng Lab</a>
+      <a class="btn" href="../chapters/vlab.html">⚡ Phòng Lab ảo</a>
+      <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+    </div>
+  </div>
   <aside class="sidebar"><a class="sidebar-brand" href="../index.html" title="Về trang chủ EE 301 · EIU"><span class="sidebar-brand-logo"><img src="../assets/images/eiu_logo.png" alt="Logo Eastern International University (EIU)" /><span class="brand-sep" style="height:32px;"></span><img class="roy-logo" src="../assets/images/roy_logo.png" alt="Logo RoyEngineering" /></span></a><div class="sidebar-room-switch" role="navigation" aria-label="Chuyển phòng học"><a class="room-sw-btn active" href="../chapters/ly_thuyet.html">📚 Lý thuyết</a><a class="room-sw-btn lab" href="../chapters/phong_lab.html">🔬 Phòng Lab</a></div><div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Lọc chương / mục..." /></div><nav class="toc-scroll"><ul class="toc-list"><li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ</span></a></li><li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Công thức</span></a></li><li class="toc-unit"><a href="../chapters/quiz.html"><span>📝 Quiz (120 câu)</span></a></li><li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển Anh–Việt</span></a></li></ul><div class="sidebar-room-label">📚 Phòng Lý thuyết (15 bài)</div><details class="toc-group"><summary class="toc-group-summary">🌱 Mở đầu &amp; Tổng quan</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="mo_dau"><a href="../chapters/mo_dau.html"><span>Tổng quan môn học &amp; Rubric đánh giá</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">⚡ Chặng 1 · Nền tảng Điện từ &amp; Máy biến áp</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c01"><a href="../chapters/c01.html"><span>Chương 1. Nhập môn Máy điện &amp; Khí cụ điện</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c02a"><a href="../chapters/c02a.html"><span>Chương 2 (Phần 1). Máy biến áp 1 pha &amp; Mạch tương đương</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c02b"><a href="../chapters/c02b.html"><span>Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu &amp; MBA 3 pha</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">⚙️ Chặng 2 · Máy điện Một chiều &amp; Không đồng bộ Ba pha</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c03a"><a href="../chapters/c03a.html"><span>Chương 3 (Phần 1). Cấu tạo &amp; Động cơ Một chiều (DC)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c03b"><a href="../chapters/c03b.html"><span>Chương 3 (Phần 2). Máy phát DC, Tổn hao &amp; Hiệu suất</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c04a"><a href="../chapters/c04a.html"><span>Chương 4 (Phần 1). Nhập môn AC &amp; Nguyên lý KĐB 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c04b"><a href="../chapters/c04b.html"><span>Chương 4 (Phần 2). Mô-men, Khởi động &amp; Điều chỉnh tốc độ KĐB</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">🔄 Chặng 3 · Máy điện Đồng bộ, Động cơ 1 pha &amp; Khí cụ điện</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c05"><a href="../chapters/c05.html"><span>Chương 5. Máy điện Đồng bộ (Synchronous Machines)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c06"><a href="../chapters/c06.html"><span>Chương 6. Động cơ Cảm ứng 1 pha &amp; Động cơ Vạn năng</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c07"><a href="../chapters/c07.html"><span>Chương 7. Khí cụ điện Đóng cắt, Bảo vệ &amp; Mạch khởi động</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group" open><summary class="toc-group-summary">📚 Chặng 5 · Kho tra cứu nhanh, Bài tập Ôn thi &amp; Phụ lục</summary><ul class="toc-list"><li class="toc-unit active" data-unit-id="plA"><a href="../chapters/plA_congthuc.html"><span>Phụ lục A. Hệ thống Công thức EE 301</span><span class="toc-badge todo">○</span></a><ul class="toc-sub"><li class=""><a href="#a-0-ky-hieu">0. Bảng Tra Cứu Toàn Bộ Ký Hiệu Vật Lý &amp; Đơn Vị SI (Nomenclature)</a></li><li class=""><a href="#a-1-dien-tu">1. Nền tảng Điện từ (Chương 1)</a></li><li class=""><a href="#a-2-mba">2. Máy biến áp (Chương 2)</a></li><li class=""><a href="#a-3-dc">3. Máy điện Một chiều (Chương 3)</a></li><li class=""><a href="#a-4-kdb">4. Động cơ KĐB 3 pha (Chương 4)</a></li><li class=""><a href="#a-5-db">5. Máy điện Đồng bộ (Chương 5)</a></li><li class=""><a href="#a-6-ac1-kc">6. Động cơ 1 pha &amp; Khí cụ điện (Chương 6 &amp; 7)</a></li></ul></li><li class="toc-unit" data-unit-id="plB"><a href="../chapters/plB_baitap.html"><span>Phụ lục B. Tuyển tập Bài tập &amp; Đề ôn thi có Lời giải</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plC"><a href="../chapters/plC_sosanh.html"><span>Phụ lục C. Bảng So sánh Nhanh &amp; Chẩn đoán lỗi Lab</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plD"><a href="../chapters/plD_thuatngu.html"><span>Phụ lục D. Thuật ngữ Anh–Việt Chuyên ngành</span><span class="toc-badge todo">○</span></a></li></ul></details></nav><div class="sidebar-footer"><strong>EIU</strong> · Thầy Cao Thanh Việt · <strong>RoyEngineering</strong></div></aside>
   <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
@@ -67,6 +83,13 @@
         </div>
       </div>
       <div class="drawer-section" style="border-bottom:none;">
+        <h4>⌨ Phím tắt nhanh (Desktop)</h4>
+        <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.65;">
+          <code>/</code> Tìm kiếm · <code>Alt+S</code> Bật/tắt 2 cột<br/>
+          <code>Alt+1–4</code> Đổi tab cột phải · <code>[</code> / <code>]</code> Chương trước/sau
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
         <h4>Phòng học &amp; Công cụ tra cứu</h4>
         <div style="display:flex;flex-direction:column;gap:6px;">
           <a class="btn" href="../chapters/ly_thuyet.html">📚 Phòng Lý thuyết (15 bài)</a>
@@ -93,7 +116,7 @@
             <span class="read-time">⏱ ~10 phút đọc</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            
+            <button class="btn btn-primary no-print" type="button" onclick="window.print()">🖨 In tờ công thức A4</button>
             <button class="btn" id="btnMarkDone" type="button">☐ Đánh dấu đã học xong</button>
           </div>
         </div>
@@ -328,8 +351,11 @@
       </div>
       <textarea class="sp-note-area" id="spNoteArea" placeholder="Ghi nhanh ý thầy giảng, mẹo giải bài hoặc chỗ cần hỏi lại trên lớp... (tự động lưu theo từng bài)"></textarea>
       <div class="sp-note-actions">
-        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ trong trình duyệt</span>
-        <button class="btn" id="spCopyNote" type="button">📋 Copy ghi chú</button>
+        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn" id="spExportAllNotes" type="button" title="Tải toàn bộ ghi chú &amp; highlight các chương ra file .md">⬇ Xuất (.md)</button>
+          <button class="btn" id="spCopyNote" type="button">📋 Copy</button>
+        </div>
       </div>
       <div class="sp-hl-heading">🖍 Highlight của trang này</div>
       <ul class="hl-list" id="spPageHlList"></ul>

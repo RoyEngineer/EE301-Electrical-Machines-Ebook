@@ -496,6 +496,10 @@
     }
   }
 
+  function canHover() {
+    return !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }
+
   function hideTip() {
     if (tipEl) tipEl.hidden = true;
   }
@@ -566,7 +570,7 @@
     ensurePopovers();
 
     rootEl.addEventListener("pointerover", (e) => {
-      if (e.pointerType === "touch") return;
+      if (!canHover() || e.pointerType === "touch") { hideTip(); return; }
       const target = e.target.closest("[data-inspect]");
       if (!target || !rootEl.contains(target)) { hideTip(); return; }
       const item = resolveInspect(target.getAttribute("data-inspect"));
@@ -574,7 +578,7 @@
     });
 
     rootEl.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch" || !tipEl || tipEl.hidden) return;
+      if (!canHover() || e.pointerType === "touch" || !tipEl || tipEl.hidden) return;
       const target = e.target.closest("[data-inspect]");
       if (!target) { hideTip(); return; }
       clampPos(e.clientX, e.clientY, tipEl, 14, 14);
@@ -624,6 +628,9 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") hideInspector();
       });
+      window.addEventListener("scroll", hideTip, { passive: true, capture: true });
+      document.addEventListener("pointerdown", hideTip, { passive: true });
+      document.addEventListener("click", hideTip, { passive: true });
       document.addEventListener("mousedown", (e) => {
         if (!cardEl || cardEl.hidden) return;
         if (cardEl.contains(e.target) || (e.target.closest && e.target.closest("[data-inspect-open]"))) return;

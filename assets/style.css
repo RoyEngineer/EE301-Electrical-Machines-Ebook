@@ -67,7 +67,7 @@ body.theme-dark {
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
@@ -75,6 +75,7 @@ body {
   color: var(--text);
   font-size: var(--font-size);
   line-height: 1.72;
+  overflow-x: clip;
 }
 
 /* Top Reader Bar */
@@ -519,6 +520,22 @@ body.theme-dark .callout-baitap  { --box-accent: #facc15; --box-bg: rgba(250, 20
 body.theme-dark .callout-nguon   { --box-accent: #94a3b8; --box-bg: rgba(148, 163, 184, 0.10); }
 body.theme-dark .callout-dapan   { --box-accent: #86efac; --box-bg: rgba(74, 222, 128, 0.10); }
 
+.callout-lienhe { --box-accent: #6d28d9; --box-bg: #f5f3ff; }
+body.theme-sepia .callout-lienhe { --box-accent: #5b21b6; --box-bg: #ebe4f2; }
+body.theme-dark .callout-lienhe { --box-accent: #c4b5fd; --box-bg: rgba(139, 92, 246, 0.14); }
+.callout-lienhe .qa-bridge {
+  margin: 8px 0 0;
+  padding-left: 12px;
+  border-left: 2.5px solid var(--box-accent);
+}
+.callout-lienhe .qa-bridge p {
+  margin: 5px 0;
+}
+.callout-lienhe a {
+  color: var(--box-accent);
+  font-weight: 600;
+}
+
 /* Equation Box (Unicode formulas from Markdown chapters) */
 .eq-box {
   margin: 16px auto;
@@ -667,8 +684,8 @@ body.theme-dark .callout-dapan   { --box-accent: #86efac; --box-bg: rgba(74, 222
   text-align: center;
   max-width: 100%;
 }
-body.theme-dark .ebook-figure { background: #f8fafc; }
-.ebook-figure img {
+body.theme-dark .ebook-figure { background: #e2e8f0; border-color: #334155; }
+body.theme-dark .ebook-figure img { filter: brightness(0.93) contrast(1.04); }
   max-width: 100%;
   height: auto;
   border-radius: 4px;
@@ -1391,13 +1408,64 @@ body.theme-dark mark { background: #eab308; color: #0f172a; }
   .top-search-form input { width: 110px; }
   .topbar-title { max-width: 18vw; }
 }
+/* Mobile Topbar Overflow Menu */
+.topbar-more-btn { display: none; }
+.topbar-more-menu {
+  position: fixed;
+  top: calc(var(--topbar-h) + 6px);
+  right: 10px;
+  z-index: 1200;
+  min-width: 230px;
+  max-width: calc(100vw - 20px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.24);
+  padding: 10px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.topbar-more-menu.open { display: flex; }
+.tmm-section-lbl {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.tmm-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.tmm-row .btn, .tmm-links .btn {
+  justify-content: center;
+  min-height: 36px;
+}
+.tmm-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.tmm-links .btn {
+  justify-content: flex-start;
+}
+
 @media (max-width: 900px) {
   .sidebar { transform: translateX(-100%); }
   body.sidebar-open-mobile .sidebar { transform: translateX(0); }
   .layout-main { margin-left: 0; padding: 18px 10px 76px; }
   .reader-card { padding: 22px 18px; }
+  .topbar { padding: 0 8px; gap: 6px; }
+  .topbar-left { flex: 1; min-width: 0; gap: 6px; }
+  .topbar-right { gap: 4px; flex-shrink: 0; }
   .top-search-form { display: none; }
-  .topbar-title { max-width: 44vw; }
+  .topbar-title { max-width: none; min-width: 0; font-size: 0.85rem; }
+  #btnKw, #btnFontDown, #btnFontUp, #btnTheme { display: none; }
+  #btnTopMore { display: inline-flex; }
   .topbar-logo { height: 28px; }
   .topbar-logo-roy { height: 24px; }
   .hero-eiu-logo { height: 54px; }
@@ -1421,8 +1489,8 @@ body.theme-dark .callout-step { --box-accent: #818cf8; --box-bg: rgba(129, 140, 
 .quiz-card h2 .katex { font-size: 0.96em; }
 .formula-box { text-align: center; }
 .ebook-figure img { max-width: 100%; height: auto; cursor: zoom-in; border-radius: 6px; }
-body.theme-dark .ebook-figure { background: #f8fafc; }
-body.theme-dark .ebook-figure figcaption { color: #334155; }
+body.theme-dark .ebook-figure { background: #e2e8f0; border-color: #334155; }
+body.theme-dark .ebook-figure figcaption { color: #1e293b; }
 .lvl-lab { background: #e0f2fe; color: #0369a1; }
 body.theme-dark .lvl-lab { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
 
@@ -1705,13 +1773,18 @@ body.theme-dark .eiu-info-card {
 }
 .vlab-tab strong { font-size: 0.84rem; color: var(--accent); }
 .vlab-tab:hover { background: var(--accent-soft); border-color: var(--accent); }
-.vlab-tab.active {
+.vlab-tab.active,
+.vlab-tab.active:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
 }
-.vlab-tab.active strong { color: #ffffff; }
-body.theme-dark .vlab-tab.active, body.theme-dark .vlab-tab.active strong { color: #0b1120; }
+.vlab-tab.active strong,
+.vlab-tab.active span { color: #ffffff; }
+body.theme-dark .vlab-tab.active,
+body.theme-dark .vlab-tab.active:hover,
+body.theme-dark .vlab-tab.active strong,
+body.theme-dark .vlab-tab.active span { color: #0b1120; }
 
 .vlab-status {
   padding: 10px 14px;
@@ -2598,13 +2671,17 @@ body.theme-dark .topbar-room-seg.lab-seg.active { background: #2dd4bf; color: #0
 }
 
 @media print {
-  .topbar, .sidebar, .study-drawer, .study-drawer-backdrop, .chapter-header, .chapter-credit, .no-print, #hlPopover, #vlabHoverTip, #vlabInspectorCard {
+  .topbar, .sidebar, .study-drawer, .study-drawer-backdrop, .topbar-more-menu, .chapter-nav, .chapter-mini-toc, .chapter-header, .chapter-credit, .no-print, #btnMarkDone, #btnToggleAnswers, #hlPopover, #vlabHoverTip, #vlabInspectorCard {
     display: none !important;
   }
-  .layout-main { margin-left: 0 !important; padding: 0 !important; }
-  .reader-card { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+  .layout-main { margin: 0 !important; padding: 0 !important; }
+  .reader-card { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: none !important; }
   .vlab-report-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
-  body { background: #ffffff !important; color: #000000 !important; }
+  body { font-size: 10.5pt !important; background: #ffffff !important; color: #000000 !important; }
+  .math-block, .symbol-legend, .callout-box, figure.ebook-figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
 
 /* ================= Virtual Lab v3 (Lucas-Nülle Industrial UI · Inspector · Guided Mode · Touch) ================= */
@@ -3112,7 +3189,23 @@ body.theme-dark .vgb-stage { color: #2dd4bf; }
   }
   body.split-open .reader-card {
     max-width: 960px;
-    padding: 28px 34px;
+    padding: 24px 26px;
+  }
+  body.split-open .math-block {
+    padding: 8px 10px;
+  }
+  body.split-open .math-block .katex-display {
+    font-size: 0.93em;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0;
+  }
+  body.split-open .math-block::-webkit-scrollbar {
+    height: 6px;
+  }
+  body.split-open .math-block::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 99px;
   }
   body.split-open .split-resizer {
     display: flex;
@@ -3533,6 +3626,7 @@ body.embed-mode {
   height: auto !important;
 }
 body.embed-mode .topbar,
+body.embed-mode .topbar-more-menu,
 body.embed-mode .sidebar,
 body.embed-mode .study-drawer,
 body.embed-mode .study-drawer-backdrop,
@@ -3545,15 +3639,25 @@ body.embed-mode .chapter-actions {
 body.embed-mode .layout-main {
   position: static !important;
   margin: 0 !important;
-  padding: 10px 12px 36px !important;
+  padding: 6px 8px 28px !important;
 }
 body.embed-mode .reader-card {
   max-width: none !important;
   margin: 0 !important;
-  padding: 14px 16px !important;
+  padding: 10px 10px !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+}
+body.embed-mode table {
+  font-size: 0.78rem;
+}
+body.embed-mode th,
+body.embed-mode td {
+  padding: 5px 6px;
+}
+body.embed-mode .table-wrap {
+  margin: 8px 0;
 }
 body.embed-mode .chapter-header {
   padding-bottom: 10px;

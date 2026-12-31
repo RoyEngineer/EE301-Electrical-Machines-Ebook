@@ -87,8 +87,11 @@
     document.body.classList.remove("theme-sepia", "theme-dark");
     if (t === "sepia") document.body.classList.add("theme-sepia");
     if (t === "dark") document.body.classList.add("theme-dark");
+    const label = t === "light" ? "☀ Sáng" : t === "sepia" ? "📜 Sepia" : "🌙 Tối";
     const btn = document.getElementById("btnTheme");
-    if (btn) btn.textContent = t === "light" ? "☀ Sáng" : t === "sepia" ? "📜 Sepia" : "🌙 Tối";
+    if (btn) btn.textContent = label;
+    const mBtn = document.querySelector('[data-mobile-act="theme"]');
+    if (mBtn) mBtn.textContent = label;
     try { localStorage.setItem(THEME_KEY, t); } catch {}
     if (!IS_EMBED) syncChildIframes("theme", t);
   }
@@ -104,6 +107,8 @@
     document.body.classList.toggle("highlight-kw", !!on);
     const btn = document.getElementById("btnKw");
     if (btn) btn.classList.toggle("active", !!on);
+    const mBtn = document.querySelector('[data-mobile-act="kw"]');
+    if (mBtn) mBtn.classList.toggle("active", !!on);
     try { localStorage.setItem(KW_KEY, on ? "1" : "0"); } catch {}
   }
 
@@ -1036,21 +1041,44 @@
     const savedW = parseInt((() => { try { return localStorage.getItem(SPLIT_W_KEY) || ""; } catch { return ""; } })(), 10);
     if (!isNaN(savedW) && savedW >= 320) applySplitWidth(savedW);
 
-    function setOpen(open) {
+    function setOpen(open, persist) {
       document.body.classList.toggle("split-open", !!open);
       btnToggle.classList.toggle("active", !!open);
-      try { localStorage.setItem(SPLIT_OPEN_KEY, open ? "1" : "0"); } catch {}
+      if (open && window.innerWidth >= 1180 && window.innerWidth <= 1480) {
+        document.body.classList.add("sidebar-collapsed");
+      } else if (!open && window.innerWidth >= 1180) {
+        const sbSaved = (() => { try { return localStorage.getItem(SIDEBAR_KEY); } catch { return null; } })();
+        if (sbSaved !== "collapsed") document.body.classList.remove("sidebar-collapsed");
+      }
+      if (persist) {
+        try { localStorage.setItem(SPLIT_OPEN_KEY, open ? "1" : "0"); } catch {}
+      }
     }
 
     const savedOpen = (() => { try { return localStorage.getItem(SPLIT_OPEN_KEY); } catch { return null; } })();
     if (savedOpen === null) {
-      setOpen(window.innerWidth >= 1360);
+      setOpen(window.innerWidth >= 1360, false);
     } else {
-      setOpen(savedOpen === "1");
+      setOpen(savedOpen === "1", false);
     }
 
-    btnToggle.addEventListener("click", () => setOpen(!document.body.classList.contains("split-open")));
-    btnClose?.addEventListener("click", () => setOpen(false));
+    btnToggle.addEventListener("click", () => setOpen(!document.body.classList.contains("split-open"), true));
+    btnClose?.addEventListener("click", () => setOpen(false, true));
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const curW = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--split-w"), 10);
+        if (!isNaN(curW)) applySplitWidth(curW);
+        const pref = (() => { try { return localStorage.getItem(SPLIT_OPEN_KEY); } catch { return null; } })();
+        if (pref === null) {
+          setOpen(window.innerWidth >= 1360, false);
+        } else if (pref === "1") {
+          setOpen(window.innerWidth >= 1180, false);
+        }
+      }, 120);
+    });
 
     // Drag resize
     if (resizer) {
@@ -1325,6 +1353,70 @@
       }
     });
 
+    const btnExportAllNotes = document.getElementById("spExportAllNotes");
+    btnExportAllNotes?.addEventListener("click", () => {
+      const notes = loadJson(NOTES_KEY, {}) || {};
+      const allHl = Array.isArray(loadJson(HIGHLIGHTS_KEY, [])) ? loadJson(HIGHLIGHTS_KEY, []) : [];
+      const titles = {};
+      document.querySelectorAll(".toc-unit[data-unit-id]").forEach((li) => {
+        const sp = li.querySelector("a span");
+        if (sp) titles[li.dataset.unitId] = sp.textContent.trim();
+      });
+      if (uid && document.body.dataset.unitTitle) titles[uid] = document.body.dataset.unitTitle;
+
+      const byUnit = new Map();
+      const ensure = (id, fallbackTitle) => {
+        if (!byUnit.has(id)) byUnit.set(id, { title: titles[id] || fallbackTitle || id, note: "", hls: [] });
+        return byUnit.get(id);
+      };
+      for (const [k, v] of Object.entries(notes)) {
+        const txt = v && typeof v.text === "string" ? v.text.trim() : "";
+        if (!txt) continue;
+        ensure(k, k).note = txt;
+      }
+      for (const h of allHl) {
+        if (!h || !h.uid) continue;
+        ensure(h.uid, h.title).hls.push(h);
+      }
+
+      if (!byUnit.size) {
+        if (noteStatus) noteStatus.textContent = "Chưa có ghi chú/highlight để xuất";
+        return;
+      }
+      const lines = [
+        "# Ghi chú & Highlight ôn thi — EE 301 Máy điện & Khí cụ điện",
+        "",
+        `- Ngày xuất: ${new Date().toLocaleString("vi-VN")}`,
+        `- Số bài có ghi chú / highlight: ${byUnit.size}`,
+        "",
+      ];
+      for (const [, entry] of byUnit.entries()) {
+        lines.push(`## ${entry.title}`, "");
+        if (entry.note) {
+          lines.push("### 📝 Ghi chú bài giảng", "", entry.note, "");
+        }
+        if (entry.hls.length) {
+          lines.push("### 🖍 Highlight đã đánh dấu", "");
+          for (const h of entry.hls) {
+            lines.push(`> ${h.text.replace(/\s+/g, " ").trim()}`);
+            if (h.note) lines.push(`> — *Ghi chú:* ${h.note}`);
+            lines.push("");
+          }
+        }
+        lines.push("---", "");
+      }
+      const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "EE301_Ghi_Chu_On_Thi.md";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      if (noteStatus) noteStatus.textContent = "✓ Đã xuất file .md";
+    });
+
     // ---- Tab Switching ----
     const tabBtns = Array.from(pane.querySelectorAll(".split-tab[data-sp-tab]"));
     function activateTab(tabId) {
@@ -1345,6 +1437,83 @@
     const defaultTab = LAB_IDS.has(uid) || uid.startsWith("pl") || uid === "mo_dau" ? "parallel" : "formulas";
     const validTabs = new Set(["formulas", "visuals", "parallel", "notes"]);
     activateTab(validTabs.has(savedTab) ? savedTab : defaultTab);
+
+    window.EE301_openSplitTab = (tabId) => {
+      if (!validTabs.has(tabId)) return;
+      if (!document.body.classList.contains("split-open")) setOpen(true, true);
+      activateTab(tabId);
+    };
+  }
+
+  function initMobileTopMenu() {
+    const btn = document.getElementById("btnTopMore");
+    const menu = document.getElementById("topMoreMenu");
+    if (!btn || !menu) return;
+    function setMenuOpen(open) {
+      menu.classList.toggle("open", !!open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMenuOpen(!menu.classList.contains("open"));
+    });
+    menu.querySelectorAll("[data-mobile-act]").forEach((mBtn) => {
+      mBtn.addEventListener("click", () => {
+        const act = mBtn.dataset.mobileAct;
+        const map = { theme: "btnTheme", "font-down": "btnFontDown", "font-up": "btnFontUp", kw: "btnKw" };
+        document.getElementById(map[act])?.click();
+      });
+    });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenuOpen(false)));
+    document.addEventListener("click", (e) => {
+      if (!menu.classList.contains("open")) return;
+      if (menu.contains(e.target) || btn.contains(e.target)) return;
+      setMenuOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    });
+  }
+
+  function initKeyboardShortcuts() {
+    if (IS_EMBED) return;
+    document.addEventListener("keydown", (e) => {
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
+        return;
+      }
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const searchEl = document.getElementById("searchQuery") || document.getElementById("topSearchInput");
+        if (searchEl) {
+          e.preventDefault();
+          searchEl.focus();
+          searchEl.select?.();
+        }
+        return;
+      }
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "s") {
+        const spBtn = document.getElementById("btnSplitPane");
+        if (spBtn) { e.preventDefault(); spBtn.click(); }
+        return;
+      }
+      if (e.altKey && !e.ctrlKey && !e.metaKey && ["1", "2", "3", "4"].includes(e.key)) {
+        const tabs = ["formulas", "visuals", "parallel", "notes"];
+        if (typeof window.EE301_openSplitTab === "function") {
+          e.preventDefault();
+          window.EE301_openSplitTab(tabs[parseInt(e.key, 10) - 1]);
+        }
+        return;
+      }
+      if ((e.key === "[" && !e.ctrlKey && !e.metaKey && !e.altKey) || (e.altKey && e.key === "ArrowLeft")) {
+        const prev = document.querySelector(".chapter-nav a:first-child");
+        if (prev && prev.getAttribute("href")) { e.preventDefault(); window.location.href = prev.href; }
+        return;
+      }
+      if ((e.key === "]" && !e.ctrlKey && !e.metaKey && !e.altKey) || (e.altKey && e.key === "ArrowRight")) {
+        const next = document.querySelector(".chapter-nav a:last-child");
+        if (next && next.getAttribute("href")) { e.preventDefault(); window.location.href = next.href; }
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -1400,6 +1569,8 @@
     initReadingTracker();
     initHighlighter();
     initSplitPane();
+    initMobileTopMenu();
+    initKeyboardShortcuts();
 
     // Auto-open collapsible <details> sections when jumping via hash links
     function openHashTarget() {

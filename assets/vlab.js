@@ -141,8 +141,19 @@
   }
 
   function drawLegend(ctx, x, y, items, p) {
+    if (!items || !items.length) return;
     ctx.save();
     ctx.font = "11px 'Segoe UI', sans-serif";
+    let maxW = 0;
+    items.forEach(([label]) => { maxW = Math.max(maxW, ctx.measureText(label).width); });
+    const boxW = maxW + 28, boxH = items.length * 14 + 8;
+    ctx.fillStyle = p.bg;
+    ctx.globalAlpha = 0.88;
+    ctx.fillRect(x - 6, y - 12, boxW, boxH);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = p.grid;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x - 6, y - 12, boxW, boxH);
     items.forEach(([label, col], idx) => {
       const yy = y + idx * 14;
       ctx.fillStyle = col; ctx.fillRect(x, yy - 4, 12, 3);
@@ -601,10 +612,10 @@
         drawLegend(ctx, pad.l + 8, pad.t + 10, [["S(n)", p.amber], ["P1(n)", p.blue], ["Q(n) sau bù " + s.compCap + " μF", p.teal]], p);
         ctx.fillStyle = p.text; ctx.font = "bold 11px 'Segoe UI', sans-serif"; ctx.textAlign = "center"; ctx.fillText("Mục 1.4 Bù Q: S, P1, Q (" + s.compCap + " μF/pha)", w / 2, 15);
       } else {
-        const { xMap, yMap } = drawAxes(ctx, w, h, pad, "n (rpm)", "M (N·m) / s (÷20%)", 0, 1500, 0, 5.2, p);
-        [["Y", p.blue], ["D", p.red]].forEach(([cn, col]) => { const vp = cn === "Y" ? 400 / Math.sqrt(3) : 400; ctx.strokeStyle = col; ctx.lineWidth = s.conn === cn ? 3 : 1.5; ctx.beginPath(); for (let n = 0; n <= 1490; n += 30) { const tau = imTheveninTorque(Math.max(0.005, (1500 - n) / 1500), vp, 36, 42, 31, 42, 520, 4, 50).tau; if (n === 0) ctx.moveTo(xMap(n), yMap(clamp(tau, 0, 5.2))); else ctx.lineTo(xMap(n), yMap(clamp(tau, 0, 5.2))); } ctx.stroke(); });
+        const { xMap, yMap } = drawAxes(ctx, w, h, pad, "n (rpm)", "M (N·m) / s (÷20%)", 0, 1500, 0, 6.8, p);
+        [["Y", p.blue], ["D", p.red]].forEach(([cn, col]) => { const vp = cn === "Y" ? 400 / Math.sqrt(3) : 400; ctx.strokeStyle = col; ctx.lineWidth = s.conn === cn ? 3 : 1.5; ctx.beginPath(); for (let n = 0; n <= 1490; n += 30) { const tau = imTheveninTorque(Math.max(0.005, (1500 - n) / 1500), vp, 36, 42, 31, 42, 520, 4, 50).tau; if (n === 0) ctx.moveTo(xMap(n), yMap(clamp(tau, 0, 6.8))); else ctx.lineTo(xMap(n), yMap(clamp(tau, 0, 6.8))); } ctx.stroke(); });
         ctx.strokeStyle = p.purple; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(xMap(0), yMap(5)); ctx.lineTo(xMap(1500), yMap(0)); ctx.stroke(); ctx.setLineDash([]);
-        drawLegend(ctx, pad.l + 8, pad.t + 10, [["M(n) — Sao Y", p.blue], ["M(n) — Tam giác Δ", p.red], ["Trượt s(n)", p.purple]], p);
+        drawLegend(ctx, pad.l + 8, pad.t + 12, [["M(n) — Sao Y", p.blue], ["M(n) — Tam giác Δ", p.red], ["Trượt s(n)", p.purple]], p);
         ctx.fillStyle = p.text; ctx.font = "bold 11px 'Segoe UI', sans-serif"; ctx.textAlign = "center"; ctx.fillText("Mục 1.2: M(n) & s(n) — So sánh Y vs Δ", w / 2, 15);
       }
     }
@@ -779,7 +790,7 @@
     }).join("");
     return (
       '<div class="vlab-rack-wrap no-print">' +
-        '<div class="vlab-rack-head"><span>🧰 Cụm thiết bị thật Lucas-Nülle trên bàn Lab</span><span class="vlab-inspect-hint-inline">Di chuột / Chuột phải (Mobile: bấm ⓘ)</span></div>' +
+        '<div class="vlab-rack-head"><span>🧰 Cụm thiết bị thật Lucas-Nülle trên bàn Lab</span><span class="vlab-inspect-hint-inline">Bấm ⓘ / nhấn giữ (máy tính: di chuột / chuột phải) để xem giải thích</span></div>' +
         '<div class="vlab-rack-strip">' + cards + '</div>' +
       '</div>'
     );

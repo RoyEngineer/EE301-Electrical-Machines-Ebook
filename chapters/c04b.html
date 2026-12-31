@@ -34,8 +34,24 @@
       <button class="btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
       <button class="btn" id="btnFontUp" type="button" title="Tăng cỡ chữ">A+</button>
       <button class="btn" id="btnTheme" type="button" title="Đổi giao diện Sáng / Sepia / Tối">☀ Sáng</button>
+      <button class="btn topbar-more-btn" id="btnTopMore" type="button" aria-label="Thêm tùy chọn" aria-expanded="false" aria-controls="topMoreMenu">⋮</button>
     </div>
   </header>
+  <div class="topbar-more-menu no-print" id="topMoreMenu" aria-label="Tùy chọn hiển thị &amp; chuyển phòng">
+    <div class="tmm-section-lbl">Hiển thị</div>
+    <div class="tmm-row">
+      <button class="btn active" type="button" data-mobile-act="kw" title="Bật/tắt từ khóa EN">EN</button>
+      <button class="btn" type="button" data-mobile-act="font-down" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" type="button" data-mobile-act="font-up" title="Tăng cỡ chữ">A+</button>
+    </div>
+    <button class="btn" type="button" data-mobile-act="theme" style="justify-content:center;">☀ Sáng</button>
+    <div class="tmm-links">
+      <a class="btn" href="../chapters/ly_thuyet.html">📚 Phòng Lý thuyết</a>
+      <a class="btn" href="../chapters/phong_lab.html">🔬 Phòng Lab</a>
+      <a class="btn" href="../chapters/vlab.html">⚡ Phòng Lab ảo</a>
+      <a class="btn" href="../chapters/search.html">🔍 Tìm kiếm toàn văn</a>
+    </div>
+  </div>
   <aside class="sidebar"><a class="sidebar-brand" href="../index.html" title="Về trang chủ EE 301 · EIU"><span class="sidebar-brand-logo"><img src="../assets/images/eiu_logo.png" alt="Logo Eastern International University (EIU)" /><span class="brand-sep" style="height:32px;"></span><img class="roy-logo" src="../assets/images/roy_logo.png" alt="Logo RoyEngineering" /></span></a><div class="sidebar-room-switch" role="navigation" aria-label="Chuyển phòng học"><a class="room-sw-btn active" href="../chapters/ly_thuyet.html">📚 Lý thuyết</a><a class="room-sw-btn lab" href="../chapters/phong_lab.html">🔬 Phòng Lab</a></div><div class="sidebar-search"><input id="tocSearch" type="search" placeholder="Lọc chương / mục..." /></div><nav class="toc-scroll"><ul class="toc-list"><li class="toc-unit"><a href="../index.html"><span>🏠 Trang chủ</span></a></li><li class="toc-unit"><a href="../chapters/roadmap.html"><span>🧭 Lộ trình & Công thức</span></a></li><li class="toc-unit"><a href="../chapters/quiz.html"><span>📝 Quiz (120 câu)</span></a></li><li class="toc-unit"><a href="../chapters/glossary.html"><span>📖 Từ điển Anh–Việt</span></a></li></ul><div class="sidebar-room-label">📚 Phòng Lý thuyết (15 bài)</div><details class="toc-group"><summary class="toc-group-summary">🌱 Mở đầu &amp; Tổng quan</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="mo_dau"><a href="../chapters/mo_dau.html"><span>Tổng quan môn học &amp; Rubric đánh giá</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">⚡ Chặng 1 · Nền tảng Điện từ &amp; Máy biến áp</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c01"><a href="../chapters/c01.html"><span>Chương 1. Nhập môn Máy điện &amp; Khí cụ điện</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c02a"><a href="../chapters/c02a.html"><span>Chương 2 (Phần 1). Máy biến áp 1 pha &amp; Mạch tương đương</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c02b"><a href="../chapters/c02b.html"><span>Chương 2 (Phần 2). Hiệu suất, OC/SC, Tự ngẫu &amp; MBA 3 pha</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group" open><summary class="toc-group-summary">⚙️ Chặng 2 · Máy điện Một chiều &amp; Không đồng bộ Ba pha</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c03a"><a href="../chapters/c03a.html"><span>Chương 3 (Phần 1). Cấu tạo &amp; Động cơ Một chiều (DC)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c03b"><a href="../chapters/c03b.html"><span>Chương 3 (Phần 2). Máy phát DC, Tổn hao &amp; Hiệu suất</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c04a"><a href="../chapters/c04a.html"><span>Chương 4 (Phần 1). Nhập môn AC &amp; Nguyên lý KĐB 3 pha</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit active" data-unit-id="c04b"><a href="../chapters/c04b.html"><span>Chương 4 (Phần 2). Mô-men, Khởi động &amp; Điều chỉnh tốc độ KĐB</span><span class="toc-badge todo">○</span></a><ul class="toc-sub"><li class=""><a href="#4-5-thevenin-va-mo-men-cuc-dai">4.5. Mạch Thevenin, Mô-men cực đại &amp; Công thức Kloss</a></li><li class="lvl-3"><a href="#4-5b-ba-che-do-lam-viec">4.5B. Ba chế độ làm việc của Máy điện KĐB trên toàn trục tốc độ</a></li><li class=""><a href="#4-6-khoi-dong-kdb">4.6. Bốn phương pháp khởi động động cơ KĐB lồng sóc</a></li><li class=""><a href="#4-7-dieu-chinh-toc-do">4.7. Điều chỉnh tốc độ động cơ KĐB 3 pha</a></li><li class=""><a href="#4-8-so-do-kdb-dac-biet">4.8. Động cơ KĐB đặc biệt: Dahlander, 2 cuộn dây &amp; Mạch Steinmetz</a></li></ul></li></ul></details><details class="toc-group"><summary class="toc-group-summary">🔄 Chặng 3 · Máy điện Đồng bộ, Động cơ 1 pha &amp; Khí cụ điện</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="c05"><a href="../chapters/c05.html"><span>Chương 5. Máy điện Đồng bộ (Synchronous Machines)</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c06"><a href="../chapters/c06.html"><span>Chương 6. Động cơ Cảm ứng 1 pha &amp; Động cơ Vạn năng</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="c07"><a href="../chapters/c07.html"><span>Chương 7. Khí cụ điện Đóng cắt, Bảo vệ &amp; Mạch khởi động</span><span class="toc-badge todo">○</span></a></li></ul></details><details class="toc-group"><summary class="toc-group-summary">📚 Chặng 5 · Kho tra cứu nhanh, Bài tập Ôn thi &amp; Phụ lục</summary><ul class="toc-list"><li class="toc-unit" data-unit-id="plA"><a href="../chapters/plA_congthuc.html"><span>Phụ lục A. Hệ thống Công thức EE 301</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plB"><a href="../chapters/plB_baitap.html"><span>Phụ lục B. Tuyển tập Bài tập &amp; Đề ôn thi có Lời giải</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plC"><a href="../chapters/plC_sosanh.html"><span>Phụ lục C. Bảng So sánh Nhanh &amp; Chẩn đoán lỗi Lab</span><span class="toc-badge todo">○</span></a></li><li class="toc-unit" data-unit-id="plD"><a href="../chapters/plD_thuatngu.html"><span>Phụ lục D. Thuật ngữ Anh–Việt Chuyên ngành</span><span class="toc-badge todo">○</span></a></li></ul></details></nav><div class="sidebar-footer"><strong>EIU</strong> · Thầy Cao Thanh Việt · <strong>RoyEngineering</strong></div></aside>
   <div class="study-drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="study-drawer" id="studyDrawer" aria-label="Tiện ích học tập và đánh dấu">
@@ -68,6 +84,13 @@
         </div>
       </div>
       <div class="drawer-section" style="border-bottom:none;">
+        <h4>⌨ Phím tắt nhanh (Desktop)</h4>
+        <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.65;">
+          <code>/</code> Tìm kiếm · <code>Alt+S</code> Bật/tắt 2 cột<br/>
+          <code>Alt+1–4</code> Đổi tab cột phải · <code>[</code> / <code>]</code> Chương trước/sau
+        </div>
+      </div>
+      <div class="drawer-section" style="border-bottom:none;">
         <h4>Phòng học &amp; Công cụ tra cứu</h4>
         <div style="display:flex;flex-direction:column;gap:6px;">
           <a class="btn" href="../chapters/ly_thuyet.html">📚 Phòng Lý thuyết (15 bài)</a>
@@ -91,7 +114,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 2 · Chương 4B</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~14 phút đọc · 4 hình</span>
+            <span class="read-time">⏱ ~16 phút đọc · 4 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             
@@ -145,10 +168,10 @@
   </ul>
 </div>
 
-<figure class="ebook-figure"><img src="../assets/images/svg/ch04_torque_speed_r2.svg" loading="lazy" alt="Hình 4.4. Đặc tính cơ T(n) của động cơ KĐB 3 pha và ảnh hưởng khi tăng điện trở phụ rotor R₂" /><figcaption>Hình 4.4. Đặc tính cơ T(n) của động cơ KĐB 3 pha và ảnh hưởng khi tăng điện trở phụ rotor R₂</figcaption></figure>
+<figure class="ebook-figure"><img src="../assets/images/svg/ch04_torque_speed_r2.svg" loading="lazy" alt="Hình 4.4. Đặc tính cơ T(n) của động cơ KĐB 3 pha và ảnh hưởng khi tăng điện trở phụ rotor R₂" width="720" height="300" /><figcaption>Hình 4.4. Đặc tính cơ T(n) của động cơ KĐB 3 pha và ảnh hưởng khi tăng điện trở phụ rotor R₂</figcaption></figure>
 
 <h3 id="4-5b-ba-che-do-lam-viec">4.5B. Ba chế độ làm việc của Máy điện KĐB trên toàn trục tốc độ</h3>
-<figure class="ebook-figure"><img src="../assets/images/svg/ch04_im_operating_modes.svg" loading="lazy" alt="Hình 4.4B. Ba chế độ làm việc của Máy điện KĐB: Hãm ngược, Động cơ và Máy phát" /><figcaption>Hình 4.4B. Ba chế độ làm việc của Máy điện KĐB 3 pha trên toàn trục tốc độ \(n\) / hệ số trượt \(s\)</figcaption></figure>
+<figure class="ebook-figure"><img src="../assets/images/svg/ch04_im_operating_modes.svg" loading="lazy" alt="Hình 4.4B. Ba chế độ làm việc của Máy điện KĐB: Hãm ngược, Động cơ và Máy phát" width="840" height="296" /><figcaption>Hình 4.4B. Ba chế độ làm việc của Máy điện KĐB 3 pha trên toàn trục tốc độ \(n\) / hệ số trượt \(s\)</figcaption></figure>
 <ul>
   <li><strong>1. Chế độ Động cơ (\(0 &lt; s &lt; 1\), \(0 &lt; n &lt; n_s\)):</strong> máy nhận điện năng từ lưới sinh mô-men kéo tải. Chia làm hai nhánh: <em>nhánh ổn định</em> (\(0 &lt; s &lt; s_{\max}\), có \(\frac{dT}{dn} &lt; 0\) — tải tăng làm tốc độ giảm nhẹ để tăng mô-men cân bằng) và <em>nhánh không ổn định</em> (\(s_{\max} &lt; s &lt; 1\) — nếu tải vượt \(T_{\max}\) động cơ sẽ kẹt dừng).</li>
   <li><strong>2. Chế độ Máy phát (\(s &lt; 0\), \(n &gt; n_s\)):</strong> khi tua-bin gió hoặc động cơ sơ cấp kéo rotor quay nhanh hơn từ trường quay, mô-men điện từ đổi dấu (\(T &lt; 0\)) → máy <strong>bơm công suất tác dụng \(P\) ngược lên lưới</strong> (vẫn cần lưới hoặc tụ điện cung cấp công suất phản kháng \(Q\) từ hóa).</li>
@@ -266,7 +289,7 @@
   </div>
 </figure>
 
-<figure class="ebook-figure"><img src="../assets/images/svg/ch04_starters.svg" loading="lazy" alt="Hình 4.5. So sánh nhanh 4 phương pháp khởi động động cơ KĐB 3 pha (DOL, Cuộn kháng, Tự ngẫu, Y–Δ)" /><figcaption>Hình 4.5. So sánh nhanh 4 phương pháp khởi động động cơ KĐB 3 pha (DOL, Cuộn kháng, Tự ngẫu, Y–Δ)</figcaption></figure>
+<figure class="ebook-figure"><img src="../assets/images/svg/ch04_starters.svg" loading="lazy" alt="Hình 4.5. So sánh nhanh 4 phương pháp khởi động động cơ KĐB 3 pha (DOL, Cuộn kháng, Tự ngẫu, Y–Δ)" width="780" height="240" /><figcaption>Hình 4.5. So sánh nhanh 4 phương pháp khởi động động cơ KĐB 3 pha (DOL, Cuộn kháng, Tự ngẫu, Y–Δ)</figcaption></figure>
 <div class="symbol-legend">
   <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Khởi động &amp; Tải cơ)</div>
   <ul>
@@ -290,7 +313,7 @@
   <li><strong>Thay đổi tần số giữ tỷ lệ \(U/f = \text{const}\) (Biến tần — VFD):</strong> phương pháp <strong>hiện đại và hiệu quả nhất</strong>. Giữ \(U/f\) không đổi giúp từ thông khe hở không khí \(\Phi_m \propto E/f\) không đổi → không bị bão hòa lõi thép, giữ nguyên mô-men cực đại \(T_{\max}\) trong toàn dải dưới tần số định mức!</li>
 </ol>
 
-<figure class="ebook-figure"><img src="../assets/images/svg/ch04_uf_control.svg" loading="lazy" alt="Hình 4.6. Họ đặc tính cơ khi điều khiển biến tần giữ U/f = const" /><figcaption>Hình 4.6. Họ đặc tính cơ khi điều khiển biến tần giữ U/f = const</figcaption></figure>
+<figure class="ebook-figure"><img src="../assets/images/svg/ch04_uf_control.svg" loading="lazy" alt="Hình 4.6. Họ đặc tính cơ khi điều khiển biến tần giữ U/f = const" width="720" height="294" /><figcaption>Hình 4.6. Họ đặc tính cơ khi điều khiển biến tần giữ U/f = const</figcaption></figure>
 
 <h2 id="4-8-so-do-kdb-dac-biet">4.8. Động cơ KĐB đặc biệt: Dahlander, 2 cuộn dây &amp; Mạch Steinmetz</h2>
 <p>Theo tài liệu thực hành gốc (<code>4+5. Three phase Induction Machines-References.docx</code>), ngoài động cơ KĐB 1 cấp tốc độ thông thường còn có 3 cấu hình rất hay gặp trong công nghiệp và bài Lab 4–5:</p>
@@ -299,6 +322,20 @@
   <li><strong>2. Động cơ 2 cuộn dây stator phân biệt:</strong> đặt 2 bộ dây quấn độc lập hoàn toàn trên cùng lõi stator → cho phép tạo 2 cấp tốc độ bất kỳ (ví dụ 4/6 cực hoặc 4/8 cực, không bắt buộc tỷ lệ 2:1). <em>Quy tắc an toàn:</em> tuyệt đối không cấp nguồn đồng thời cả 2 cuộn!</li>
   <li><strong>3. Động cơ KĐB mạch Steinmetz:</strong> là cách đấu để chạy một động cơ KĐB 3 pha bằng <strong>nguồn xoay chiều 1 pha</strong> bằng cách mắc thêm một <strong>tụ điện dịch pha</strong> giữa 2 đầu cực còn lại (thường chọn \(C \approx 60\text{--}70\,\mu\text{F}\) cho mỗi kW ở lưới 220 V). Cách này tiện lợi khi không có lưới 3 pha nhưng mô-men khởi động giảm mạnh và công suất hữu ích chỉ còn khoảng <strong>70–80%</strong> định mức.</li>
 </ul>
+
+
+<div class="callout-box callout-lienhe">
+  <div class="callout-title">🔗 LIÊN HỆ KIẾN THỨC NỀN &amp; CÂU HỎI THẦY HAY HỎI THÊM</div>
+  <div class="callout-body">
+    <p><strong>Cầu nối Định lý Thevenin &amp; Biến tần VFD (Điện tử công suất):</strong> Việc rút gọn nhánh \(V_{TH}, R_{TH}, X_{TH}\) tách riêng vòng rotor giúp lấy đạo hàm tìm nhanh \(s_{\max}\) và \(\tau_{\max}\). Ở biến tần VFD, luật <strong>\(U/f = \text{const}\)</strong> giữ từ thông \(\Phi_m \approx \text{const}\) để mô-men cực đại không đổi dưới tần số định mức; khi \(f &gt; 50\text{ Hz}\) giữ \(U = U_{\text{đm}}\) là vùng <em>suy giảm từ thông (Field Weakening)</em> — tương tự giảm \(I_F\) ở động cơ DC (<a href="c03a.html">Chương 3A</a>).</p>
+    <div class="qa-bridge">
+      <p><strong>Hỏi nhanh 1: Khi nào TUYỆT ĐỐI không được dùng khởi động Sao–Tam giác (Y–Δ)?</strong><br/>
+        → (a) Động cơ ghi nhãn <code>230/400 V</code> trên lưới 400 V (chỉ được đấu Y, đấu Δ sẽ cháy cuộn dây!); (b) Tải khởi động nặng (máy nghiền, băng tải đầy tải) vì Y làm \(\tau_{\text{st}}\) giảm còn 1/3 khiến rotor không đề nổi.</p>
+      <p><strong>Hỏi nhanh 2: Bù tụ nâng \(\cos\varphi\) có làm giảm điện năng tiêu thụ kWh của chính động cơ không?</strong><br/>
+        → <strong>Không.</strong> Động cơ vẫn tiêu thụ đúng công suất tác dụng \(P\). Lợi ích của tụ bù là triệt tiêu \(Q\) tại chỗ → giảm dòng tổng \(I_L\), giảm tổn hao đường dây \(3I_L^2 R_{\text{dây}}\), giảm sụt áp và tránh bị điện lực phạt tiền công suất phản kháng (kVARh). Liên kết tiếp với <a href="c07.html">Chương 7</a> và <a href="lab04_kdb1.html">Lab 4–5</a>.</p>
+    </div>
+  </div>
+</div>
 
       </div>
       <div class="chapter-nav"><a class="btn" href="c04a.html">← Chương 4 (Phần 1). Nhập môn AC &amp; Nguyên lý KĐB 3 pha</a><a class="btn" href="c05.html">Chương 5. Máy điện Đồng bộ (Synchronous Machines) →</a></div>
@@ -375,8 +412,11 @@
       </div>
       <textarea class="sp-note-area" id="spNoteArea" placeholder="Ghi nhanh ý thầy giảng, mẹo giải bài hoặc chỗ cần hỏi lại trên lớp... (tự động lưu theo từng bài)"></textarea>
       <div class="sp-note-actions">
-        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ trong trình duyệt</span>
-        <button class="btn" id="spCopyNote" type="button">📋 Copy ghi chú</button>
+        <span style="font-size:0.74rem;color:var(--text-muted);">Lưu cục bộ</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn" id="spExportAllNotes" type="button" title="Tải toàn bộ ghi chú &amp; highlight các chương ra file .md">⬇ Xuất (.md)</button>
+          <button class="btn" id="spCopyNote" type="button">📋 Copy</button>
+        </div>
       </div>
       <div class="sp-hl-heading">🖍 Highlight của trang này</div>
       <ul class="hl-list" id="spPageHlList"></ul>
