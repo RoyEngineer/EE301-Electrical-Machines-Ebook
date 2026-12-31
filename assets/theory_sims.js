@@ -999,6 +999,8 @@
     void raf;
   }
 
+  window.EE301_THEORY_SIM_API = { SIMS, clamp, fmt, arrow, roundRect, axes };
+
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".theory-sim[data-sim]").forEach(mountSim);
   });

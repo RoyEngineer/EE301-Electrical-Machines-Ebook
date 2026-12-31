@@ -1202,13 +1202,14 @@
       }
       visualList.innerHTML = "";
       sims.forEach((simEl, idx) => {
-        const title = headingBefore(simEl) || `Mô phỏng tương tác #${idx + 1}`;
+        const renderedTitle = simEl.querySelector(".tsim-head strong")?.textContent.trim();
+        const title = renderedTitle || headingBefore(simEl) || `Mô phỏng tương tác #${idx + 1}`;
         const card = document.createElement("div");
         card.className = "sp-card";
         const head = document.createElement("div");
         head.className = "sp-card-head";
         const lbl = document.createElement("span");
-        lbl.textContent = "🚀 Mô phỏng · " + title;
+        lbl.textContent = renderedTitle ? title : "🚀 Mô phỏng · " + title;
         const jump = document.createElement("button");
         jump.type = "button";
         jump.className = "sp-jump";
