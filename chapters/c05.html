@@ -114,7 +114,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 3 · Chương 5</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~17 phút đọc · 4 hình</span>
+            <span class="read-time">⏱ ~18 phút đọc · 4 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             
@@ -186,8 +186,9 @@
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch05_sync_equiv_phasor.svg" loading="lazy" alt="Giản đồ pha máy phát đồng bộ" width="800" height="270" /><figcaption>Hình 5.2. Giản đồ pha máy phát đồng bộ với tải cảm (PF trễ), thuần trở (PF = 1) và tải dung (PF sớm)</figcaption></figure>
 
-<p><strong>Công suất và góc tải \(\delta\) (power angle):</strong> Khi bỏ qua \(R_A\), công suất tác dụng và mô-men điện từ của máy đồng bộ cực ẩn là:</p>
-<div class="math-block">\[P_{\text{conv}} \approx P_{\text{out}} = \frac{3 V_\phi E_A}{X_S} \sin\delta, \qquad \tau_{\text{ind}} = \frac{3 V_\phi E_A}{\omega_m X_S} \sin\delta\]</div>
+<p><strong>Công suất và góc tải \(\delta\) (power angle):</strong> Khi bỏ qua \(R_A\), cả công suất tác dụng \(P\) lẫn công suất phản kháng \(Q\) của máy đồng bộ cực ẩn đều đọc thẳng từ biên độ \(E_A\) và góc \(\delta\):</p>
+<div class="math-block">\[P_{\text{conv}} \approx P_{\text{out}} = \frac{3 V_\phi E_A}{X_S} \sin\delta, \qquad Q_{\text{out}} = \frac{3 V_\phi}{X_S}\!\left(E_A\cos\delta - V_\phi\right), \qquad \tau_{\text{ind}} = \frac{3 V_\phi E_A}{\omega_m X_S} \sin\delta\]</div>
+<p><em>Nhìn công thức \(Q_{\text{out}}\) thấy ngay bản chất đường cong V:</em> khi \(E_A\cos\delta &gt; V_\phi\) (quá kích từ) thì \(Q_{\text{out}} &gt; 0\) (máy phát bơm \(Q\) ra lưới, hay động cơ chạy PF sớm như tụ bù!); khi \(E_A\cos\delta &lt; V_\phi\) (thiếu kích từ) thì \(Q_{\text{out}} &lt; 0\) (hút \(Q\) từ lưới).</p>
 <p>Mô-men đạt cực đại (<strong>pull-out torque</strong>) tại \(\delta = 90^\circ\). Nếu tải cơ vượt quá ngưỡng này, máy sẽ bị <strong>mất đồng bộ</strong> (lose synchronism).</p>
 
 <p><strong>Giản đồ dòng công suất, 4 nhóm tổn hao &amp; Tương tác từ trường (Slide Ch.5, tr.23–32):</strong></p>
@@ -203,14 +204,16 @@
   <li><strong>Đặc tính không tải OCC \(E_0 = f(I_{kt})\)</strong> (\(I = 0, n = n_s\)): mang dạng đường cong từ hóa \(B(H)\) của lõi thép (bão hòa ở \(I_{kt}\) lớn).</li>
   <li><strong>Đặc tính ngắn mạch SCC \(I_n = f(I_{kt})\)</strong> (\(U = 0, f = f_{\text{đm}}\)) &amp; <strong>Tỷ số ngắn mạch \(K_n\) (SCR):</strong> Vì khi ngắn mạch mạch thuần cảm (\(\psi \approx 90^\circ\)), phản ứng phần ứng <em>khử từ hoàn toàn</em> nên lõi thép không bị bão hòa → đường SCC là <strong>đường thẳng tuyến tính</strong>! Tỷ số ngắn mạch đo độ cứng của máy phát:
     \[K_n = \frac{I_{n0}}{I_{\text{đm}}}\]
-    trong đó \(I_{n0}\) là dòng ngắn mạch ứng với đúng dòng kích từ \(I_{kt0}\) tạo ra \(E_0 = E_{\text{đm}}\) lúc không tải.</li>
+    trong đó \(I_{n0}\) là dòng ngắn mạch ứng với đúng dòng kích từ \(I_{kt0}\) tạo ra \(E_0 = E_{\text{đm}}\) lúc không tải. Từ cặp đường OCC &amp; SCC tại cùng một dòng kích từ \(I_F\), ta suy ra ngay điện kháng đồng bộ chưa bão hòa và liên hệ nghịch đảo với \(K_n\):
+    \[Z_S = \frac{E_{A,\text{oc}}(I_F)}{I_{A,\text{sc}}(I_F)} \approx X_S, \qquad X_{S,pu} = \frac{1}{K_n}\]
+  </li>
   <li><strong>Đặc tính ngoài \(U = f(I)\)</strong> (\(I_{kt} = \text{const}, n = n_s, \cos\varphi = \text{const}\)): với <em>tải cảm</em>, phản ứng phần ứng khử từ khiến \(U\) giảm mạnh (\(\text{VR} &gt; 0\)); với <em>tải trở</em>, \(U\) giảm nhẹ; với <em>tải dung</em>, phản ứng phần ứng <strong>trợ từ</strong> khiến \(U\) tăng lên (\(\text{VR} &lt; 0\)).</li>
   <li><strong>Đặc tính điều chỉnh \(I_{kt} = f(I)\)</strong> (giữ \(U = U_{\text{đm}}\)): muốn ổn định áp khi tăng tải, tải cảm phải tăng \(I_{kt}\) mạnh (gấp <strong>\(1.7\text{--}2.2\,I_{kt0}\)</strong>), tải trở tăng nhẹ, còn tải dung phải <em>giảm</em> \(I_{kt}\). (Trên thực tế nhiệm vụ này do bộ tự động điều chỉnh kích từ <strong>AVR</strong> đảm nhiệm).</li>
 </ol>
 <div class="symbol-legend">
   <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Công suất, Từ trường &amp; Đặc tính đồng bộ)</div>
   <ul>
-    <li>\(\tau_{\text{app}},\, \tau_{\text{ind}}\): Mô-men cơ đặt vào &amp; mô-men điện từ (\(\text{N·m}\))</li>
+    <li>\(\tau_{\text{app}},\, \tau_{\text{ind}}\): Mô-men cơ đặt vào &amp; mô-men điện từ (\(\text{N}\!\cdot\!\text{m}\))</li>
     <li>\(\gamma\): Góc lệch pha giữa \(\vec{E}_A\) và \(\vec{I}_A\) (\({}^\circ\)/rad)</li>
     <li>\(\theta\): Góc lệch pha giữa \(\vec{V}_\phi\) và \(\vec{I}_A\) (\({}^\circ\)/rad)</li>
     <li>\(P_{\text{out}},\, Q_{\text{out}}\): Công suất tác dụng (\(\text{W}\)) &amp; phản kháng (\(\text{var}\))</li>
@@ -232,7 +235,7 @@
 
 <p><strong>Chia tải công suất tác dụng &amp; Độ sụt tốc độ (Speed Droop — Slide Ch.5, tr.18):</strong> Khi nhiều máy phát vận hành song song trên hệ thống tần số \(f_{\text{sys}}\), công suất tác dụng \(P_j\) mà máy phát thứ \(j\) cung cấp cho tải tuân theo đặc tính độ dốc tần số–công suất:</p>
 <div class="math-block">\[P_j = s_{Pj}\,(f_{nlj} - f_{\text{sys}}), \qquad s_{Pj} = \frac{P_{2j}}{f_{nlj} - f_{flj}}, \qquad \text{SD} = \frac{n_{nl} - n_{fl}}{n_{fl}} \times 100\%\]</div>
-<p>Trong đó: \(f_{nlj}, f_{flj}\) lần lượt là tần số không tải và đầy tải của máy thứ \(j\); \(f_{\text{sys}}\) là tần số lưới; \(s_{Pj}\) là độ dốc đường đặc tính công suất; \(P_{2j}\) là công suất định mức; \(\text{SD}\) là độ sụt tốc độ (speed droop, %).</p>
+<p>Trong đó: \(f_{nlj}, f_{flj}\) lần lượt là tần số không tải và đầy tải của máy thứ \(j\); \(f_{\text{sys}}\) là tần số lưới; \(s_{Pj}\) là độ dốc đường đặc tính công suất; \(P_{2j}\) là công suất định mức; \(\text{SD}\) là độ sụt tốc độ (speed droop, %). <em>Tính đối xứng khi vận hành song song:</em> hoàn toàn tương tự đặc tính <strong>\(P\text{--}f\) (Speed Droop)</strong> chia tải tác dụng \(P\) nhờ điều tốc van hơi, đặc tính <strong>\(Q\text{--}V\) (Voltage Droop)</strong> chia tải phản kháng \(Q\) giữa các máy phát nhờ chỉnh dòng kích từ \(I_F\) (bộ AVR).</p>
 
 <figure class="ebook-figure">
   <figcaption>Bảng 5.2. So sánh 3 phương pháp Hòa đồng bộ bằng 3 đèn (<code>6. References.docx</code> &amp; Lab 6)</figcaption>

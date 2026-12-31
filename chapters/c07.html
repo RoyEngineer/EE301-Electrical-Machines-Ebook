@@ -114,7 +114,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 3 · Chương 7</span>
             <span class="lvl-pill lvl-basic">🟢 Cơ bản</span>
-            <span class="read-time">⏱ ~16 phút đọc · 2 hình</span>
+            <span class="read-time">⏱ ~17 phút đọc · 2 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -197,6 +197,22 @@
   <li><strong>\(I_{cu}\) (Breaking capacity):</strong> dòng cắt ngắn mạch giới hạn lớn nhất mà CB có thể ngắt an toàn mà không nổ hỏng.</li>
 </ul>
 
+<figure class="ebook-figure">
+  <figcaption>Bảng 7.1B. Phân biệt 3 đường cong cắt từ của MCB (Type B / C / D theo IEC 60898-1)</figcaption>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Loại MCB</th><th>Ngưỡng cắt từ tức thời</th><th>Ứng dụng điển hình</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Type B</strong></td><td>\(3\text{--}5\, I_n\)</td><td>Tải thuần trở, đèn chiếu sáng, ổ cắm dân dụng, đường dây dài</td></tr>
+        <tr><td><strong>Type C</strong></td><td>\(5\text{--}10\, I_n\)</td><td>Tải cảm nhỏ, điều hòa, động cơ gia dụng, tủ phân phối chung</td></tr>
+        <tr><td><strong>Type D</strong></td><td>\(10\text{--}20\, I_n\)</td><td>Động cơ công nghiệp dòng khởi động lớn, máy biến áp, máy hàn</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+<p><strong>Ba điều kiện kiểm tra khi chọn CB cho động cơ (nối trực tiếp công thức \(I_{\text{sc}}\) từ <a href="c02b.html">Chương 2B</a>):</strong></p>
+<div class="math-block">\[I_n \ge (1.25\text{--}1.5)\,I_{FL}, \qquad I_i &gt; k_{\text{at}}\,I_{\text{st}}, \qquad I_{cu} \ge I_{\text{sc}} = \frac{100}{u_n\%}\,I_{\text{đm,MBA}}\]</div>
+
 <p><strong>ELCB / RCCB (chống dòng rò đất — Slide Ch.7, tr.9–10):</strong> so sánh dòng điện đi (dây pha L) và về (dây trung tính N) qua một lõi biến dòng thứ tự không (ZCT) quấn <strong>cuộn dò (search coil)</strong>. Khi bình thường \(I_L = I_N \Rightarrow\) từ thông tổng bằng 0. Khi có rò điện ra vỏ/đất (hoặc người chạm điện), \(I_L \ne I_N \Rightarrow\) xuất hiện tín hiệu cảm ứng đưa qua <strong>bộ khuếch đại</strong> kích <strong>cuộn cắt (trip coil)</strong> mở CB trong vài chục mili-giây (loại bảo vệ người thường có ngưỡng <strong>30 mA</strong>). Trên mặt thiết bị luôn có <strong>nút Test (T)</strong> nối một điện trở nội giả lập dòng rò để kiểm tra định kỳ độ nhạy cắt.</p>
 <div class="symbol-legend">
   <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; chữ viết tắt Khí cụ điện (Chương 7)</div>
@@ -244,6 +260,8 @@
   <li><strong>Contactor (K):</strong> đóng cắt vận hành bình thường từ xa (nút Start/Stop, PLC).</li>
   <li><strong>Rơ-le nhiệt (OL):</strong> phát hiện quá tải dài hạn và cắt cuộn K qua tiếp điểm 95–96.</li>
 </ul>
+<p><strong>Bộ công thức chọn nhanh trọn bộ khí cụ cho 1 động cơ 3 pha (tổng hợp thực chiến):</strong></p>
+<div class="math-block">\[Q_{\text{nhiệt}} = I^2 R t, \qquad I_{\text{fuse}} = 1.25\,I_{FL}, \qquad I_{\text{KM (AC-3)}} \ge I_{FL}, \qquad I_{\text{set,OL}} = \begin{cases} I_{FL} &amp; \text{(đặt dây nguồn)} \\ I_{FL}/\sqrt{3} \approx 0.58\,I_{FL} &amp; \text{(trong nhánh pha }\Delta\text{)} \end{cases}\]</div>
 <p><strong>4 ưu điểm thực tế của tổ hợp CB + Contactor + OL (Slide Ch.7, tr.15–16):</strong> (1) giảm bảo trì vì không phải thay cầu chì cháy; (2) khôi phục cấp điện nhanh sau khi xử lý sự cố; (3) cắt đồng thời cả 3 pha (tránh hiện tượng <em>mất pha / single-phasing</em> gây cháy động cơ); (4) bảo vệ trọn vẹn cả quá tải, ngắn mạch tổng trở cao lẫn ngắn mạch trực tiếp. Trên đồ thị phối hợp bảo vệ (Slide tr.16), đặc tuyến dòng cắt của <strong>OL</strong> nằm dưới đường <strong>giới hạn chịu nhiệt của cáp</strong> nhưng nằm trên <strong>đường dòng khởi động động cơ</strong> (1–10 s), còn móc từ của CB cắt tức thời (20–30 ms) tại vùng dòng lớn hơn dòng khởi động.</p>
 <p><strong>Trình tự tiếp điểm trong mạch DOL &amp; Sao–Tam giác Y–Δ (Slide Ch.7, tr.16–17):</strong> Trong mạch <em>DOL</em>, nhấn <code>Start</code> cấp điện cho cuộn <code>KM1</code> và tiếp điểm phụ NO của <code>KM1</code> song song nút <code>Start</code> thực hiện <em>tự giữ</em>. Trong mạch <em>Y–Δ</em>, nhấn <code>Start</code> kích đồng thời <code>K1T</code> (timer ON-delay), <code>KM1</code> (chính) và <code>KM3</code> (nối Sao); hết thời gian đặt trước, tiếp điểm NC định thời của <code>K1T</code> mở cuộn <code>KM3</code> và tiếp điểm NO định thời đóng cuộn <code>KM2</code> (nối Tam giác) — luôn đi qua cặp tiếp điểm <strong>khóa chéo NC</strong> giữa <code>KM2</code> và <code>KM3</code>!</p>
 

@@ -114,7 +114,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 1 · Chương 2B</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~21 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~22 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -149,10 +149,15 @@
 <div class="math-block">\[\eta = \frac{P_{\text{out}}}{P_{\text{in}}} \times 100\% = \frac{P_{\text{out}}}{P_{\text{out}} + P_{\text{core}} + P_{\text{cu}}} \times 100\%\]</div>
 <p>Trong đó \(P_{\text{out}} = V_2 I_2 \cos\varphi\), tổn hao lõi thép \(P_{\text{core}}\) gần như không đổi theo tải, còn tổn hao đồng \(P_{\text{cu}} = I_2^2 R_{eq2}\) tỷ lệ bình phương dòng tải. Hiệu suất đạt cực đại khi \(P_{\text{cu}} = P_{\text{core}}\), tương ứng với <strong>hệ số tải tối ưu \(\beta_{\max}\)</strong>:</p>
 <div class="math-block">\[\beta = \frac{I_2}{I_{2,\text{đm}}} = \frac{S}{S_{\text{đm}}}, \qquad \eta(\beta) = \frac{\beta S_{\text{đm}}\cos\varphi}{\beta S_{\text{đm}}\cos\varphi + P_{\text{core}} + \beta^2 P_{\text{cu,fl}}}, \qquad \beta_{\max} = \sqrt{\frac{P_{\text{core}}}{P_{\text{cu,fl}}}}\]</div>
+<p><em>Chứng minh nhanh \(\beta_{\max}\):</em> hiệu suất đạt cực đại khi tổng tổn hao trên mỗi đơn vị công suất \(\frac{P_{\text{core}}}{\beta} + \beta P_{\text{cu,fl}}\) cực tiểu. Lấy đạo hàm theo \(\beta\) và cho bằng \(0\): \(-\frac{P_{\text{core}}}{\beta^2} + P_{\text{cu,fl}} = 0 \implies P_{\text{core}} = \beta_{\max}^2 P_{\text{cu,fl}} \implies \beta_{\max} = \sqrt{P_{\text{core}}/P_{\text{cu,fl}}}\).</p>
+<p><strong>Hiệu suất cả ngày (All-Day / Energy Efficiency — MBA phân phối đóng điện 24 giờ):</strong> vì lõi thép có điện liên tục 24/24 còn tải thay đổi từng giờ \(t_i\), ta đánh giá bằng tỷ số năng lượng (kWh):</p>
+<div class="math-block">\[\eta_{\text{ngày}} = \frac{\sum P_{\text{out},i}\,t_i}{\sum P_{\text{out},i}\,t_i + 24\,P_{\text{core}} + \sum \beta_i^2 P_{\text{cu,fl}}\,t_i} \times 100\%\]</div>
 
 <p><strong>Hệ đơn vị tương đối (Per-Unit System) &amp; Điện áp ngắn mạch phần trăm \(u_n\%\) (Slide Ch.2, tr.33 &amp; tr.36):</strong></p>
 <p>Trong hệ thống điện lực, người ta quy đổi mọi đại lượng về dạng không thứ nguyên (<code>pu</code>) để loại bỏ bước nhân/chia tỷ số vòng dây \(a\) khi giải mạch nhiều cấp điện áp:</p>
 <div class="math-block">\[I_{\text{base}} = \frac{S_{\text{base}}}{V_{\text{base}}}, \qquad Z_{\text{base}} = \frac{V_{\text{base}}^2}{S_{\text{base}}}, \qquad Z_{pu} = \frac{Z_{\Omega}}{Z_{\text{base}}} = R_{pu} + jX_{pu}\]</div>
+<div class="math-block">\[Z_{pu,\text{mới}} = Z_{pu,\text{cũ}}\left(\frac{V_{\text{base,cũ}}}{V_{\text{base,mới}}}\right)^2\left(\frac{S_{\text{base,mới}}}{S_{\text{base,cũ}}}\right), \qquad I_{\text{sc,sự cố}} = \frac{100}{u_n\%}\,I_{\text{đm}}\]</div>
+<p><em>Liên hệ trực tiếp sang <a href="c07.html">Chương 7</a>:</em> Công thức \(I_{\text{sc,sự cố}} = \frac{100}{u_n\%}I_{\text{đm}}\) dùng để ước lượng nhanh dòng ngắn mạch thanh cái hạ áp ngay sau MBA — cơ sở bắt buộc để chọn khả năng cắt ngắn mạch \(I_{cu}\) của MCB/MCCB!</p>
 <p>Từ thí nghiệm ngắn mạch, <strong>điện áp ngắn mạch phần trăm</strong> được tách thành thành phần điện trở và điện kháng:</p>
 <div class="math-block">\[u_n\% = \frac{V_{sc}}{V_{1,\text{đm}}}\times 100\% = \sqrt{(u_{nr}\%)^2 + (u_{nx}\%)^2}, \qquad u_{nr}\% = \frac{I_{\text{đm}} R_{eq}}{V_{\text{đm}}}\times 100\%, \qquad u_{nx}\% = \frac{I_{\text{đm}} X_{eq}}{V_{\text{đm}}}\times 100\%\]</div>
 <p><strong>Công thức tính nhanh độ điều chỉnh điện áp gần đúng:</strong></p>
@@ -308,6 +313,10 @@
 </figure>
 
 <p><strong>Quy ước ký hiệu MBA 3 dây quấn (<code>1. Transformer-References.docx</code>):</strong> Ngoài sơ cấp (<code>A, B, C / X, Y, Z / O</code>) và thứ cấp (<code>a, b, c / x, y, z / o</code>), cuộn dây điện áp trung bình được ký hiệu đầu đầu <code>A<sub>m</sub>, B<sub>m</sub>, C<sub>m</sub></code>, đầu cuối <code>X<sub>m</sub>, Y<sub>m</sub>, Z<sub>m</sub></code> và trung tính <code>O<sub>m</sub></code>.</p>
+
+<p><strong>Vận hành song song 2 MBA (4 điều kiện bắt buộc &amp; Chia tải theo \(u_n\%\)):</strong> Để ghép song song hai MBA mà không sinh dòng cân bằng lớn, bắt buộc: (1) <em>cùng tỷ số biến áp</em> (chênh lệch \(\le 0.5\%\)), (2) <em>cùng tổ đấu dây</em> (vector group / góc lệch pha), (3) <em>cùng cực tính</em> và (4) <em>gần bằng nhau về \(u_n\%\)</em> (lệch \(\le 10\%\)). Khi đó tải tổng \(S_{\text{tải}}\) tự chia cho hai MBA theo tỷ lệ nghịch với \(u_n\%\):</p>
+<div class="math-block">\[\frac{S_A}{S_B} = \frac{S_{\text{đm},A}}{S_{\text{đm},B}} \cdot \frac{u_{nB}\%}{u_{nA}\%}\]</div>
+<p><em>Hệ quả:</em> máy có \(u_n\%\) <strong>nhỏ hơn</strong> sẽ mang tải nặng hơn (dễ quá tải trước!), do đó hai máy ghép song song nên có \(u_n\%\) gần bằng nhau.</p>
 
 <div class="callout-box callout-vidu">
   <div class="callout-title">📌 VÍ DỤ 1.5 &amp; 1.6 (SLIDE CH.2, TR.62–65): MBA 3 PHA Δ–Y</div>

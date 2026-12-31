@@ -114,7 +114,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 3 · Chương 6</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~11 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~12 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -159,7 +159,7 @@
 <div class="symbol-legend">
   <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Động cơ KĐB 1 pha)</div>
   <ul>
-    <li>\(T_f,\, T_b,\, T_{\text{net}},\, T_{\text{st}}\): Mô-men thuận, ngược, tổng &amp; khởi động (\(\text{N·m}\))</li>
+    <li>\(T_f,\, T_b,\, T_{\text{net}},\, T_{\text{st}}\): Mô-men thuận, ngược, tổng &amp; khởi động (\(\text{N}\!\cdot\!\text{m}\))</li>
     <li>\(s_f / s_{\text{pos}},\, s_b / s_{\text{neg}}\): Hệ số trượt thuận (\(s\)) &amp; ngược (\(2-s\))</li>
     <li>\(B_m,\, \theta,\, \omega\): Biên độ từ cảm (\(\text{T}\)), góc không gian (\(\text{rad}\)), tần số góc \(2\pi f\) (\(\text{rad/s}\))</li>
     <li>\(\vec{V}_{\text{sta}},\, \vec{I}_{\text{sta}},\, \vec{I}_{\text{sta}}^*\): Áp (\(\text{V}\)), dòng (\(\text{A}\)) &amp; liên hợp phức dòng stator</li>
@@ -199,7 +199,10 @@
 
 <p><strong>Phân tích giản đồ pha khởi động &amp; Công tắc ly tâm (Slide Ch.6, tr.19–33):</strong></p>
 <ul>
-  <li><strong>Lệch pha dòng điện lúc khởi động:</strong> Cuộn chính có dây to, điện kháng lớn (\(X_L\) cao, \(R\) thấp) nên dòng \(I_{\text{main}}\) trễ áp khoảng <strong>\(60^\circ\)</strong>. Ở động cơ <em>tách pha điện trở</em>, cuộn phụ dây nhỏ (\(R\) cao, \(X_L\) thấp) có dòng \(I_{\text{aux}}\) trễ áp ~<strong>\(30^\circ\)</strong> → góc lệch giữa hai dòng chỉ khoảng <strong>\(30^\circ\)</strong> (mô-men khởi động trung bình). Khi nối tiếp <strong>tụ khởi động</strong> vào cuộn phụ, dung kháng \(X_C &gt; X_L\) kéo \(I_{\text{aux}}\) sang <em>sớm pha</em> → góc lệch pha tiến gần <strong>\(90^\circ\)</strong> lý tưởng, tạo mô-men khởi động gấp 3–4 lần định mức!</li>
+  <li><strong>Lệch pha dòng điện lúc khởi động:</strong> Cuộn chính có dây to, điện kháng lớn (\(X_L\) cao, \(R\) thấp) nên dòng \(I_{\text{main}}\) trễ áp khoảng <strong>\(60^\circ\)</strong>. Ở động cơ <em>tách pha điện trở</em>, cuộn phụ dây nhỏ (\(R\) cao, \(X_L\) thấp) có dòng \(I_{\text{aux}}\) trễ áp ~<strong>\(30^\circ\)</strong> → góc lệch giữa hai dòng chỉ khoảng <strong>\(30^\circ\)</strong> (mô-men khởi động trung bình). Khi nối tiếp <strong>tụ khởi động</strong> vào cuộn phụ, dung kháng \(X_C &gt; X_L\) kéo \(I_{\text{aux}}\) sang <em>sớm pha</em> → góc lệch pha tiến gần <strong>\(90^\circ\)</strong> lý tưởng, tạo mô-men khởi động gấp 3–4 lần định mức!
+    <div class="math-block">\[T_{\text{st}} = K\, I_{\text{main}}\, I_{\text{aux}}\,\sin\alpha, \qquad X_C = X_{\text{aux}} + \frac{R_{\text{aux}} R_{\text{main}}}{X_{\text{main}}} \;\Rightarrow\; C = \frac{1}{2\pi f X_C}\]</div>
+    <em>(\(\alpha\): góc lệch pha giữa \(I_{\text{main}}\) và \(I_{\text{aux}}\) — công thức chọn tụ \(C\) giúp \(\alpha = 90^\circ\) để \(\sin\alpha = 1\) cực đại!)</em>
+  </li>
   <li><strong>Công tắc ly tâm (Centrifugal switch):</strong> Khi tốc độ rotor đạt khoảng <strong>75% tốc độ đồng bộ</strong>, lực ly tâm mở công tắc để ngắt cuộn phụ (và tụ đề) khỏi mạch nhằm tránh quá nhiệt cuộn dây nhỏ, chuyển đặc tính cơ sang đường chạy của riêng cuộn chính.</li>
   <li><strong>Giới hạn PSC &amp; Cơ chế vòng ngắn mạch:</strong> Động cơ tụ chạy thường trực (PSC) không có công tắc ly tâm nên chỉ làm công suất nhỏ (<strong>\(\le 1/4\text{ hp} \approx 200\text{ W}\)</strong>; cấu hình này cũng được biến thể thành động cơ servo AC 2 pha). Với động cơ <em>vòng ngắn mạch (Shaded-pole)</em>, dòng cảm ứng trong vòng đồng ngắn mạch làm từ thông phần cực có vòng trễ pha hơn phần cực trần → tạo từ trường quay yếu khiến rotor luôn quay từ <strong>phần cực không có vòng sang phía có vòng ngắn mạch</strong>.</li>
 </ul>
@@ -209,6 +212,9 @@
 <ul>
   <li>Khi đổi chiều dòng điện nguồn AC, <em>cả từ thông cực từ lẫn dòng phần ứng đều đảo chiều đồng thời</em> → chiều lực Lorentz và chiều mô-men <strong>không đổi</strong>!</li>
   <li>Đặc trưng: mô-men khởi động cao, tốc độ có thể lên 10,000–25,000 rpm (vượt giới hạn 3000 rpm của lưới 50 Hz!). Nhược điểm: ồn, mòn chổi than và gây nhiễu tia lửa điện.</li>
+  <li><strong>So sánh phương trình áp khi chạy DC vs AC:</strong>
+    \[\text{Chạy DC: } V_{\text{DC}} = E_A + I_A(R_A + R_S) \qquad | \qquad \text{Chạy AC: } \vec{V}_{\text{AC}} = \vec{E}_A + \vec{I}_A(R_A + R_S) + j\vec{I}_A(X_A + X_S)\]
+    Do có thêm sụt áp cảm kháng \(j\vec{I}_A(X_A + X_S)\) làm giảm sức phản điện động \(E_A\), cùng điện áp hiệu dụng (\(V_{\text{AC}} = V_{\text{DC}}\)) thì khi chạy AC, động cơ vạn năng luôn có <strong>tốc độ và hệ số công suất thấp hơn</strong> so với chạy DC.</li>
 </ul>
 
 <h2 id="6-4-dao-chieu-quay">6.4. Cách đảo chiều quay động cơ 1 pha</h2>

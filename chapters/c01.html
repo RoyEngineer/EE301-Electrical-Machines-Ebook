@@ -114,7 +114,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 1 · Chương 1</span>
             <span class="lvl-pill lvl-basic">🟢 Cơ bản</span>
-            <span class="read-time">⏱ ~14 phút đọc · 2 hình</span>
+            <span class="read-time">⏱ ~16 phút đọc · 2 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="btn" id="btnToggleAnswers" type="button">🙈 Ẩn đáp án</button>
@@ -179,7 +179,7 @@
     <li>\(\vec{l},\, d\vec{l}\): Chiều dài / phần tử thanh dẫn (\(\text{m}\))</li>
     <li>\(I\): Cường độ dòng điện chạy trong dây dẫn (\(\text{A}\))</li>
     <li>\(d\vec{F},\, \vec{F}\): Lực điện từ Lorentz (\(\text{N}\) — Newton)</li>
-    <li>\(T\): Mô-men điện từ trên trục quay (\(\text{N·m}\))</li>
+    <li>\(T\): Mô-men điện từ trên trục quay (\(\text{N}\!\cdot\!\text{m}\))</li>
   </ul>
 </div>
 
@@ -215,12 +215,29 @@
   </div>
 </figure>
 
+<div class="callout-box callout-ghinho">
+  <div class="callout-title">📐 NỀN TẢNG TAM GIÁC CÔNG SUẤT AC &amp; MẠCH 3 PHA ĐỐI XỨNG (DÙNG XUYÊN SUỐT CHƯƠNG 2–7)</div>
+  <div class="callout-body">
+    <div class="math-block">\[S = \sqrt{P^2 + Q^2} = \begin{cases} V I &amp; \text{(1 pha)} \\ \sqrt{3}\,V_L I_L &amp; \text{(3 pha)} \end{cases}, \qquad P = S\cos\varphi, \qquad Q = S\sin\varphi = P\tan\varphi\]</div>
+    <div class="math-block">\[\text{Đấu Y: } V_L = \sqrt{3}\,V_\phi,\; I_L = I_\phi \qquad | \qquad \text{Đấu }\Delta\text{: } V_L = V_\phi,\; I_L = \sqrt{3}\,I_\phi \qquad | \qquad Q_C = P(\tan\varphi_1 - \tan\varphi_2)\]</div>
+    <div class="symbol-legend">
+      <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Tam giác công suất &amp; Mạch 3 pha)</div>
+      <ul>
+        <li>\(S,\, P,\, Q\): Công suất biểu kiến (\(\text{VA}\)), tác dụng (\(\text{W}\)) &amp; phản kháng (\(\text{var}\))</li>
+        <li>\(\varphi,\, \cos\varphi\): Góc lệch pha áp–dòng (\({}^\circ\)/rad) &amp; hệ số công suất (PF)</li>
+        <li>\(V_L, I_L,\, V_\phi, I_\phi\): Áp/dòng dây (<em>Line</em>) &amp; áp/dòng pha (<em>Phase</em>) (\(\text{V}, \text{A}\))</li>
+        <li>\(Q_C\): Công suất phản kháng tụ bù để nâng \(\cos\varphi_1 \to \cos\varphi_2\) (\(\text{var}\))</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
 <div class="callout-box callout-vidu">
   <div class="callout-title">📌 VÍ DỤ NHANH 1.1: LỰC LORENTZ &amp; ĐỊNH LUẬT AMPÈRE</div>
   <div class="callout-body">
     <ul>
       <li><strong>Lực Lorentz:</strong> Một thanh dẫn dài \(l = 0.3\text{ m}\) mang dòng \(I = 10\text{ A}\) đặt vuông góc trong từ trường \(B = 0.8\text{ T}\) → \(F = B I l = 0.8 \times 10 \times 0.3 = \mathbf{2.4\text{ N}}\).</li>
-      <li><strong>Định luật Ampère:</strong> Cuộn dây \(N = 500\) vòng có dòng \(I = 2\text{ A}\) quấn trên lõi thép dài \(l_c = 0.4\text{ m}\) → \(\mathcal{F} = N I = \mathbf{1000\text{ A·vòng}}\) và \(H = \mathcal{F}/l_c = \mathbf{2500\text{ A/m}}\).</li>
+      <li><strong>Định luật Ampère:</strong> Cuộn dây \(N = 500\) vòng có dòng \(I = 2\text{ A}\) quấn trên lõi thép dài \(l_c = 0.4\text{ m}\) → \(\mathcal{F} = N I = \mathbf{1000\text{ A}\!\cdot\!\text{vòng}}\) và \(H = \mathcal{F}/l_c = \mathbf{2500\text{ A/m}}\).</li>
     </ul>
   </div>
 </div>
@@ -233,7 +250,7 @@
   <ul>
     <li>\(\vec{H}\): Cường độ từ trường (\(\text{A/m}\))</li>
     <li>\(I_{\text{enclosed}}\): Tổng dòng điện xuyên qua đường cong kín (\(\text{A}\))</li>
-    <li>\(\mathcal{F}\): Sức từ động — MMF (\(\text{At}\) hoặc \(\text{A·vòng}\))</li>
+    <li>\(\mathcal{F}\): Sức từ động — MMF (\(\text{At}\) hoặc \(\text{A}\!\cdot\!\text{vòng}\))</li>
     <li>\(\mathcal{R}\): Từ trở mạch từ (\(\text{At/Wb}\))</li>
     <li>\(l_c\): Chiều dài đường sức trung bình trong lõi (\(\text{m}\))</li>
     <li>\(A\): Tiết diện ngang lõi thép (\(\text{m}^2\))</li>
@@ -272,11 +289,30 @@
   </div>
 </figure>
 
+<p><strong>Mạch từ có khe hở không khí, Độ tự cảm \(L\) &amp; Năng lượng từ trường (cầu nối sang Chương 2–6):</strong></p>
+<div class="math-block">\[\mathcal{R}_{\text{tổng}} = \mathcal{R}_{\text{lõi}} + \mathcal{R}_{\text{khí}} = \frac{l_c}{\mu_r \mu_0 A_c} + \frac{g}{\mu_0 A_g}, \qquad N I = H_c l_c + H_g g\]</div>
+<div class="math-block">\[\lambda = N\Phi = L I \;\Rightarrow\; L = \frac{N^2}{\mathcal{R}} = \frac{\mu N^2 A}{l_c}, \qquad W_m = \frac{1}{2} L I^2 = \frac{1}{2}\mathcal{R}\Phi^2 = \frac{B^2}{2\mu}\,V_{\text{lõi}}\]</div>
+<p><em>Chú ý hiệu ứng tỏa mép (fringing effect):</em> đường sức đi qua khe hở không khí chiều dày \(g\) bị phình rộng nên tiết diện hiệu dụng khe hở lớn hơn lõi (\(A_g &gt; A_c\)). Đặc biệt, quan hệ <strong>\(L \propto N^2\)</strong> chính là gốc rễ toán học giải thích vì sao ở <a href="c02a.html">Chương 2A</a> ta phải nhân tỷ số bình phương \(a^2 = (N_1/N_2)^2\) khi quy đổi điện kháng/tổng trở!</p>
+<div class="symbol-legend">
+  <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Khe hở, Tự cảm &amp; Tổn hao sắt định lượng)</div>
+  <ul>
+    <li>\(g,\, A_g\): Bề dày khe hở không khí (\(\text{m}\)) &amp; tiết diện hiệu dụng khe hở (\(\text{m}^2\))</li>
+    <li>\(H_c,\, H_g\): Cường độ từ trường trong lõi thép &amp; trong khe hở (\(\text{A/m}\))</li>
+    <li>\(\lambda = N\Phi\): Từ thông móc vòng — <em>flux linkage</em> (\(\text{Wb}\!\cdot\!\text{vòng}\))</li>
+    <li>\(L\): Độ tự cảm cuộn dây (\(\text{H}\) — Henry)</li>
+    <li>\(W_m,\, V_{\text{lõi}}\): Năng lượng từ trường (\(\text{J}\)) &amp; thể tích lõi thép (\(\text{m}^3\))</li>
+    <li>\(k_h,\, k_e\): Hệ số vật liệu từ trễ &amp; dòng xoáy (phụ thuộc loại tôn silic)</li>
+  </ul>
+</div>
+
 <p><strong>Đường cong từ hóa \(B(H)\), Bão hòa từ &amp; Hai tổn hao sắt từ cốt lõi:</strong></p>
 <ul>
   <li><strong>Tính phi tuyến &amp; bão hòa từ (magnetic saturation):</strong> Khác với mạch điện tuyến tính, độ từ thẩm \(\mu_r\) của thép kỹ thuật điện <em>không phải hằng số</em>. Khi tăng \(H\) ban đầu, mật độ từ thông \(B\) tăng nhanh gần tuyến tính; nhưng khi \(B\) vượt khoảng \(1.3\text{--}1.6\text{ T}\), các miền từ đã xếp gần hết cùng chiều khiến lõi <strong>bão hòa</strong> — muốn tăng thêm một chút \(B\) phải tăng vọt dòng từ hóa \(I_m\)!</li>
-  <li><strong>Tổn hao từ trễ (Hysteresis loss — \(P_h \propto f B_m^n\)):</strong> Năng lượng tiêu tốn để liên tục đảo chiều các miền từ khi từ trường xoay chiều đổi dấu, tỷ lệ với <em>diện tích vòng từ trễ</em> \(B\text{--}H\) và tần số \(f\). Giảm bằng cách dùng thép silic hợp kim có vòng trễ hẹp.</li>
-  <li><strong>Tổn hao dòng điện xoáy (Eddy-current loss — \(P_e \propto f^2 B_m^2 d^2\)):</strong> Từ thông biến thiên cảm ứng các dòng điện khép kín chạy quẩn trong khối lõi thép gây nóng máy. Vì tỷ lệ <strong>bình phương chiều dày lá thép \(d^2\)</strong>, lõi thép mọi máy điện AC đều được ghép từ nhiều lá tôn silic mỏng \(0.35\text{--}0.5\text{ mm}\) có sơn cách điện giữa các lá!</li>
+  <li><strong>Tổn hao từ trễ (Hysteresis loss):</strong> \(P_h = k_h f B_m^n V_{\text{lõi}}\) (với \(n \approx 1.6\text{--}2.0\)) — tỷ lệ với <em>diện tích vòng từ trễ</em> \(B\text{--}H\) và tần số \(f\). Giảm bằng thép silic vòng trễ hẹp.</li>
+  <li><strong>Tổn hao dòng điện xoáy (Eddy-current loss):</strong> \(P_e = k_e f^2 B_m^2 d^2 V_{\text{lõi}}\) — tỷ lệ <strong>bình phương chiều dày lá thép \(d^2\)</strong>, nên lõi thép AC luôn ghép từ lá tôn silic mỏng \(0.35\text{--}0.5\text{ mm}\) phủ sơn cách điện.</li>
+  <li><strong>Hệ quả đổi tần số khi giữ \(V = \text{const}\) (bẫy thi rất hay gặp!):</strong> Từ phương trình Faraday \(B_m \propto V/f\), thay vào hai công thức trên ta được:
+    \[P_e \propto f^2 \left(\frac{V}{f}\right)^2 = V^2 \quad (\text{độc lập với } f!), \qquad P_h \propto f\left(\frac{V}{f}\right)^n = \frac{V^n}{f^{n-1}}\]
+    → Hạ tần số (ví dụ cấp 50 Hz cho MBA 60 Hz cùng áp \(V\)) làm \(B_m\) tăng 20%, khiến lõi bão hòa và \(P_h\) tăng mạnh!</li>
 </ul>
 
 <h2 id="1-4-phan-loai-tong-the">1.4. Phân loại tổng thể máy điện và khí cụ điện</h2>
@@ -335,7 +371,7 @@
   • Mật độ từ thông: \(B = \frac{\Phi}{A} = \frac{3.02\times 10^{-3}}{10^{-3}} = \mathbf{3.02\text{ T}}\) (giá trị thực tế cao vượt ngưỡng bão hòa tôn silic ~1.6 T; bài toán minh họa mô hình tuyến tính).<br/>
   <strong>Bài 4:</strong><br/>
   • Lực Lorentz: \(F = B I l = 0.8 \times 12 \times 0.25 = \mathbf{2.4\text{ N}}\).<br/>
-  • Mô-men: \(T = F \cdot r = 2.4 \times 0.1 = \mathbf{0.24\text{ N·m}}\).<br/>
+  • Mô-men: \(T = F \cdot r = 2.4 \times 0.1 = \mathbf{0.24\text{ N}\!\cdot\!\text{m}}\).<br/>
   • Tốc độ góc: \(\omega = \frac{2\pi n}{60} = \frac{2\pi \times 1500}{60} = 157.08\text{ rad/s}\).<br/>
   • Công suất cơ: \(P = T \cdot \omega = 0.24 \times 157.08 \approx \mathbf{37.7\text{ W}}\).
 </div>

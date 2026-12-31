@@ -114,7 +114,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 2 · Chương 3A</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~15 phút đọc · 3 hình</span>
+            <span class="read-time">⏱ ~16 phút đọc · 3 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             
@@ -188,6 +188,7 @@
 </ol>
 <div class="math-block">\[E_A = \frac{P Z}{2\pi a}\,\Phi\,\omega = k_A \Phi \omega = \frac{P Z}{60 a}\,\Phi\, n\]</div>
 <div class="math-block">\[T_{\text{ind}} = k_A \Phi I_A = \frac{E_A I_A}{\omega}\]</div>
+<p><em>Chứng minh vì sao cùng một hằng số \(k_A\) xuất hiện ở cả \(E_A\) lẫn \(T_{\text{ind}}\):</em> theo bảo toàn năng lượng cơ–điện (bỏ qua tổn hao cơ/lõi), công suất điện chuyển đổi đúng bằng công suất cơ sinh ra: \(P_{\text{conv}} = E_A I_A = (k_A \Phi \omega) I_A = T_{\text{ind}}\,\omega \implies T_{\text{ind}} = k_A \Phi I_A\).</p>
 <div class="symbol-legend">
   <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Máy điện DC)</div>
   <ul>
@@ -200,7 +201,7 @@
     <li>\(k_A = \frac{PZ}{2\pi a}\): Hằng số kết cấu hình học máy (không thứ nguyên)</li>
     <li>\(k_f\): Hệ số tỷ lệ mạch từ \(\Phi = k_f I_F\) (\(\text{Wb/A}\))</li>
     <li>\(n,\, \omega\): Tốc độ quay (\(\text{rpm}\)) &amp; tốc độ góc \(\frac{2\pi n}{60}\) (\(\text{rad/s}\))</li>
-    <li>\(T_{\text{ind}}\): Mô-men điện từ cảm ứng (\(\text{N·m}\))</li>
+    <li>\(T_{\text{ind}}\): Mô-men điện từ cảm ứng (\(\text{N}\!\cdot\!\text{m}\))</li>
   </ul>
 </div>
 <p>Từ \(V_T = E_A + I_A R_A\), ta suy ra <strong>phương trình tốc độ</strong>:</p>
@@ -236,17 +237,25 @@
 <div class="symbol-legend">
   <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Đặc tính cơ &amp; Khởi động DC)</div>
   <ul>
-    <li>\(M\): Mô-men điện từ trên trục (\(\text{N·m}\), đồng nghĩa \(T_{\text{ind}}\))</li>
+    <li>\(M\): Mô-men điện từ trên trục (\(\text{N}\!\cdot\!\text{m}\), đồng nghĩa \(T_{\text{ind}}\))</li>
     <li>\(\omega_0 = U/(k_A\Phi)\): Tốc độ góc không tải lý tưởng (\(\text{rad/s}\))</li>
     <li>\(\Delta\omega\): Độ sụt tốc độ góc khi mang tải (\(\text{rad/s}\))</li>
-    <li>\(\beta = |\Delta M/\Delta\omega|\): Độ cứng đặc tính cơ (\(\text{N·m·s/rad}\))</li>
+    <li>\(\beta = |\Delta M/\Delta\omega|\): Độ cứng đặc tính cơ (\(\text{N}\!\cdot\!\text{m}\!\cdot\!\text{s/rad}\))</li>
     <li>\(R_f,\, R_{\text{st}}\): Điện trở phụ phần ứng &amp; biến trở khởi động (\(\Omega\))</li>
     <li>\(C\): Hệ số tỷ lệ từ thông động cơ nối tiếp \(\Phi = C I_A\) (\(\text{Wb/A}\))</li>
     <li>\(\Phi_s,\, \Phi_n\): Từ thông cuộn kích từ song song &amp; nối tiếp (\(\text{Wb}\))</li>
   </ul>
 </div>
 
-<p><strong>Khởi động động cơ DC:</strong> Lúc khởi động (\(n = 0\)), sức phản điện động \(E_A = 0\) nên dòng khởi động trực tiếp là \(I_{\text{st}} = U / R_A\) (vì \(R_A\) chỉ khoảng \(0.1\text{--}1\,\Omega\), \(I_{\text{st}}\) có thể gấp <strong>10–20 lần dòng định mức</strong>, gây cháy cổ góp và sụt áp nguồn!). Do đó phải mắc <strong>biến trở khởi động \(R_{\text{st}}\)</strong> nối tiếp phần ứng (đặt ở giá trị lớn nhất lúc bật nguồn, rồi giảm dần về 0 theo các cấp khi tốc độ tăng) và <strong>luôn giữ dòng kích từ ở mức định mức cực đại</strong> khi khởi động để tối đa mô-men và tránh lồng tốc.</p>
+<p><strong>Khởi động động cơ DC:</strong> Lúc khởi động (\(n = 0\)), sức phản điện động \(E_A = 0\) nên dòng khởi động trực tiếp là \(I_{\text{st}} = U / R_A\) (vì \(R_A\) chỉ khoảng \(0.1\text{--}1\,\Omega\), \(I_{\text{st}}\) có thể gấp <strong>10–20 lần dòng định mức</strong>, gây cháy cổ góp và sụt áp nguồn!). Do đó phải mắc <strong>biến trở khởi động \(R_{\text{st}}\)</strong> nối tiếp phần ứng (đặt ở giá trị lớn nhất lúc bật nguồn, rồi giảm dần về 0 theo các cấp khi tốc độ tăng) và <strong>luôn giữ dòng kích từ ở mức định mức cực đại</strong> khi khởi động để tối đa mô-men và tránh lồng tốc:</p>
+<div class="math-block">\[R_{\text{st}} = \frac{V_T}{I_{\text{st,max}}} - R_A\]</div>
+
+<p><strong>Ba chế độ hãm động cơ DC (Braking — dùng nhiều trong thang máy, cần trục, xe điện):</strong></p>
+<ul>
+  <li><strong>Hãm tái sinh (Regenerative braking):</strong> tải kéo rotor quay nhanh làm \(E_A &gt; V_T \implies I_A = \dfrac{V_T - E_A}{R_A} &lt; 0\) (dòng đảo chiều, bơm năng lượng ngược về nguồn / sạc pin).</li>
+  <li><strong>Hãm động năng (Dynamic braking):</strong> ngắt phần ứng khỏi nguồn \(V_T\) rồi nối kín qua điện trở hãm \(R_h\) (giữ nguyên kích từ): \(I_A = -\dfrac{E_A}{R_A + R_h}\) (động năng chuyển thành nhiệt trên \(R_h\)).</li>
+  <li><strong>Hãm ngược (Plugging):</strong> đảo cực tính áp nguồn \(V_T\) (bắt buộc nối thêm \(R_h\) lớn để hạn dòng): \(I_A = \dfrac{V_T + E_A}{R_A + R_h}\) — mô-men hãm cực mạnh, phải cắt nguồn ngay khi \(n \to 0\) kẻo quay ngược!</li>
+</ul>
 
 <figure class="ebook-figure">
   <figcaption>Bảng 3.1B. So sánh 3 phương pháp điều chỉnh tốc độ động cơ DC kích từ song song / độc lập</figcaption>

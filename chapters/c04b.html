@@ -114,7 +114,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="chapter-kicker">Chặng 2 · Chương 4B</span>
             <span class="lvl-pill lvl-mid">🟡 Trung bình</span>
-            <span class="read-time">⏱ ~16 phút đọc · 4 hình</span>
+            <span class="read-time">⏱ ~18 phút đọc · 4 hình</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             
@@ -138,7 +138,9 @@
 </div>
 
 <h2 id="4-5-thevenin-va-mo-men-cuc-dai">4.5. Mạch Thevenin, Mô-men cực đại &amp; Công thức Kloss</h2>
-<p>Biến đổi phần nguồn, \((R_1 + jX_1)\) và nhánh từ hóa \(jX_M\) thành nguồn Thevenin \((V_{TH}, R_{TH} + jX_{TH})\), dòng rotor và mô-men điện từ là:</p>
+<p>Biến đổi phần nguồn, \((R_1 + jX_1)\) và nhánh từ hóa \(jX_M\) thành nguồn Thevenin \((V_{TH}, R_{TH} + jX_{TH})\):</p>
+<div class="math-block">\[V_{TH} = V_\phi\frac{X_M}{\sqrt{R_1^2 + (X_1 + X_M)^2}} \approx V_\phi\frac{X_M}{X_1 + X_M}, \qquad Z_{TH} = R_{TH} + jX_{TH} = \frac{jX_M(R_1 + jX_1)}{R_1 + j(X_1 + X_M)}\]</div>
+<p>Từ mạch Thevenin, dòng rotor và mô-men điện từ là:</p>
 <div class="math-block">\[I_2 = \frac{V_{TH}}{\sqrt{(R_{TH} + R_2/s)^2 + (X_{TH} + X_2)^2}}, \qquad \tau_{\text{ind}} = \frac{3 V_{TH}^2 (R_2/s)}{\omega_s\left[(R_{TH} + R_2/s)^2 + (X_{TH} + X_2)^2\right]}\]</div>
 <p>Theo định lý truyền công suất cực đại, <strong>mô-men cực đại (pull-out / breakdown torque)</strong> xảy ra khi \(\frac{R_2}{s_{\max}} = \sqrt{R_{TH}^2 + (X_{TH} + X_2)^2}\):</p>
 <div class="math-block">\[s_{\max} = \frac{R_2}{\sqrt{R_{TH}^2 + (X_{TH} + X_2)^2}}, \qquad \tau_{\max} = \frac{3 V_{TH}^2}{2\omega_s\left[R_{TH} + \sqrt{R_{TH}^2 + (X_{TH} + X_2)^2}\right]}\]</div>
@@ -161,7 +163,7 @@
   <ul>
     <li>\(V_{TH},\, R_{TH},\, X_{TH}\): Nguồn áp (\(\text{V}\)), điện trở &amp; điện kháng Thevenin (\(\Omega\))</li>
     <li>\(s_{\max},\, s_{\tau\max}\): Hệ số trượt tới hạn tại điểm \(T_{\max}\)</li>
-    <li>\(\tau_{\max},\, \tau_{\text{st}},\, \tau_{\text{đm}}\): Mô-men cực đại, khởi động (\(s=1\)) &amp; định mức (\(\text{N·m}\))</li>
+    <li>\(\tau_{\max},\, \tau_{\text{st}},\, \tau_{\text{đm}}\): Mô-men cực đại, khởi động (\(s=1\)) &amp; định mức (\(\text{N}\!\cdot\!\text{m}\))</li>
     <li>\(k_m\): Hệ số quá tải mô-men (không thứ nguyên)</li>
     <li>\(R_{eq},\, X_{eq}\): Tổng trở song song nhánh từ hóa &amp; rotor (\(\Omega\))</li>
     <li>\(Z_T,\, U_{1p}\): Tổng trở tổng đầu vào (\(\Omega\)) &amp; áp pha stator (\(\text{V}\))</li>
@@ -169,6 +171,22 @@
 </div>
 
 <figure class="ebook-figure"><img src="../assets/images/svg/ch04_torque_speed_r2.svg" loading="lazy" alt="Hình 4.4. Đặc tính cơ T(n) của động cơ KĐB 3 pha và ảnh hưởng khi tăng điện trở phụ rotor R₂" width="720" height="300" /><figcaption>Hình 4.4. Đặc tính cơ T(n) của động cơ KĐB 3 pha và ảnh hưởng khi tăng điện trở phụ rotor R₂</figcaption></figure>
+
+<figure class="ebook-figure">
+  <figcaption>Bảng 4.0. Bốn lớp thiết kế rotor lồng sóc NEMA (tận dụng hiệu ứng mặt ngoài theo \(f_r = sf\))</figcaption>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Lớp NEMA</th><th>Cấu trúc rãnh rotor</th><th>\(T_{\text{st}}\) / \(I_{\text{st}}\)</th><th>Độ trượt định mức \(s\)</th><th>Ứng dụng điển hình</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Class A</strong></td><td>Thanh dẫn to, gần khe hở (\(R_2\) nhỏ)</td><td>Trung bình / Cao</td><td>Thấp (&lt; 5%)</td><td>Bơm, quạt, máy công cụ (ít khởi động nặng)</td></tr>
+        <tr><td><strong>Class B</strong></td><td>Rãnh sâu vừa (phổ biến nhất)</td><td>Khá cao / Trung bình</td><td>Thấp (&lt; 5%)</td><td>Đa số động cơ công nghiệp thông dụng</td></tr>
+        <tr><td><strong>Class C</strong></td><td><strong>Hai lồng sóc</strong> (vòng ngoài \(R\) lớn, trong \(R\) nhỏ)</td><td><strong>Cao / Thấp</strong></td><td>Thấp (&lt; 5%)</td><td>Máy nén, băng tải tải nặng, máy nghiền</td></tr>
+        <tr><td><strong>Class D</strong></td><td>Thanh dẫn điện trở cao (\(R_2\) lớn)</td><td><strong>Rất cao / Thấp</strong></td><td>Cao (5–13%)</td><td>Máy ép, đột dập, cần trục tải xung</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+<p><em>Bí quyết hiệu ứng mặt ngoài (Skin effect):</em> lúc khởi động tần số rotor cao (\(f_r = f = 50\text{ Hz}\)) nên dòng dồn lên mép ngoài tiết diện nhỏ → \(R_2\) hiệu dụng lớn → \(\tau_{\text{st}}\) cao. Khi chạy định mức \(f_r \approx 2\text{ Hz}\), dòng lan đều xuống toàn bộ thanh dẫn → \(R_2\) nhỏ → hiệu suất cao!</p>
 
 <h3 id="4-5b-ba-che-do-lam-viec">4.5B. Ba chế độ làm việc của Máy điện KĐB trên toàn trục tốc độ</h3>
 <figure class="ebook-figure"><img src="../assets/images/svg/ch04_im_operating_modes.svg" loading="lazy" alt="Hình 4.4B. Ba chế độ làm việc của Máy điện KĐB: Hãm ngược, Động cơ và Máy phát" width="840" height="296" /><figcaption>Hình 4.4B. Ba chế độ làm việc của Máy điện KĐB 3 pha trên toàn trục tốc độ \(n\) / hệ số trượt \(s\)</figcaption></figure>
@@ -186,9 +204,9 @@
     <ul>
       <li>(a) \(n_s = \frac{120 \times 50}{6} = 1000\text{ rpm} \Rightarrow n_m = (1 - 0.06)\times 1000 = \mathbf{940\text{ rpm}}\) (\(\omega_m = \frac{2\pi\times 940}{60} = 98.44\text{ rad/s}\)).</li>
       <li>(b) Công suất đầu ra định mức ghi trên nhãn: \(P_{\text{OUT}} = \mathbf{50\text{ kW}}\).</li>
-      <li>(c) Mô-men tải: \(\tau_{\text{load}} = \frac{P_{\text{OUT}}}{\omega_m} = \frac{50{,}000}{98.44} \approx \mathbf{508\text{ N·m}}\).</li>
+      <li>(c) Mô-men tải: \(\tau_{\text{load}} = \frac{P_{\text{OUT}}}{\omega_m} = \frac{50{,}000}{98.44} \approx \mathbf{508\text{ N}\!\cdot\!\text{m}}\).</li>
       <li>(d) Công suất chuyển đổi: \(P_{\text{conv}} = P_{\text{OUT}} + P_{F\&W} + P_{\text{core}} + P_{\text{misc}} = 50{,}000 + 300 + 600 + 0 = 50.9\text{ kW}\).<br/>
-        Mô-men điện từ: \(\tau_{\text{ind}} = \frac{P_{\text{conv}}}{\omega_m} = \frac{50{,}900}{98.44} \approx \mathbf{517\text{ N·m}}\).</li>
+        Mô-men điện từ: \(\tau_{\text{ind}} = \frac{P_{\text{conv}}}{\omega_m} = \frac{50{,}900}{98.44} \approx \mathbf{517\text{ N}\!\cdot\!\text{m}}\).</li>
       <li>(e) Tần số rotor: \(f_r = s \cdot f = 0.06 \times 50 = \mathbf{3.00\text{ Hz}}\).</li>
     </ul>
   </div>
@@ -205,8 +223,8 @@
       <li>(b) \(P_{SCL} = 3 I_A^2 R_1 = 3(44.8)^2(0.20) = \mathbf{1205\text{ W}}\).</li>
       <li>(c) \(P_{AG} = 3 I_A^2 R_F = 3(44.8)^2(2.220) = \mathbf{13.4\text{ kW}}\).</li>
       <li>(d) \(P_{\text{conv}} = (1 - 0.05)(13.4\text{ kW}) = \mathbf{12.73\text{ kW}}\).</li>
-      <li>(e) \(\tau_{\text{ind}} = \frac{13{,}400}{377} = \mathbf{35.5\text{ N·m}}\).</li>
-      <li>(f) \(P_{\text{OUT}} = 12{,}730 - 250 - 180 = \mathbf{12.3\text{ kW}}\); \(n_m = 0.95 \times 3600 = 3420\text{ rpm}\) (\(\omega_m = 358\text{ rad/s}\)); \(\tau_{\text{load}} = \frac{12{,}300}{358} = \mathbf{34.3\text{ N·m}}\).</li>
+      <li>(e) \(\tau_{\text{ind}} = \frac{13{,}400}{377} = \mathbf{35.5\text{ N}\!\cdot\!\text{m}}\).</li>
+      <li>(f) \(P_{\text{OUT}} = 12{,}730 - 250 - 180 = \mathbf{12.3\text{ kW}}\); \(n_m = 0.95 \times 3600 = 3420\text{ rpm}\) (\(\omega_m = 358\text{ rad/s}\)); \(\tau_{\text{load}} = \frac{12{,}300}{358} = \mathbf{34.3\text{ N}\!\cdot\!\text{m}}\).</li>
       <li>(g) Hiệu suất: \(\eta = \frac{12{,}300}{3(120)(44.8)\cos 25.5^\circ} \times 100\% = \mathbf{84.5\%}\).</li>
       <li>(h) Tốc độ: \(\mathbf{3420\text{ rpm}}\) (\(\mathbf{358\text{ rad/s}}\)).</li>
     </ol>
@@ -225,9 +243,9 @@
       </li>
       <li>(a) Giải phương trình bậc 2 theo \(R_2/s\) từ mô-men đầy tải \(50\text{ hp} \Rightarrow (R_2/s)^2 - 4.669(R_2/s) + 0.702 = 0 \Rightarrow R_2/s = 0.156\) hoặc \(4.513\,\Omega\). Với \(s = 0.038\) thu được \(R_2 = 0.0059\,\Omega\) (nhánh không ổn định, loại) hoặc \(\mathbf{R_2 = 0.172\,\Omega}\) (chọn!).</li>
       <li>(b) \(s_{\max} = \frac{0.172}{\sqrt{0.321^2 + (0.418+0.420)^2}} = \mathbf{0.192}\); \(n_{\text{pullout}} = (1 - 0.192)\times 1800 = \mathbf{1454\text{ rpm}}\).<br/>
-        \[\tau_{\max} = \frac{3(262)^2}{2(188.5)\left[0.321 + \sqrt{0.321^2 + 0.838^2}\right]} = \mathbf{448\text{ N·m}}\]</li>
+        \[\tau_{\max} = \frac{3(262)^2}{2(188.5)\left[0.321 + \sqrt{0.321^2 + 0.838^2}\right]} = \mathbf{448\text{ N}\!\cdot\!\text{m}}\]</li>
       <li>(c) Mô-men khởi động (\(s = 1\)):
-        \[\tau_{\text{st}} = \frac{3(262)^2(0.172)}{188.5\left[(0.321 + 0.172)^2 + (0.418 + 0.420)^2\right]} = \mathbf{199\text{ N·m}}\]</li>
+        \[\tau_{\text{st}} = \frac{3(262)^2(0.172)}{188.5\left[(0.321 + 0.172)^2 + (0.418 + 0.420)^2\right]} = \mathbf{199\text{ N}\!\cdot\!\text{m}}\]</li>
     </ul>
   </div>
 </div>
@@ -262,8 +280,8 @@
       <li>\(P_{SCL} = 3(18.89)^2(0.641) = 686.3\text{ W} \Rightarrow P_{AG} = 12{,}525.1 - 686.3 = 11{,}838.8\text{ W}\).</li>
       <li>(iv) \(P_{\text{conv}} = (1 - 0.022)(11{,}838.8) = \mathbf{11{,}578.4\text{ W}}\).</li>
       <li>(v) \(P_{\text{out}} = 11{,}578.4 - 110 = \mathbf{11{,}468.4\text{ W}}\).</li>
-      <li>(vi) \(\tau_{\text{ind}} = 11{,}838.8 / 188.5 = \mathbf{62.81\text{ N·m}}\).</li>
-      <li>(vii) \(\tau_{\text{load}} = 11{,}468.4 / 184.35 = \mathbf{62.21\text{ N·m}}\).</li>
+      <li>(vi) \(\tau_{\text{ind}} = 11{,}838.8 / 188.5 = \mathbf{62.81\text{ N}\!\cdot\!\text{m}}\).</li>
+      <li>(vii) \(\tau_{\text{load}} = 11{,}468.4 / 184.35 = \mathbf{62.21\text{ N}\!\cdot\!\text{m}}\).</li>
       <li>(viii) \(\eta = 11{,}468.4 / 12{,}525.1 \times 100\% = \mathbf{91.56\%}\).</li>
     </ul>
   </div>
@@ -293,14 +311,16 @@
 <div class="symbol-legend">
   <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Khởi động &amp; Tải cơ)</div>
   <ul>
-    <li>\(I_{\text{st}},\, \tau_{\text{st}}\): Dòng (\(\text{A}\)) &amp; mô-men (\(\text{N·m}\)) khởi động trực tiếp (DOL)</li>
+    <li>\(I_{\text{st}},\, \tau_{\text{st}}\): Dòng (\(\text{A}\)) &amp; mô-men (\(\text{N}\!\cdot\!\text{m}\)) khởi động trực tiếp (DOL)</li>
     <li>\(I'_{\text{st}},\, \tau'_{\text{st}}\): Dòng lưới &amp; mô-men sau khi giảm áp khởi động</li>
     <li>\(k\): Tỷ số giảm điện áp khởi động (\(0 &lt; k &lt; 1\), không thứ nguyên)</li>
-    <li>\(M_c\): Mô-men cản của tải cơ trên trục (\(\text{N·m}\))</li>
+    <li>\(M_c\): Mô-men cản của tải cơ trên trục (\(\text{N}\!\cdot\!\text{m}\))</li>
   </ul>
 </div>
 
 <p><strong>Vì sao Tự ngẫu giảm dòng lưới là \(k^2\) còn Cuộn kháng chỉ là \(k\)?</strong> Với cuộn kháng giảm áp xuống \(k U_1\), dòng động cơ giảm còn \(k I_{\text{st}}\) và <em>chính dòng này chạy thẳng từ lưới</em> (\(I'_{\text{st}} = k I_{\text{st}}\)). Ngược lại, với <strong>máy biến áp tự ngẫu</strong> tỷ số \(k &lt; 1\), dòng phía động cơ cũng là \(k I_{\text{st}}\) nhưng nhờ biến đổi dòng qua tỷ số biến áp \(I_{\text{lưới}} = k \cdot I_{\text{động cơ}}\), dòng hút từ lưới chỉ còn <strong>\(I'_{\text{st}} = k^2 I_{\text{st}}\)</strong>! Trong suốt quá trình tăng tốc (Slide Ch.4B, tr.56), dòng điện giữ ở mức cao (5–8 lần \(I_{\text{đm}}\)) và chỉ rơi nhanh về \(I_{\text{đm}}\) khi tốc độ tiệm cận \(n_{\text{đm}}\). Riêng với động cơ <strong>rotor dây quấn</strong>, có thể mắc thêm <strong>biến trở phụ nhiều cấp</strong> vào 3 vành trượt để vừa giảm dòng khởi động vừa tăng mô-men khởi động.</p>
+<p><strong>Chứng minh tỷ lệ \(1/3\) của khởi động Sao–Tam giác (Y–\(\Delta\)):</strong></p>
+<div class="math-block">\[V_{\phi,Y} = \frac{V_{\phi,\Delta}}{\sqrt{3}} \;\Rightarrow\; I_{L,Y} = I_{\phi,Y} = \frac{I_{\phi,\Delta}}{\sqrt{3}} = \frac{1}{3} I_{L,\Delta}, \qquad \tau_{\text{st},Y} \propto V_\phi^2 \;\Rightarrow\; \tau_{\text{st},Y} = \frac{1}{3}\tau_{\text{st},\Delta}\]</div>
 
 <div class="theory-sim" data-sim="im-start-speed"><div class="tsim-fallback">🚀 <strong>Mô phỏng tương tác:</strong> Mở phiên bản Web/HTML Ebook để tương tác trực tiếp với mô phỏng khởi động DOL/Y–Δ/Tự ngẫu &amp; điều khiển biến tần VFD.</div></div>
 
@@ -322,6 +342,10 @@
   <li><strong>2. Động cơ 2 cuộn dây stator phân biệt:</strong> đặt 2 bộ dây quấn độc lập hoàn toàn trên cùng lõi stator → cho phép tạo 2 cấp tốc độ bất kỳ (ví dụ 4/6 cực hoặc 4/8 cực, không bắt buộc tỷ lệ 2:1). <em>Quy tắc an toàn:</em> tuyệt đối không cấp nguồn đồng thời cả 2 cuộn!</li>
   <li><strong>3. Động cơ KĐB mạch Steinmetz:</strong> là cách đấu để chạy một động cơ KĐB 3 pha bằng <strong>nguồn xoay chiều 1 pha</strong> bằng cách mắc thêm một <strong>tụ điện dịch pha</strong> giữa 2 đầu cực còn lại (thường chọn \(C \approx 60\text{--}70\,\mu\text{F}\) cho mỗi kW ở lưới 220 V). Cách này tiện lợi khi không có lưới 3 pha nhưng mô-men khởi động giảm mạnh và công suất hữu ích chỉ còn khoảng <strong>70–80%</strong> định mức.</li>
 </ul>
+
+<p><strong>Công thức tính tụ bù công suất phản kháng \(Q_C\) (đấu Y vs \(\Delta\) — dùng trực tiếp cho <a href="lab04_kdb1.html">Lab 4 Mục 1.4</a>):</strong></p>
+<div class="math-block">\[Q_C = P_1(\tan\varphi_1 - \tan\varphi_2), \qquad C_Y = \frac{Q_C}{2\pi f V_L^2}, \qquad C_\Delta = \frac{Q_C}{3\cdot 2\pi f V_L^2} = \frac{C_Y}{3}\]</div>
+<p><em>Ghi nhớ nhanh:</em> khi đấu <strong>\(\Delta\)</strong> mỗi tụ chịu áp cao hơn \(\sqrt{3}\) lần nên công suất bù tăng gấp <strong>3 lần</strong> — vì thế cùng một mức \(Q_C\), tụ đấu \(\Delta\) chỉ cần điện dung nhỏ bằng \(1/3\) so với đấu Y!</p>
 
 
 <div class="callout-box callout-lienhe">

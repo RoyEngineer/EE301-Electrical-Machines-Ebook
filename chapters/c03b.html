@@ -161,7 +161,7 @@
 
 <h2 id="3-6-phan-loai-may-phat-dc">3.6. Phân loại &amp; Mạch tương đương Máy phát DC</h2>
 <p>Ngược với động cơ (dòng \(I_A\) chạy <em>vào</em> nguồn \(E_A\)), ở <strong>máy phát DC</strong> dòng \(I_A\) chạy <em>ra</em> khỏi \(E_A\) để cấp tải nên phương trình KVL có dấu cộng phía đầu cực:</p>
-<div class="math-block">\[E_A = V_T + I_A R_A \quad (\text{kích từ độc lập &amp; song song})\]</div>
+<div class="math-block">\[E_A = V_T + I_A R_A \quad (\text{kích từ độc lập và song song})\]</div>
 <ul>
   <li><strong>Máy phát kích từ song song:</strong> \(I_A = I_L + I_F\), \(I_F = V_T/R_F\), \(P_{\text{out}} = V_T I_L\).</li>
   <li><strong>Máy phát kích từ nối tiếp:</strong> \(I_A = I_L = I_S\), \(E_A = V_T + I_A(R_A + R_S)\).</li>
@@ -235,6 +235,8 @@
   </li>
   <li><strong>Đặc tính điều chỉnh \(I_{kt} = f(I)\)</strong> (giữ \(U = \text{const}, n = \text{const}\)): cho biết cách chỉnh dòng kích từ khi tải thay đổi để giữ điện áp đầu cực không đổi (máy độc lập &amp; song song phải tăng \(I_{kt}\); máy hỗn hợp bù đủ giữ \(I_{kt} \approx \text{const}\); máy bù thừa phải giảm nhẹ \(I_{kt}\)).</li>
 </ol>
+<p><strong>Hai chỉ số chất lượng dùng thống nhất xuyên suốt môn EE 301 (Máy phát vs Động cơ):</strong></p>
+<div class="math-block">\[\text{VR}\% = \frac{V_{\text{nl}} - V_{\text{fl}}}{V_{\text{fl}}} \times 100\% \quad (\text{Máy phát và MBA}), \qquad \text{SR}\% = \frac{n_{\text{nl}} - n_{\text{fl}}}{n_{\text{fl}}} \times 100\% \quad (\text{Động cơ})\]</div>
 
 <h2 id="3-7-ton-hao-va-gian-do-sankey">3.7. Năm nhóm tổn hao &amp; Giản đồ dòng công suất (Sankey)</h2>
 <p>Tổn hao trong máy điện DC chia thành <strong>5 nhóm</strong>:</p>
@@ -249,6 +251,8 @@
 <figure class="ebook-figure"><img src="../assets/images/svg/ch03_dc_powerflow.svg" loading="lazy" alt="Hình 3.5. Giản đồ dòng công suất (Sankey) cho Động cơ DC và Máy phát DC kèm 5 nhóm tổn hao" width="800" height="282" /><figcaption>Hình 3.5. Giản đồ dòng công suất (Sankey) cho Động cơ DC và Máy phát DC kèm 5 nhóm tổn hao</figcaption></figure>
 
 <div class="math-block">\[\eta = \frac{P_{\text{out}}}{P_{\text{in}}} \times 100\% = \frac{P_{\text{out}}}{P_{\text{out}} + \sum P_{\text{loss}}} \times 100\%\]</div>
+<p><strong>Điều kiện hiệu suất cực đại của máy DC (đối xứng với <a href="c02b.html">MBA Ch.2B</a>):</strong></p>
+<div class="math-block">\[P_{\text{const}} = P_{\text{core}} + P_{\text{mech}} + P_{\text{shunt}}, \qquad I_A^2 R_A = P_{\text{const}} \;\Rightarrow\; I_{A,\text{opt}} = \sqrt{\frac{P_{\text{const}}}{R_A}}\]</div>
 <div class="symbol-legend">
   <div class="symbol-legend-title">📖 Giải thích ký hiệu &amp; đơn vị SI (Tổn hao &amp; Hiệu suất DC)</div>
   <ul>
@@ -290,7 +294,7 @@
       <li>\(E_A = V_T - I_A R_A = 120 - 23.8 \times 0.75 = \mathbf{102.15\text{ V}}\).</li>
       <li>Hằng số máy: \(K_A = \frac{P Z}{2\pi a} = \frac{6 \times 960}{2\pi \times 6} \approx \mathbf{152.8}\) (slide làm tròn 153).</li>
       <li>Tốc độ góc: \(\omega = \frac{E_A}{K_A \Phi} = \frac{102.15}{153 \times 10\times 10^{-3}} \approx \mathbf{66.8\text{ rad/s}} \Rightarrow n = \frac{60\omega}{2\pi} \approx \mathbf{638\text{ rpm}}\).</li>
-      <li>Mô-men (theo slide tr.63 dùng \(P = 3\text{ hp} = 2.24\text{ kW}\)): \(T = \frac{P}{\omega} = \frac{2240}{66.9} \approx \mathbf{33.5\text{ N·m}}\).</li>
+      <li>Mô-men (theo slide tr.63 dùng \(P = 3\text{ hp} = 2.24\text{ kW}\)): \(T = \frac{P}{\omega} = \frac{2240}{66.9} \approx \mathbf{33.5\text{ N}\!\cdot\!\text{m}}\).</li>
     </ul>
   </div>
 </div>
@@ -299,23 +303,23 @@
   <div class="callout-title">📌 VÍ DỤ 2 (SLIDE CH.3, TR.64): ĐỘNG CƠ NỐI TIẾP — TÍNH MÔ-MEN</div>
   <div class="callout-body">
     <p><strong>Đề bài:</strong> Động cơ DC nối tiếp \(10\text{ hp}, 115\text{ V}\) nhận dòng \(40\text{ A}\) ở tốc độ định mức \(1800\text{ rpm}\). Bỏ qua tổn hao, tính mô-men khi dòng điện giảm còn \(30\text{ A}\).</p>
-    <p><strong>Giải:</strong> \(P_1 = 10\text{ hp} = 7460\text{ W} \Rightarrow T_1 = \frac{7460}{2\pi \times 1800/60} \approx 39.58\text{ N·m}\). Với động cơ nối tiếp (chưa bão hòa), \(T \propto I_A^2\):</p>
-    \[T_2 = T_1 \left(\frac{30}{40}\right)^2 = 39.58 \times 0.5625 \approx \mathbf{22.3\text{ N·m}}\]
+    <p><strong>Giải:</strong> \(P_1 = 10\text{ hp} = 7460\text{ W} \Rightarrow T_1 = \frac{7460}{2\pi \times 1800/60} \approx 39.58\text{ N}\!\cdot\!\text{m}\). Với động cơ nối tiếp (chưa bão hòa), \(T \propto I_A^2\):</p>
+    \[T_2 = T_1 \left(\frac{30}{40}\right)^2 = 39.58 \times 0.5625 \approx \mathbf{22.3\text{ N}\!\cdot\!\text{m}}\]
   </div>
 </div>
 
 <div class="callout-box callout-vidu">
   <div class="callout-title">📌 VÍ DỤ 3(a) &amp; 3(b) (SLIDE CH.3, TR.65–66): MÔ-MEN &amp; TỐC ĐỘ ĐỘNG CƠ SHUNT</div>
   <div class="callout-body">
-    <p><strong>Đề bài:</strong> Động cơ DC song song \(220\text{ V}\) nhận dòng \(I_L = 10\text{ A}\) ở tốc độ \(1800\text{ rpm}\). Biết \(R_A = 0.2\,\Omega\), \(R_F = 440\,\Omega\). <strong>(a)</strong> Tính mô-men điện từ \(T\); <strong>(b)</strong> Giữ \(I_F\) không đổi, tìm dòng nguồn \(I_L\) và tốc độ \(n_2\) khi tải yêu cầu mô-men \(T = 20\text{ N·m}\).</p>
+    <p><strong>Đề bài:</strong> Động cơ DC song song \(220\text{ V}\) nhận dòng \(I_L = 10\text{ A}\) ở tốc độ \(1800\text{ rpm}\). Biết \(R_A = 0.2\,\Omega\), \(R_F = 440\,\Omega\). <strong>(a)</strong> Tính mô-men điện từ \(T\); <strong>(b)</strong> Giữ \(I_F\) không đổi, tìm dòng nguồn \(I_L\) và tốc độ \(n_2\) khi tải yêu cầu mô-men \(T = 20\text{ N}\!\cdot\!\text{m}\).</p>
     <p><strong>Giải chi tiết (đối chiếu Slide tr.65–66):</strong></p>
     <ul>
       <li>\(I_F = 220/440 = 0.5\text{ A}\).</li>
       <li><strong>(a) Mô-men tại \(I_L = 10\text{ A}\):</strong> \(I_{A1} = 10 - 0.5 = 9.5\text{ A}\); \(E_{A1} = 220 - 9.5(0.2) = 218.1\text{ V}\).<br/>
         Tốc độ góc: \(\omega_1 = \frac{2\pi \times 1800}{60} = 188.5\text{ rad/s}\).<br/>
-        Mô-men: \(T_1 = \frac{E_{A1} I_{A1}}{\omega_1} = \frac{218.1 \times 9.5}{188.5} \approx \mathbf{11.0\text{ N·m}}\).</li>
-      <li><strong>(b) Dòng nguồn &amp; tốc độ tại \(T = 20\text{ N·m}\):</strong><br/>
-        Hằng số máy: \(K_A \Phi = \frac{E_{A1}}{\omega_1} = \frac{218.1}{188.5} \approx 1.157\text{ V·s/rad}\) (slide làm tròn \(1.16\)).<br/>
+        Mô-men: \(T_1 = \frac{E_{A1} I_{A1}}{\omega_1} = \frac{218.1 \times 9.5}{188.5} \approx \mathbf{11.0\text{ N}\!\cdot\!\text{m}}\).</li>
+      <li><strong>(b) Dòng nguồn &amp; tốc độ tại \(T = 20\text{ N}\!\cdot\!\text{m}\):</strong><br/>
+        Hằng số máy: \(K_A \Phi = \frac{E_{A1}}{\omega_1} = \frac{218.1}{188.5} \approx 1.157\text{ V}\!\cdot\!\text{s/rad}\) (slide làm tròn \(1.16\)).<br/>
         \(I_{A2} = \frac{T}{K_A \Phi} = \frac{20}{1.157} \approx \mathbf{17.3\text{ A}} \Rightarrow I_L = I_{A2} + I_F = 17.3 + 0.5 = \mathbf{17.8\text{ A}}\).<br/>
         \(E_{A2} = 220 - 17.3(0.2) = 216.5\text{ V} \Rightarrow \omega_2 = \frac{216.5}{1.157} \approx 187.1\text{ rad/s} \Rightarrow n_2 = \frac{60\omega_2}{2\pi} \approx \mathbf{1787\text{ rpm}}\) (slide làm tròn \(1790\text{ rpm}\)).</li>
     </ul>
